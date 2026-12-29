@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIVRM Sales CRM & Visitor Journey Console — VAPS</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f8fafc;color:#0f172a;min-height:100vh}
+
+/* ── Login ── */
+#loginScreen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#fffdf9,#fff7ed,#ffedd5)}
+.login-box{background:#fff;border:1.5px solid #fed7aa;border-radius:18px;padding:40px 36px;width:380px;box-shadow:0 10px 40px rgba(234,88,12,.12);text-align:center}
+.login-logo{width:72px;height:72px;border-radius:50%;object-fit:contain;border:2.5px solid #f97316;margin-bottom:16px}
+.login-title{font-size:1.35rem;font-weight:900;color:#0f172a;margin-bottom:4px}
+.login-sub{font-size:.78rem;color:#ea580c;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:24px}
+.login-box input{width:100%;padding:11px 14px;border:1.5px solid #fed7aa;border-radius:10px;font-size:.95rem;background:#fffaf5;outline:none;margin-bottom:12px}
+.login-box input:focus{border-color:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.12)}
+.login-btn{width:100%;padding:12px;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border:none;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer}
+.login-btn:hover{background:linear-gradient(135deg,#ea580c,#c2410c)}
+.login-err{color:#dc2626;font-size:.82rem;margin-top:8px;display:none}
+
+/* ── App shell ── */
+#appShell{display:none}
+.top-bar{height:58px;background:#fff;border-bottom:2px solid #fed7aa;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:50;box-shadow:0 1px 4px rgba(234,88,12,.07)}
+.top-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;color:#0f172a}
+.top-brand img{height:36px;border-radius:6px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;font-size:.82rem;font-weight:600;border-radius:8px;cursor:pointer;border:1px solid transparent;transition:all .15s;text-decoration:none}
+.btn-primary{background:linear-gradient(135deg,#f97316,#ea580c);color:#fff}
+.btn-primary:hover{background:linear-gradient(135deg,#ea580c,#c2410c)}
+.btn-secondary{background:#fff7ed;color:#c2410c;border-color:#fed7aa}
+.btn-secondary:hover{background:#ffedd5}
+.btn-danger{background:#fef2f2;color:#dc2626;border-color:#fca5a5}
+.btn-danger:hover{background:#fee2e2}
+.btn-success{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.btn-success:hover{background:#d1fae5}
+.btn-sm{padding:4px 10px;font-size:.75rem}
+
+/* ── Tabs ── */
+.tabs{display:flex;gap:2px;padding:0 24px;background:#fff;border-bottom:2px solid #f1f5f9;overflow-x:auto}
+.tab{padding:13px 18px;font-size:.86rem;font-weight:700;cursor:pointer;color:#64748b;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap}
+.tab:hover{color:#ea580c}
+.tab.active{color:#ea580c;border-bottom-color:#ea580c}
+.tab-content{display:none;padding:22px 24px 60px;max-width:1380px;margin:0 auto}
+.tab-content.active{display:block}
+.tab-content.narrow{max-width:1100px}
+
+/* ── Cards ── */
+.section-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;margin-bottom:20px;box-shadow:0 1px 4px rgba(15,23,42,.04)}
+.section-header{padding:14px 20px;background:#fffaf5;border-bottom:1px solid #f3e2d2;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.section-title{font-size:.96rem;font-weight:800;color:#0f172a;display:flex;align-items:center;gap:8px}
+.section-sub{font-size:.75rem;color:#64748b;font-weight:500}
+.section-body{padding:18px 20px}
+
+/* ── CRM Top Command Bar ── */
+.crm-cmd-bar{background:#fff;border:1.5px solid #fed7aa;border-radius:14px;padding:16px 20px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(234,88,12,.06)}
+.crm-title-group h1{font-size:1.22rem;font-weight:900;color:#0f172a;display:flex;align-items:center;gap:8px}
+.crm-title-group p{font-size:.78rem;color:#64748b;margin-top:2px}
+.crm-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.crm-select,.crm-input{padding:7px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.8rem;background:#fff;color:#0f172a;outline:none}
+.crm-select:focus,.crm-input:focus{border-color:#f97316}
+.pill-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.pipeline-pill{padding:6px 13px;border-radius:20px;font-size:.76rem;font-weight:700;cursor:pointer;border:1.5px solid #e2e8f0;background:#fff;color:#475569;transition:all .15s}
+.pipeline-pill:hover{border-color:#fdba74;color:#c2410c}
+.pipeline-pill.active{background:#ea580c;color:#fff;border-color:#ea580c}
+
+/* ── KPI Grids ── */
+.kpi-grid-15{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:12px;margin-bottom:20px}
+.kpi-card{background:#fff;border:1px solid #f1f5f9;border-top:3px solid #f97316;border-radius:12px;padding:13px 15px;box-shadow:0 1px 3px rgba(0,0,0,.03);transition:transform .15s,border-color .15s}
+.kpi-card.clickable{cursor:pointer}
+.kpi-card.clickable:hover{transform:translateY(-2px);border-color:#f97316}
+.kpi-label{font-size:.72rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;display:flex;justify-content:space-between;align-items:center}
+.kpi-value{font-size:1.5rem;font-weight:900;color:#0f172a;margin:4px 0 2px;line-height:1.15}
+.kpi-value.accent{color:#ea580c}
+.kpi-meta{font-size:.72rem;color:#64748b;line-height:1.3}
+
+.product-20-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.pm-box{background:#fffaf5;border:1px solid #f3e2d2;border-radius:10px;padding:10px 12px}
+.pm-num{font-size:1.28rem;font-weight:900;color:#c2410c}
+.pm-name{font-size:.74rem;font-weight:700;color:#0f172a;margin-top:2px}
+.pm-desc{font-size:.66rem;color:#78716c;margin-top:1px}
+
+/* ── Grid Layouts ── */
+.two-col{display:grid;grid-template-columns:1.05fr 1.35fr;gap:18px;margin-bottom:20px}
+.adv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:20px}
+@media(max-width:1024px){.two-col,.adv-grid{grid-template-columns:1fr}}
+
+/* ── Form controls ── */
+.form-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:16px}
+.form-group label{display:block;font-size:.8rem;font-weight:700;color:#334155;margin-bottom:5px}
+.form-group input[type=number],.form-group input[type=text],.form-group input[type=password],.form-group input[type=date],.form-group select,.form-group textarea{width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.88rem;background:#f8fafc;outline:none;font-family:inherit}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#f97316;box-shadow:0 0 0 2px rgba(249,115,22,.1);background:#fff}
+.form-group .unit{font-size:.75rem;color:#64748b;margin-top:3px}
+
+/* ── Toggle switch ── */
+.switch{position:relative;display:inline-block;width:44px;height:24px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;inset:0;background:#cbd5e1;transition:.25s;border-radius:34px}
+.slider:before{position:absolute;content:"";height:18px;width:18px;left:3px;bottom:3px;background:#fff;transition:.25s;border-radius:50%}
+input:checked+.slider{background:#f97316}
+input:checked+.slider:before{transform:translateX(20px)}
+
+/* ── Module / Addon list ── */
+.item-row{display:flex;align-items:center;gap:14px;padding:14px 18px;border:1px solid #f1f5f9;border-radius:10px;margin-bottom:10px;background:#fff;transition:border .15s}
+.item-row:hover{border-color:#fdba74}
+.item-icon{font-size:1.4rem;width:36px;text-align:center;flex-shrink:0}
+.item-info{flex:1;min-width:0}
+.item-name{font-weight:700;font-size:.9rem;color:#0f172a}
+.item-desc{font-size:.75rem;color:#78716c;margin-top:1px}
+.item-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+
+/* ── CRUD modal ── */
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:480px;box-shadow:0 20px 60px rgba(0,0,0,.2);overflow:hidden}
+.modal-header{padding:18px 22px;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-size:1rem;font-weight:800;color:#0f172a}
+.modal-close{background:none;border:none;font-size:1.3rem;cursor:pointer;color:#94a3b8}
+.modal-body{padding:22px}
+.modal-footer{padding:14px 22px;border-top:1px solid #f1f5f9;display:flex;justify-content:flex-end;gap:10px}
+.modal-body .form-group{margin-bottom:14px}
+.modal-body label{display:block;font-size:.82rem;font-weight:700;color:#334155;margin-bottom:5px}
+.modal-body input,.modal-body textarea{width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.9rem;background:#f8fafc;outline:none}
+.modal-body input:focus,.modal-body textarea:focus{border-color:#f97316;background:#fff}
+
+/* ── Tables & Badges ── */
+.journey-toolbar{display:flex;align-items:center;gap:10px;margin-bottom:0;flex-wrap:wrap;background:#fafafa;border-bottom:1px solid #f1f5f9}
+.journey-toolbar input{padding:7px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.8rem;background:#fff;outline:none;min-width:220px}
+.journey-toolbar input:focus{border-color:#f97316}
+.table-wrap{overflow-x:auto;border:1px solid #f1f5f9;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+thead{background:#fffaf5}
+th{padding:10px 12px;text-align:left;font-size:.7rem;font-weight:800;color:#c2410c;text-transform:uppercase;letter-spacing:.45px;border-bottom:2px solid #f3e2d2;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr.lead-row{cursor:pointer;transition:background .12s}
+tbody tr.lead-row:hover td{background:#fff7ed}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:.69rem;font-weight:700;white-space:nowrap}
+.badge-blue{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.badge-green{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+.badge-orange{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+.badge-amber{background:#fffbeb;color:#b45309;border:1px solid #fde68a}
+.badge-red{background:#fef2f2;color:#dc2626;border:1px solid #fecaca}
+.badge-slate{background:#f1f5f9;color:#475569;border:1px solid #e2e8f0}
+.badge-purple{background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe}
+
+/* ── Score meter ── */
+.score-pill{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.76rem}
+.score-bar{width:46px;height:6px;background:#e2e8f0;border-radius:4px;overflow:hidden;display:inline-block}
+.score-fill{height:100%;border-radius:4px}
+
+/* ── Heatmap cell ── */
+.heat-cell{text-align:center;font-weight:800;border-radius:6px;padding:4px 8px;font-size:.75rem}
+
+/* ── CRM Slide-over Drawer ── */
+.drawer-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:250;display:none;justify-content:flex-end}
+.drawer-bg.open{display:flex}
+.drawer{width:100%;max-width:560px;background:#fff;height:100vh;overflow-y:auto;box-shadow:-12px 0 40px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.drawer-header{padding:18px 22px;background:linear-gradient(135deg,#fffaf5,#fff7ed);border-bottom:1.5px solid #fed7aa;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+.drawer-body{padding:20px 22px;flex:1}
+.drawer-section{border:1px solid #f1f5f9;border-radius:12px;padding:14px 16px;margin-bottom:16px;background:#fff}
+.drawer-section-title{font-size:.76rem;font-weight:800;text-transform:uppercase;color:#c2410c;letter-spacing:.5px;margin-bottom:10px}
+.timeline-item{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed #f1f5f9;font-size:.78rem}
+.timeline-item:last-child{border-bottom:none}
+.timeline-dot{width:9px;height:9px;border-radius:50%;background:#f97316;margin-top:4px;flex-shrink:0}
+
+/* ── Save bar & Toast ── */
+.save-bar{position:fixed;bottom:0;left:0;right:0;background:#0f172a;color:#fff;padding:12px 24px;display:none;align-items:center;justify-content:space-between;z-index:100}
+.save-bar.show{display:flex}
+.save-bar .msg{font-size:.85rem;color:#94a3b8}
+#toast{position:fixed;bottom:70px;right:24px;background:#166534;color:#fff;padding:10px 20px;border-radius:10px;font-weight:700;font-size:.85rem;display:none;z-index:300;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+#toast.error{background:#dc2626}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ LOGIN SCREEN ══════════════ -->
+<div id="loginScreen">
+  <div class="login-box">
+    <img class="login-logo" src="https://vapstech.com/wp-content/uploads/2023/05/VAPS-Group.png" alt="VAPS">
+    <div class="login-title">AIVRM Sales CRM &amp; Admin</div>
+    <div class="login-sub">VAPS Knowledge Services</div>
+    <div style="position:relative;width:100%;margin-bottom:12px;">
+      <input type="password" id="pwdInput" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')doLogin()" style="width:100%;padding-right:42px;box-sizing:border-box;">
+      <button type="button" onclick="toggleAdminPwdVisibility()" title="Show/Hide password" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;border:none;cursor:pointer;color:#64748b;display:flex;align-items:center;padding:4px;">
+        <svg id="adminPwdEyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      </button>
+    </div>
+    <button class="login-btn" onclick="doLogin()">🔐 Open Sales CRM Dashboard</button>
+    <div class="login-err" id="loginErr">❌ Wrong password. Try again.</div>
+  </div>
+</div>
+
+<!-- ══════════════ APP SHELL ══════════════ -->
+<div id="appShell">
+  <div class="top-bar">
+    <div class="top-brand">
+      <img src="https://vapstech.com/wp-content/uploads/2023/05/VAPS-Group.png" alt="VAPS">
+      <span>AIVRM Sales CRM &amp; Admin</span>
+    </div>
+    <div class="top-actions">
+      <a href="/" class="btn btn-secondary">🌐 Public App</a>
+      <a href="/reports" class="btn btn-secondary">📋 Reports</a>
+      <button class="btn btn-danger" onclick="doLogout()">🚪 Logout</button>
+    </div>
+  </div>
+
+  <!-- Sales CRM & Visitor Journeys is the Main Tab (Default Active) -->
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('visitors')">📊 Sales CRM &amp; Visitor Journeys</div>
+    <div class="tab" onclick="switchTab('demos')">📅 Demo Requests &amp; VMS <span class="badge badge-orange" id="demoTabBadge" style="margin-left:4px;display:none">0</span></div>
+    <div class="tab" onclick="switchTab('pricing')">💰 Pricing &amp; Plans</div>
+    <div class="tab" onclick="switchTab('modules')">🧩 Modules</div>
+    <div class="tab" onclick="switchTab('addons')">➕ Add-ons</div>
+    <div class="tab" onclick="switchTab('settings')">⚙️ Settings</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════ -->
+  <!-- TAB 1 (MAIN DASHBOARD): SALES CRM & VISITOR JOURNEYS                      -->
+  <!-- ══════════════════════════════════════════════════════════════════════════ -->
+  <div class="tab-content active" id="tab-visitors">
+
+    <!-- VMS Manual Intervention Alert Banner (if any demo request exhausted retries) -->
+    <div id="vmsAlertBanner" style="display:none;background:#fef2f2;border:1.5px solid #fca5a5;border-radius:12px;padding:12px 18px;margin-bottom:16px;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div style="font-size:.84rem;font-weight:700;color:#b91c1c;" id="vmsAlertBannerText"></div>
+      <button class="btn btn-danger btn-sm" onclick="switchTab('demos')">🚨 Review in Demo Requests &amp; VMS →</button>
+    </div>
+
+    <!-- Command Header -->
+    <div class="crm-cmd-bar">
+      <div class="crm-title-group">
+        <h1>🎯 Incoming Request Sales CRM <span class="badge badge-orange" id="liveBadgeCount">0 Leads</span></h1>
+        <p>Real-time visitor telemetry, product onboarding funnel, intent scoring &amp; sales follow-up workspace</p>
+      </div>
+      <div class="crm-controls">
+        <select id="rangeFilter" class="crm-select" onchange="loadVisitors()">
+          <option value="all">📅 All Time</option>
+          <option value="today">📅 Today</option>
+          <option value="7d">📅 Last 7 Days</option>
+          <option value="30d">📅 Last 30 Days</option>
+        </select>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;color:#475569;cursor:pointer;padding:6px 10px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;">
+          <input type="checkbox" id="autoRefreshChk" onchange="toggleAutoRefresh()" checked> Auto-Refresh (30s)
+        </label>
+        <button class="btn btn-secondary btn-sm" onclick="exportCSV()">⬇ Export CRM CSV</button>
+        <button class="btn btn-primary btn-sm" onclick="loadVisitors()">🔄 Refresh</button>
+      </div>
+    </div>
+
+    <!-- Pipeline Quick Filter Pills -->
+    <div class="pill-bar" id="pipelinePills">
+      <button class="pipeline-pill active" onclick="setPipelinePreset('all', this)">All Incoming (<span id="cnt-all">0</span>)</button>
+      <button class="pipeline-pill" onclick="setPipelinePreset('followup', this)">📞 Follow-up Required (<span id="cnt-followup">0</span>)</button>
+      <button class="pipeline-pill" onclick="setPipelinePreset('high', this)">🔥 High Purchase Intent (<span id="cnt-high">0</span>)</button>
+      <button class="pipeline-pill" onclick="setPipelinePreset('demo_trial', this)">🧪 Demo / Free Trial (<span id="cnt-demo-trial">0</span>)</button>
+      <button class="pipeline-pill" onclick="setPipelinePreset('commercial', this)">💼 Commercial / Won (<span id="cnt-commercial">0</span>)</button>
+      <button class="pipeline-pill" onclick="setPipelinePreset('ready', this)">⚡ Sales Ready ≥70 (<span id="cnt-ready">0</span>)</button>
+    </div>
+
+    <!-- BAND 1: ALL 15 SALES CRM METRICS -->
+    <div class="section-card">
+      <div class="section-header">
+        <div>
+          <div class="section-title">💼 Sales CRM Lead Intelligence (15 Key Metrics)</div>
+          <div class="section-sub">Qualification, intent, drop-offs, conversion velocity &amp; follow-up backlog</div>
+        </div>
+        <span class="badge badge-blue" id="crmSummaryNote">Live Telemetry</span>
+      </div>
+      <div class="section-body" style="background:#f8fafc;">
+        <div class="kpi-grid-15" id="crmKpiGrid"></div>
+      </div>
+    </div>
+
+    <!-- BAND 2: LEAD JOURNEY FUNNEL + ALL 20 PRODUCT JOURNEY METRICS -->
+    <div class="two-col">
+      <!-- Lead Journey Funnel (15 stages) -->
+      <div class="section-card" style="margin-bottom:0">
+        <div class="section-header">
+          <div>
+            <div class="section-title">📊 Lead Journey Funnel</div>
+            <div class="section-sub">Step-by-step progression, retention &amp; drop-off stages</div>
+          </div>
+        </div>
+        <div class="section-body" id="funnelChart"></div>
+      </div>
+
+      <!-- 20 Product Journey & Onboarding Metrics -->
+      <div class="section-card" style="margin-bottom:0">
+        <div class="section-header">
+          <div>
+            <div class="section-title">🚀 Product Journey Scorecard (20 Metrics)</div>
+            <div class="section-sub">End-to-end onboarding &amp; commercial milestone counters</div>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="product-20-grid" id="product20Grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BAND 3: ADVANCED METRICS (HEATMAP, INTENT, TIMELINE, COMPETITOR, READINESS, SOURCE) -->
+    <div class="adv-grid">
+      <!-- 1. Feature Interest Heatmap -->
+      <div class="section-card" style="margin-bottom:0">
+        <div class="section-header">
+          <div>
+            <div class="section-title">🔥 Feature Interest Heatmap</div>
+            <div class="section-sub">Modules &amp; add-ons demand across School, Institute &amp; College</div>
+          </div>
+        </div>
+        <div class="section-body" style="padding:0">
+          <div class="table-wrap" style="border:none;border-radius:0">
+            <table id="heatmapTable"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Lead Intent Score & Competitor Comparison Interest -->
+      <div class="section-card" style="margin-bottom:0">
+        <div class="section-header">
+          <div>
+            <div class="section-title">🎯 Lead Intent Score &amp; Competitor Interest</div>
+            <div class="section-sub">Buying intent tiers + multi-plan / TCO / comparison signals</div>
+          </div>
+        </div>
+        <div class="section-body" id="intentAndCompetitorBox"></div>
+      </div>
+
+      <!-- 3. Engagement Timeline & Lead Source Performance -->
+      <div class="section-card" style="margin-bottom:0">
+        <div class="section-header">
+          <div>
+            <div class="section-title">📈 Engagement Timeline &amp; Lead Source Performance</div>
+            <div class="section-sub">Daily incoming demand &amp; channel conversion performance</div>
+          </div>
+        </div>
+        <div class="section-body" id="timelineAndSourceBox"></div>
+      </div>
+
+      <!-- 4. Sales Readiness Score Leaderboard -->
+      <div class="section-card" style="margin-bottom:0">
+        <div class="section-header">
+          <div>
+            <div class="section-title">⚡ Sales Readiness Score (Top Prospects to Contact)</div>
+            <div class="section-sub">Ranked by contact completeness, campus size &amp; buying signals</div>
+          </div>
+        </div>
+        <div class="section-body" id="salesReadinessBox"></div>
+      </div>
+    </div>
+
+    <!-- BAND 4: INSTITUTION-WISE ENGAGEMENT (ACCOUNT ROLLUP) -->
+    <div class="section-card">
+      <div class="section-header">
+        <div>
+          <div class="section-title">🏫 Institution-wise Engagement</div>
+          <div class="section-sub">Multi-session rollup grouped by institution / visitor account</div>
+        </div>
+        <span class="badge badge-orange" id="instCountBadge">0 Accounts</span>
+      </div>
+      <div class="section-body" style="padding:0">
+        <div class="table-wrap" style="border:none;border-radius:0;max-height:300px;overflow-y:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Institution / Account</th>
+                <th>Type &amp; Strength</th>
+                <th>Contact</th>
+                <th>Sessions / Views</th>
+                <th>Furthest Stage</th>
+                <th>Max Engagement</th>
+                <th>Intent &amp; Readiness</th>
+                <th>Features Explored</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="institutionBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- BAND 5: INCOMING LEADS CRM TABLE -->
+    <div class="section-card">
+      <div class="section-header">
+        <div>
+          <div class="section-title">👥 Incoming Leads &amp; Request Sessions</div>
+          <div class="section-sub">Click any row to open the CRM Lead Drawer (timeline, follow-up &amp; sales notes)</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span style="font-size:.75rem;color:#64748b" id="filteredLeadCount">0 shown</span>
+        </div>
+      </div>
+      <div class="section-body" style="padding:0">
+        <div class="journey-toolbar" style="padding:12px 18px;">
+          <input type="text" id="visitorSearch" placeholder="Search institution, person, email, phone..." oninput="filterVisitors()">
+          <select id="crmStatusFilter" class="crm-select" onchange="filterVisitors()">
+            <option value="">All CRM Statuses</option>
+            <option value="New">New</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Demo Scheduled">Demo Scheduled</option>
+            <option value="Proposal Sent">Proposal Sent</option>
+            <option value="Follow-up Required">Follow-up Required</option>
+            <option value="Won">Won</option>
+            <option value="Lost">Lost</option>
+          </select>
+          <select id="intentFilter" class="crm-select" onchange="filterVisitors()">
+            <option value="">All Intent</option>
+            <option value="High">High Intent</option>
+            <option value="Medium">Medium Intent</option>
+            <option value="Low">Low Intent</option>
+          </select>
+          <select id="planFilter" class="crm-select" onchange="filterVisitors()">
+            <option value="">All Plans</option>
+            <option value="trial">Trial</option>
+            <option value="basic">Basic</option>
+            <option value="pro">Pro</option>
+            <option value="royal">Royal</option>
+          </select>
+          <select id="typeFilter" class="crm-select" onchange="filterVisitors()">
+            <option value="">All Types</option>
+            <option value="School">School</option>
+            <option value="Institute">Institute</option>
+            <option value="College">College</option>
+          </select>
+          <button class="btn btn-secondary btn-sm" onclick="resetLeadFilters()">Reset Filters</button>
+        </div>
+        <div class="table-wrap" style="border:none;border-radius:0 0 12px 12px">
+          <table>
+            <thead>
+              <tr>
+                <th>Last Seen</th>
+                <th>Institution / Lead</th>
+                <th>Contact</th>
+                <th>Type / Size</th>
+                <th>Source</th>
+                <th>Furthest / Drop-off</th>
+                <th>Engagement</th>
+                <th>Intent</th>
+                <th>Readiness</th>
+                <th>CRM Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="visitorsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════ -->
+  <!-- TAB 2: DEMO REQUESTS (ER-xxxxx) & VMS PRESALES INTEGRATION               -->
+  <!-- ══════════════════════════════════════════════════════════════════════════ -->
+  <div class="tab-content" id="tab-demos">
+    <div class="crm-cmd-bar">
+      <div class="crm-title-group">
+        <h1>📅 Demo Requests &amp; VMS Presales Sync <span class="badge badge-orange" id="demoTotalBadge">0 Enquiries</span></h1>
+        <p>12-field Demo Request captures (ER-xxxxx), trial account association, VMS Lead Creation API sync, automatic retries &amp; 9-stage presales workflow</p>
+      </div>
+      <div class="crm-controls">
+        <button class="btn btn-secondary btn-sm" onclick="switchTab('settings')">⚙️ VMS Retry Settings</button>
+        <button class="btn btn-primary btn-sm" onclick="loadDemoRequests()">🔄 Refresh Demo Queue</button>
+      </div>
+    </div>
+
+    <div id="demoManualAlertBox" style="display:none;background:#fef2f2;border:1.5px solid #fca5a5;border-radius:12px;padding:14px 18px;margin-bottom:18px;">
+      <div style="font-weight:800;color:#b91c1c;font-size:.88rem;margin-bottom:8px;">🚨 Administrator Notification — VMS Retry Limit Exhausted (Manual Intervention Required)</div>
+      <div id="demoManualAlertList"></div>
+    </div>
+
+    <div class="kpi-grid-15" style="grid-template-columns:repeat(auto-fill,minmax(175px,1fr));margin-bottom:18px;" id="demoKpiGrid"></div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <div>
+          <div class="section-title">📋 Captured Demo Enquiries &amp; VMS Presales Pipeline</div>
+          <div class="section-sub">Update VMS Presales Workflow stages, retry failed syncs, or open the linked CRM Lead Drawer</div>
+        </div>
+        <span style="font-size:.75rem;color:#64748b" id="demoFilteredCount">0 shown</span>
+      </div>
+      <div class="section-body" style="padding:0">
+        <div class="journey-toolbar" style="padding:12px 18px;">
+          <input type="text" id="demoSearchInput" placeholder="Search ER-xxxxx, VMS-LD-xxxxx, institution, email, mobile..." oninput="renderDemoRequestsTable()">
+          <select id="demoVmsStatusFilter" class="crm-select" onchange="renderDemoRequestsTable()">
+            <option value="">All VMS Sync Statuses</option>
+            <option value="Successfully Created">Successfully Created</option>
+            <option value="Duplicate">Duplicate</option>
+            <option value="Pending Retry">Pending Retry</option>
+            <option value="Manual Intervention Required">Manual Intervention Required</option>
+          </select>
+          <select id="demoStageFilter" class="crm-select" onchange="renderDemoRequestsTable()">
+            <option value="">All Presales Stages</option>
+          </select>
+          <button class="btn btn-secondary btn-sm" onclick="resetDemoFilters()">Reset</button>
+        </div>
+        <div class="table-wrap" style="border:none;border-radius:0 0 12px 12px">
+          <table>
+            <thead>
+              <tr>
+                <th>Enquiry Ref &amp; Time</th>
+                <th>Prospect &amp; Institution</th>
+                <th>Modules &amp; Demo Slot</th>
+                <th>Trial Association</th>
+                <th>VMS Sync &amp; Lead ID</th>
+                <th>VMS Presales Workflow</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="demoRequestsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TAB 3: PRICING ── -->
+  <div class="tab-content narrow" id="tab-pricing">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-title">💰 Plan Pricing Configuration</div>
+        <span style="font-size:.8rem;color:#78716c">Changes apply immediately on next app load</span>
+      </div>
+      <div class="section-body">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;" id="planCards"></div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header"><div class="section-title">🔢 Billing Settings</div></div>
+      <div class="section-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Annual Discount (%)</label>
+            <input type="number" id="cfg-annualDiscountPct" min="0" max="99" oninput="markDirty()">
+            <div class="unit">e.g. 20 = 20% off for annual billing</div>
+          </div>
+          <div class="form-group">
+            <label>Tax Rate (%)</label>
+            <input type="number" id="cfg-taxPct" min="0" max="99" step="0.1" oninput="markDirty()">
+            <div class="unit">e.g. 18 for GST India, 0 for tax-exempt</div>
+          </div>
+          <div class="form-group">
+            <label>Default Add-on Price (₹ INR / month)</label>
+            <input type="number" id="cfg-addonMonthlyINR" min="0" oninput="markDirty()">
+            <div class="unit">Fallback rate in INR if add-on has no custom price</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TAB 3: MODULES ── -->
+  <div class="tab-content narrow" id="tab-modules">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-title">🧩 Core Modules <span style="font-size:.75rem;font-weight:500;color:#78716c;margin-left:6px">Always included in every plan</span></div>
+        <button class="btn btn-primary btn-sm" onclick="openAddModuleModal()">+ Add Module</button>
+      </div>
+      <div class="section-body" id="modulesList"></div>
+    </div>
+  </div>
+
+  <!-- ── TAB 4: ADD-ONS ── -->
+  <div class="tab-content narrow" id="tab-addons">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-title">➕ Optional Add-ons <span style="font-size:.75rem;font-weight:500;color:#78716c;margin-left:6px">Charged per add-on per month</span></div>
+        <button class="btn btn-primary btn-sm" onclick="openAddAddonModal()">+ Add Add-on</button>
+      </div>
+      <div class="section-body" id="addonsList"></div>
+    </div>
+  </div>
+
+  <!-- ── TAB 6: SETTINGS ── -->
+  <div class="tab-content narrow" id="tab-settings">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-title">🔗 VMS Presales Integration &amp; Retry Settings</div>
+        <span style="font-size:.8rem;color:#78716c">Controls Phase 4–6 Demo Request Lead Creation &amp; Automatic Retries</span>
+      </div>
+      <div class="section-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>VMS Integration Mode</label>
+            <select id="vms-mode" onchange="markDirty()">
+              <option value="internal">Built-in VMS Presales (/admin)</option>
+              <option value="external">External VMS Webhook + /admin Mirror</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Lead Source Tag</label>
+            <input type="text" id="vms-leadSource" value="Website" oninput="markDirty()">
+          </div>
+          <div class="form-group">
+            <label>Max Automatic Retry Attempts</label>
+            <input type="number" id="vms-maxRetries" min="0" max="10" value="3" oninput="markDirty()">
+            <div class="unit">Notifies Admin when retry limit is exhausted</div>
+          </div>
+          <div class="form-group">
+            <label>Retry Interval (Seconds)</label>
+            <input type="number" id="vms-retryDelaySeconds" min="3" max="3600" value="15" oninput="markDirty()">
+          </div>
+          <div class="form-group">
+            <label>External VMS Lead API URL (Optional)</label>
+            <input type="text" id="vms-externalApiUrl" placeholder="https://vms.example.com/api/leads" oninput="markDirty()">
+          </div>
+          <div class="form-group">
+            <label>External API Key / Bearer Token (Optional)</label>
+            <input type="password" id="vms-apiKey" placeholder="Optional secret key" oninput="markDirty()">
+          </div>
+        </div>
+        <div style="margin-top:14px;padding:12px 14px;background:#fffaf5;border:1px solid #fed7aa;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div>
+            <div style="font-weight:700;font-size:.85rem;color:#9a3412;">🧪 Simulate VMS Service Failure / Timeout</div>
+            <div style="font-size:.75rem;color:#78716c;">When enabled, new Demo Requests will test the automatic retry queue and Administrator manual intervention alert flow.</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="vms-simulateFailure" onchange="markDirty()"><span class="slider"></span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header"><div class="section-title">🔑 Change Admin Password</div></div>
+      <div class="section-body">
+        <div style="max-width:400px">
+          <div class="form-group" style="margin-bottom:12px">
+            <label>New Password</label>
+            <input type="password" id="newPwd" placeholder="Min 6 characters">
+          </div>
+          <div class="form-group" style="margin-bottom:16px">
+            <label>Confirm New Password</label>
+            <input type="password" id="confirmPwd" placeholder="Repeat new password">
+          </div>
+          <button class="btn btn-primary" onclick="changePassword()">🔐 Update Password</button>
+        </div>
+      </div>
+    </div>
+    <div class="section-card">
+      <div class="section-header"><div class="section-title">🔗 Quick Links</div></div>
+      <div class="section-body" style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="/" class="btn btn-secondary">🌐 Public App</a>
+        <a href="/reports" class="btn btn-secondary">📋 Reports Dashboard</a>
+        <a href="/api/config" target="_blank" class="btn btn-secondary">📄 Config JSON</a>
+        <a href="/health" target="_blank" class="btn btn-secondary">❤️ Health Check</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CRM LEAD DETAIL DRAWER ══ -->
+<div class="drawer-bg" id="leadDrawerBg" onclick="if(event.target===this)closeLeadDrawer()">
+  <div class="drawer">
+    <div class="drawer-header">
+      <div>
+        <div style="font-size:.7rem;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.5px">Incoming Sales Lead</div>
+        <h2 id="drawerInstName" style="font-size:1.15rem;font-weight:900;color:#0f172a;margin-top:2px">—</h2>
+        <div id="drawerSubMeta" style="font-size:.76rem;color:#64748b;margin-top:2px">—</div>
+      </div>
+      <button class="modal-close" onclick="closeLeadDrawer()">✕</button>
+    </div>
+    <div class="drawer-body" id="leadDrawerBody"></div>
+  </div>
+</div>
+
+<!-- ══ CRUD MODAL ══ -->
+<div class="modal-bg" id="crudModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Add Item</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="modalSaveBtn" onclick="saveModalItem()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SAVE BAR ══ -->
+<div class="save-bar" id="saveBar">
+  <div class="msg">⚠️ You have unsaved configuration changes</div>
+  <div style="display:flex;gap:10px">
+    <button class="btn btn-secondary" onclick="discardChanges()">Discard</button>
+    <button class="btn btn-primary" onclick="saveConfig()">💾 Save All Changes</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+let TOKEN = '';
+let CFG = {};
+let ANALYTICS = null;
+let ALL_VISITORS = [];
+let DEMO_DATA = { requests: [], vmsLeads: [], summary: {}, presalesStages: [] };
+let PIPELINE_PRESET = 'all';
+let ACTIVE_DRAWER_SID = null;
+let autoRefreshTimer = null;
+let isDirty = false;
+let modalMode = '';
+let modalEditIdx = -1;
+
+const STEP_LABELS = {
+  landing:'Landing Website', demo_choice:'Demo / Trial Choice', free_access:'Free Account Access',
+  inst_type:'Institution Type', inst_details:'Institution Details', addons:'Add-ons Selection',
+  config:'Module Config', plan_select:'Plan Selection', proposal:'Proposal Generated',
+  mou_sign:'MOU Signing', invoice:'Invoice Generated', account_created:'Account Created',
+  add_class:'Class Setup', import_data:'Data Import'
+};
+
+function esc(val) {
+  return String(val === null || val === undefined ? '' : val)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function fmtDateTime(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '—';
+  return d.toLocaleString('en-IN', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit', hour12:true });
+}
+
+function fmtDuration(ms) {
+  if (ms === null || ms === undefined) return '—';
+  const mins = Math.round(ms / 60000);
+  if (mins < 60) return mins + 'm';
+  const hrs = (ms / 3600000);
+  if (hrs < 24) return hrs.toFixed(1) + 'h';
+  return (ms / 86400000).toFixed(1) + 'd';
+}
+
+// ── Auth ──────────────────────────────────────────────────────────────────────
+async function doLogin() {
+  const pwd = document.getElementById('pwdInput').value;
+  const errEl = document.getElementById('loginErr');
+  try {
+    const r = await fetch('/api/admin/login', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({password: pwd})
+    });
+    const d = await r.json();
+    if (!r.ok) { errEl.style.display='block'; return; }
+    TOKEN = d.token;
+    errEl.style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('appShell').style.display = 'block';
+    await Promise.all([loadConfig(), loadVisitors(), loadDemoRequests()]);
+    startAutoRefresh();
+  } catch(e) { errEl.style.display='block'; }
+}
+
+function doLogout() {
+  TOKEN=''; CFG={}; ANALYTICS=null; ALL_VISITORS=[];
+  if (autoRefreshTimer) { clearInterval(autoRefreshTimer); autoRefreshTimer = null; }
+  document.getElementById('appShell').style.display='none';
+  document.getElementById('loginScreen').style.display='flex';
+  document.getElementById('pwdInput').value='';
+}
+
+function toggleAdminPwdVisibility() {
+  const inp = document.getElementById('pwdInput');
+  const icon = document.getElementById('adminPwdEyeIcon');
+  if (!inp || !icon) return;
+  const isPwd = inp.type === 'password';
+  inp.type = isPwd ? 'text' : 'password';
+  icon.outerHTML = isPwd
+    ? `<svg id="adminPwdEyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`
+    : `<svg id="adminPwdEyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+}
+
+function startAutoRefresh() {
+  if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+  autoRefreshTimer = setInterval(() => {
+    const chk = document.getElementById('autoRefreshChk');
+    const visitorsTab = document.getElementById('tab-visitors');
+    const demosTab = document.getElementById('tab-demos');
+    if (TOKEN && chk && chk.checked) {
+      if (visitorsTab && visitorsTab.classList.contains('active')) loadVisitors(true);
+      if (demosTab && demosTab.classList.contains('active')) loadDemoRequests(true);
+    }
+  }, 30000);
+}
+
+function toggleAutoRefresh() {
+  const chk = document.getElementById('autoRefreshChk');
+  if (chk && chk.checked) startAutoRefresh();
+  else if (autoRefreshTimer) { clearInterval(autoRefreshTimer); autoRefreshTimer = null; }
+}
+
+// ── Config ────────────────────────────────────────────────────────────────────
+async function loadConfig() {
+  const r = await fetch('/api/admin/config', {headers:{'x-admin-token':TOKEN}});
+  CFG = await r.json();
+  renderPricingTab();
+  renderModulesTab();
+  renderAddonsTab();
+  renderVmsSettings();
+}
+
+function renderVmsSettings() {
+  const v = CFG.vmsConfig || {};
+  const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+  setVal('vms-mode', v.mode || 'internal');
+  setVal('vms-leadSource', v.leadSource || 'Website');
+  setVal('vms-maxRetries', v.maxRetries !== undefined ? v.maxRetries : 3);
+  setVal('vms-retryDelaySeconds', v.retryDelaySeconds !== undefined ? v.retryDelaySeconds : 15);
+  setVal('vms-externalApiUrl', v.externalApiUrl || '');
+  setVal('vms-apiKey', v.apiKey || '');
+  const simEl = document.getElementById('vms-simulateFailure');
+  if (simEl) simEl.checked = !!v.simulateFailure;
+}
+
+function markDirty() {
+  isDirty = true;
+  document.getElementById('saveBar').classList.add('show');
+}
+
+function discardChanges() {
+  isDirty = false;
+  document.getElementById('saveBar').classList.remove('show');
+  loadConfig();
+}
+
+async function saveConfig() {
+  ['basic','pro','royal','trial'].forEach(p => {
+    const el = document.getElementById('plan-price-'+p);
+    if (el && CFG.pricing[p]) CFG.pricing[p].usdPerStudentMonth = parseFloat(el.value) || 0;
+    const capEl = document.getElementById('plan-cap-'+p);
+    if (capEl && CFG.pricing[p]) CFG.pricing[p].cap = parseInt(capEl.value) || null;
+    const ovEl = document.getElementById('plan-ov-'+p);
+    if (ovEl && CFG.pricing[p]) CFG.pricing[p].overageUSD = parseFloat(ovEl.value) || 0;
+  });
+  CFG.annualDiscountPct = parseFloat(document.getElementById('cfg-annualDiscountPct').value) || 20;
+  CFG.taxPct            = parseFloat(document.getElementById('cfg-taxPct').value) || 18;
+  CFG.addonMonthlyINR   = parseFloat(document.getElementById('cfg-addonMonthlyINR').value) || 500;
+  CFG.vmsConfig = {
+    ...(CFG.vmsConfig || {}),
+    enabled: true,
+    mode: (document.getElementById('vms-mode') || {}).value || 'internal',
+    leadSource: ((document.getElementById('vms-leadSource') || {}).value || 'Website').trim() || 'Website',
+    maxRetries: Math.max(0, parseInt((document.getElementById('vms-maxRetries') || {}).value, 10) || 0),
+    retryDelaySeconds: Math.max(3, parseInt((document.getElementById('vms-retryDelaySeconds') || {}).value, 10) || 15),
+    externalApiUrl: ((document.getElementById('vms-externalApiUrl') || {}).value || '').trim(),
+    apiKey: ((document.getElementById('vms-apiKey') || {}).value || '').trim(),
+    simulateFailure: !!((document.getElementById('vms-simulateFailure') || {}).checked)
+  };
+
+  const r = await fetch('/api/admin/config', {
+    method:'POST', headers:{'Content-Type':'application/json','x-admin-token':TOKEN},
+    body: JSON.stringify(CFG)
+  });
+  if (r.ok) {
+    isDirty = false;
+    document.getElementById('saveBar').classList.remove('show');
+    showToast('✅ Config saved successfully!');
+  } else {
+    showToast('❌ Save failed. Try again.', true);
+  }
+}
+
+// ── Pricing Tab ───────────────────────────────────────────────────────────────
+function renderPricingTab() {
+  const planColors = {trial:'#059669',basic:'#2563eb',pro:'#ea580c',royal:'#7c3aed'};
+  const planLabels = {trial:'🆓 Free Trial',basic:'🔵 Basic',pro:'🟠 Pro',royal:'👑 Royal'};
+  let html = '';
+  ['trial','basic','pro','royal'].forEach(p => {
+    const pl = CFG.pricing[p] || {};
+    html += `
+    <div style="border:2px solid #f1f5f9;border-radius:14px;padding:20px;background:#fff;border-top:4px solid ${planColors[p]}">
+      <div style="font-size:1rem;font-weight:800;color:${planColors[p]};margin-bottom:14px">${planLabels[p]}</div>
+      <div class="form-group" style="margin-bottom:12px">
+        <label>Price (USD / student / month)</label>
+        <input type="number" id="plan-price-${p}" value="${pl.usdPerStudentMonth||0}" step="0.01" min="0" oninput="markDirty()">
+      </div>
+      <div class="form-group" style="margin-bottom:12px">
+        <label>Student Cap ${p==='royal'?'(blank = unlimited)':''}</label>
+        <input type="number" id="plan-cap-${p}" value="${pl.cap||''}" min="0" placeholder="${p==='royal'?'Unlimited':''}" oninput="markDirty()">
+      </div>
+      <div class="form-group">
+        <label>Overage Rate (USD / extra student)</label>
+        <input type="number" id="plan-ov-${p}" value="${pl.overageUSD||0}" step="0.01" min="0" oninput="markDirty()">
+      </div>
+    </div>`;
+  });
+  document.getElementById('planCards').innerHTML = html;
+  document.getElementById('cfg-annualDiscountPct').value = CFG.annualDiscountPct || 20;
+  document.getElementById('cfg-taxPct').value = CFG.taxPct || 18;
+  document.getElementById('cfg-addonMonthlyINR').value = CFG.addonMonthlyINR || 500;
+}
+
+// ── Modules Tab ───────────────────────────────────────────────────────────────
+function renderModulesTab() {
+  const list = document.getElementById('modulesList');
+  if (!CFG.modules || !CFG.modules.length) { list.innerHTML='<p style="color:#78716c;font-size:.85rem">No modules configured.</p>'; return; }
+  list.innerHTML = CFG.modules.map((m,i) => `
+  <div class="item-row">
+    <div class="item-icon">${m.icon||'📦'}</div>
+    <div class="item-info">
+      <div class="item-name">${esc(m.name)}</div>
+      <div class="item-desc">${esc(m.desc||'')} <span style="background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:4px;padding:1px 6px;font-size:.68rem;font-weight:700;margin-left:4px">${esc(m.badge||'')}</span></div>
+    </div>
+    <div class="item-actions">
+      <label class="switch"><input type="checkbox" ${m.enabled?'checked':''} onchange="toggleItem('modules',${i},this.checked)"><span class="slider"></span></label>
+      <button class="btn btn-secondary btn-sm" onclick="openEditModuleModal(${i})">✏️ Edit</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteItem('modules',${i})">🗑️</button>
+    </div>
+  </div>`).join('');
+}
+
+// ── Add-ons Tab ───────────────────────────────────────────────────────────────
+function renderAddonsTab() {
+  const list = document.getElementById('addonsList');
+  if (!CFG.addons || !CFG.addons.length) { list.innerHTML='<p style="color:#78716c;font-size:.85rem">No add-ons configured. Click "+ Add Add-on" to create one.</p>'; return; }
+  list.innerHTML = CFG.addons.map((a,i) => `
+  <div class="item-row">
+    <div class="item-icon">${a.icon||'➕'}</div>
+    <div class="item-info">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="item-name">${esc(a.name)}</span>
+        <span style="background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;border-radius:6px;padding:2px 8px;font-size:.76rem;font-weight:800;">₹${a.priceINR !== undefined ? a.priceINR : 500} / mo</span>
+      </div>
+      <div class="item-desc">${esc(a.desc||'')} <span style="background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:4px;padding:1px 6px;font-size:.68rem;font-weight:700;margin-left:4px">${esc(a.badge||'')}</span></div>
+    </div>
+    <div class="item-actions">
+      <label class="switch"><input type="checkbox" ${a.enabled?'checked':''} onchange="toggleItem('addons',${i},this.checked)"><span class="slider"></span></label>
+      <button class="btn btn-secondary btn-sm" onclick="openEditAddonModal(${i})">✏️ Edit</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteItem('addons',${i})">🗑️</button>
+    </div>
+  </div>`).join('');
+}
+
+function toggleItem(type, idx, val) {
+  CFG[type][idx].enabled = val;
+  markDirty();
+}
+
+function deleteItem(type, idx) {
+  if (!confirm('Delete "' + CFG[type][idx].name + '"? This cannot be undone.')) return;
+  CFG[type].splice(idx, 1);
+  if (type==='modules') renderModulesTab(); else renderAddonsTab();
+  markDirty();
+}
+
+function getItemForm(item, isAddon) {
+  item = item || {};
+  return `
+  <div class="form-group"><label>Name *</label><input type="text" id="f-name" value="${esc(item.name||'')}"></div>
+  ${isAddon ? `
+  <div class="form-group">
+    <label>Monthly Price in INR (₹) *</label>
+    <input type="number" id="f-price" value="${item.priceINR !== undefined ? item.priceINR : (CFG.addonMonthlyINR || 500)}" min="0" step="10">
+    <span style="font-size:0.75rem;color:#64748b;">Monthly rate for this add-on (auto-converted to USD/EUR based on client currency).</span>
+  </div>` : ''}
+  <div class="form-group"><label>Icon (emoji)</label><input type="text" id="f-icon" value="${esc(item.icon||'')}" placeholder="e.g. 🚌" maxlength="4" style="width:80px"></div>
+  <div class="form-group"><label>Badge Label</label><input type="text" id="f-badge" value="${esc(item.badge||'')}" placeholder="e.g. Fleet &amp; GPS"></div>
+  <div class="form-group"><label>Description</label><input type="text" id="f-desc" value="${esc(item.desc||'')}" placeholder="Short one-line description"></div>`;
+}
+
+function openAddAddonModal() {
+  modalMode='add-addon'; modalEditIdx=-1;
+  document.getElementById('modalTitle').textContent='➕ New Add-on';
+  document.getElementById('modalBody').innerHTML = getItemForm({}, true);
+  document.getElementById('crudModal').classList.add('open');
+}
+function openEditAddonModal(i) {
+  modalMode='edit-addon'; modalEditIdx=i;
+  document.getElementById('modalTitle').textContent='✏️ Edit Add-on';
+  document.getElementById('modalBody').innerHTML = getItemForm(CFG.addons[i], true);
+  document.getElementById('crudModal').classList.add('open');
+}
+function openAddModuleModal() {
+  modalMode='add-module'; modalEditIdx=-1;
+  document.getElementById('modalTitle').textContent='🧩 New Module';
+  document.getElementById('modalBody').innerHTML = getItemForm({}, false);
+  document.getElementById('crudModal').classList.add('open');
+}
+function openEditModuleModal(i) {
+  modalMode='edit-module'; modalEditIdx=i;
+  document.getElementById('modalTitle').textContent='✏️ Edit Module';
+  document.getElementById('modalBody').innerHTML = getItemForm(CFG.modules[i], false);
+  document.getElementById('crudModal').classList.add('open');
+}
+function closeModal() { document.getElementById('crudModal').classList.remove('open'); }
+
+function saveModalItem() {
+  const name = document.getElementById('f-name').value.trim();
+  if (!name) { alert('Name is required.'); return; }
+  const priceEl = document.getElementById('f-price');
+  const priceINR = priceEl ? (parseFloat(priceEl.value) || 0) : 500;
+
+  const item = {
+    id: name.toLowerCase().replace(/[^a-z0-9]/g,'_') + '_' + Date.now(),
+    name,
+    icon:    document.getElementById('f-icon').value.trim() || '📦',
+    badge:   document.getElementById('f-badge').value.trim(),
+    desc:    document.getElementById('f-desc').value.trim(),
+    priceINR: priceINR,
+    enabled: true
+  };
+  if (modalMode==='add-addon')    { CFG.addons.push(item);  renderAddonsTab(); }
+  if (modalMode==='add-module')   { CFG.modules.push(item); renderModulesTab(); }
+  if (modalMode==='edit-addon')   { Object.assign(CFG.addons[modalEditIdx],  {name:item.name,icon:item.icon,badge:item.badge,desc:item.desc,priceINR:item.priceINR}); renderAddonsTab(); }
+  if (modalMode==='edit-module')  { Object.assign(CFG.modules[modalEditIdx], {name:item.name,icon:item.icon,badge:item.badge,desc:item.desc}); renderModulesTab(); }
+  closeModal();
+  markDirty();
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// SALES CRM & VISITOR JOURNEYS DASHBOARD
+// ══════════════════════════════════════════════════════════════════════════════
+async function loadVisitors(silent) {
+  try {
+    const range = (document.getElementById('rangeFilter') || {}).value || 'all';
+    const r = await fetch('/api/journey/analytics?range=' + encodeURIComponent(range), {
+      headers: { 'x-admin-token': TOKEN }
+    });
+    if (!r.ok) {
+      const msg = r.status === 404
+        ? '⚠️ Server needs restart! Please stop and re-run "node server.js" (or start.bat) so the new CRM analytics API (/api/journey/analytics) loads.'
+        : '⚠️ Failed to load CRM analytics (HTTP ' + r.status + ').';
+      document.getElementById('crmSummaryNote').textContent = 'Server Update Required';
+      document.getElementById('crmKpiGrid').innerHTML = `<div style="grid-column:1/-1;background:#fef2f2;border:1.5px solid #fecaca;color:#b91c1c;padding:16px 20px;border-radius:10px;font-weight:700;font-size:.86rem">${msg}</div>`;
+      if (!silent) showToast(msg, true);
+      return;
+    }
+    ANALYTICS = await r.json();
+    ALL_VISITORS = ANALYTICS.leads || [];
+    renderPipelineCounts();
+    renderCrmKpis();
+    renderFunnel();
+    renderProduct20Scorecard();
+    renderFeatureHeatmap();
+    renderIntentAndCompetitor();
+    renderTimelineAndSources();
+    renderSalesReadiness();
+    renderInstitutionEngagement();
+    filterVisitors();
+    if (ACTIVE_DRAWER_SID && !silent) {
+      const updated = ALL_VISITORS.find(v => v.sessionId === ACTIVE_DRAWER_SID);
+      if (updated) renderLeadDrawer(updated);
+    }
+  } catch (e) {
+    console.error('Could not load CRM analytics', e);
+  }
+}
+
+function renderPipelineCounts() {
+  const c = ANALYTICS.crmMetrics;
+  document.getElementById('liveBadgeCount').textContent = ALL_VISITORS.length + ' Leads';
+  document.getElementById('cnt-all').textContent = ALL_VISITORS.length;
+  document.getElementById('cnt-followup').textContent = c.followUpRequired;
+  document.getElementById('cnt-high').textContent = c.purchaseIntent.high;
+  document.getElementById('cnt-demo-trial').textContent = ALL_VISITORS.filter(v => v.flags.demoStarted || v.flags.freeTrialStarted).length;
+  document.getElementById('cnt-commercial').textContent = ALL_VISITORS.filter(v => v.flags.proposalGenerated || v.hasConverted || v.crm.status === 'Won').length;
+  document.getElementById('cnt-ready').textContent = ALL_VISITORS.filter(v => v.salesReadinessScore >= 70).length;
+  renderCrmStatusFilterOptions();
+}
+
+function renderCrmStatusFilterOptions() {
+  const sel = document.getElementById('crmStatusFilter');
+  if (!sel) return;
+  const currentVal = sel.value;
+  const baseStatuses = ['New', 'Contacted', 'Demo Scheduled', 'Proposal Sent', 'Follow-up Required', 'Won', 'Lost'];
+  const extraStatuses = [];
+  ALL_VISITORS.forEach(v => {
+    const st = (v.crm && v.crm.status) || 'New';
+    if (!baseStatuses.includes(st) && !extraStatuses.includes(st)) extraStatuses.push(st);
+  });
+  const allStatuses = [...baseStatuses, ...extraStatuses];
+  const countFor = (st) => {
+    if (st === 'Follow-up Required') {
+      return ALL_VISITORS.filter(v => ((v.crm && v.crm.status) || 'New') === 'Follow-up Required' || Boolean(v.followUpRequired)).length;
+    }
+    return ALL_VISITORS.filter(v => ((v.crm && v.crm.status) || 'New') === st).length;
+  };
+  sel.innerHTML = `<option value="">All CRM Statuses (${ALL_VISITORS.length})</option>` +
+    allStatuses.map(st => `<option value="${esc(st)}">${esc(st)} (${countFor(st)})</option>`).join('');
+  if (currentVal && allStatuses.includes(currentVal)) sel.value = currentVal;
+}
+
+function setPipelinePreset(preset, btn) {
+  PIPELINE_PRESET = preset;
+  document.querySelectorAll('#pipelinePills .pipeline-pill').forEach(p => p.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  filterVisitors();
+}
+
+function resetLeadFilters() {
+  PIPELINE_PRESET = 'all';
+  document.querySelectorAll('#pipelinePills .pipeline-pill').forEach((p, idx) => p.classList.toggle('active', idx === 0));
+  document.getElementById('visitorSearch').value = '';
+  document.getElementById('crmStatusFilter').value = '';
+  document.getElementById('intentFilter').value = '';
+  document.getElementById('planFilter').value = '';
+  document.getElementById('typeFilter').value = '';
+  filterVisitors();
+}
+
+// ── Band 1: 15 Sales CRM KPIs ─────────────────────────────────────────────────
+function renderCrmKpis() {
+  const m = ANALYTICS.crmMetrics;
+  const convTimeDisplay = m.avgTimeToConversionHours === 0
+    ? '—'
+    : (m.avgTimeToConversionDays >= 1 ? m.avgTimeToConversionDays + ' days' : m.avgTimeToConversionHours + ' hrs');
+
+  const cards = [
+    { label:'Total Leads', value: m.totalLeads, meta: `${m.identifiedLeads} named/contactable`, color:'#ea580c', preset:'all' },
+    { label:'Active Leads (24h)', value: m.activeLeads, meta: 'Currently engaging (open)', color:'#16a34a' },
+    { label:'Returning Visitors', value: m.returningVisitors, meta: 'Multi-visit prospect accounts', color:'#2563eb' },
+    { label:'Demo Viewed', value: m.demoViewed, meta: 'Explored interactive demos', color:'#ea580c', preset:'demo_trial' },
+    { label:'Feature Interest', value: esc(m.featureInterest.name), meta: `${m.featureInterest.count} lead interactions`, color:'#7c3aed', smallVal:true },
+    { label:'Pricing Viewed', value: m.pricingViewed, meta: 'Visited plan / proposal pricing', color:'#0284c7' },
+    { label:'Plan Comparison', value: m.planComparison, meta: 'Switched plans / cycles / currencies', color:'#d97706' },
+    { label:'Trial Started', value: m.trialStarted, meta: 'Entered Free Trial / Sandbox', color:'#059669', preset:'demo_trial' },
+    { label:'Trial Completed', value: m.trialCompleted, meta: 'Trial accounts created / imported', color:'#047857' },
+    { label:'Lead Engagement Score', value: m.avgEngagementScore + ' / 100', meta: 'Avg interaction depth score', color:'#ea580c' },
+    { label:'Purchase Intent', value: `${m.purchaseIntent.high}H · ${m.purchaseIntent.medium}M · ${m.purchaseIntent.low}L`, meta: 'High / Medium / Low breakdown', color:'#dc2626', preset:'high', smallVal:true },
+    { label:'Drop-off Stage', value: esc(m.topDropOffStage.label), meta: `${m.topDropOffStage.count} leads stopped here`, color:'#b45309', smallVal:true },
+    { label:'Conversion Rate', value: m.conversionRate + '%', meta: `${m.convertedCount} Lead → Customer`, color:'#15803d', preset:'commercial' },
+    { label:'Follow-up Required', value: m.followUpRequired, meta: 'Click to filter needs outreach', color:'#dc2626', preset:'followup' },
+    { label:'Time to Conversion', value: convTimeDisplay, meta: 'Avg time to MOU / Account', color:'#6d28d9' }
+  ];
+
+  document.getElementById('crmSummaryNote').textContent = `${m.identifiedLeads} Identified · ${m.followUpRequired} Need Outreach`;
+  document.getElementById('crmKpiGrid').innerHTML = cards.map(c => `
+    <div class="kpi-card ${c.preset ? 'clickable' : ''}" style="border-top-color:${c.color}" ${c.preset ? `onclick="jumpToPreset('${c.preset}')"` : ''}>
+      <div class="kpi-label">${c.label}</div>
+      <div class="kpi-value" style="color:${c.color};${c.smallVal ? 'font-size:1.08rem;padding-top:4px;' : ''}">${c.value}</div>
+      <div class="kpi-meta">${c.meta}</div>
+    </div>
+  `).join('');
+}
+
+function jumpToPreset(preset) {
+  const pills = document.querySelectorAll('#pipelinePills .pipeline-pill');
+  const map = { all:0, followup:1, high:2, demo_trial:3, commercial:4, ready:5 };
+  setPipelinePreset(preset, pills[map[preset] || 0]);
+  document.getElementById('visitorsBody').scrollIntoView({ behavior:'smooth', block:'center' });
+}
+
+// ── Band 2A: Lead Journey Funnel ──────────────────────────────────────────────
+function renderFunnel() {
+  const funnel = ANALYTICS.advancedMetrics.leadJourneyFunnel || [];
+  const max = Math.max(...funnel.map(f => f.count), 1);
+  document.getElementById('funnelChart').innerHTML = funnel.map(f => {
+    const pct = Math.round((f.count / max) * 100);
+    return `
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:7px">
+        <div style="width:132px;font-size:.73rem;font-weight:600;color:#334155;text-align:right;flex-shrink:0">${esc(f.label)}</div>
+        <div style="flex:1;background:#f1f5f9;border-radius:6px;height:18px;overflow:hidden;position:relative">
+          <div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#f97316,#ea580c);border-radius:6px;transition:width .35s"></div>
+        </div>
+        <div style="width:82px;font-size:.72rem;font-weight:700;color:#0f172a;text-align:right;white-space:nowrap">
+          <span style="color:#ea580c">${f.count}</span> <span style="color:#94a3b8">(${f.pctOfTotal}%)</span>
+        </div>
+        <div style="width:52px;font-size:.68rem;color:#b45309;text-align:right;white-space:nowrap" title="Stopped at this stage">
+          ${f.dropOffCount > 0 ? '⏹ ' + f.dropOffCount : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ── Band 2B: All 20 Product Journey Metrics ───────────────────────────────────
+function renderProduct20Scorecard() {
+  const p = ANALYTICS.productMetrics;
+  const items = [
+    { name:'Total Product Views',           val: p.totalProductViews,           desc:'Total times product viewed' },
+    { name:'Unique Product Visitors',       val: p.uniqueProductVisitors,       desc:'Unique browsers/institutions' },
+    { name:'Demo Started',                  val: p.demoStarted,                 desc:'Started product demo' },
+    { name:'Demo Completed',                val: p.demoCompleted,               desc:'Completed demo walkthrough' },
+    { name:'Free Trial Started',            val: p.freeTrialStarted,            desc:'Started free trial / access' },
+    { name:'Institution Details Completed', val: p.institutionDetailsCompleted, desc:'Completed institution profile' },
+    { name:'Modules Selected',              val: p.modulesSelected,             desc:'Explored / selected modules' },
+    { name:'Add-ons Selected',              val: p.addonsSelected,              desc:'Selected optional add-ons' },
+    { name:'Configuration Completed',       val: p.configurationCompleted,      desc:'Completed 5-module calibration' },
+    { name:'Plan Viewed',                   val: p.planViewed,                  desc:'Reached plan selection' },
+    { name:'Plan Selected',                 val: p.planSelected,                desc:'Picked subscription plan' },
+    { name:'Proposal Generated',            val: p.proposalGenerated,           desc:'Generated quotation proposal' },
+    { name:'MOU Signed',                    val: p.mouSigned,                   desc:'Executed digital MOU' },
+    { name:'Invoice Generated',             val: p.invoiceGenerated,            desc:'Tax invoice created' },
+    { name:'Payment Completed',             val: p.paymentCompleted,            desc:'Confirmed / paid invoice' },
+    { name:'Account Created',               val: p.accountCreated,              desc:'Superadmin account provisioned' },
+    { name:'Class Setup Completed',         val: p.classSetupCompleted,         desc:'Classes / batches configured' },
+    { name:'Data Import Completed',         val: p.dataImportCompleted,         desc:'Student master import done' },
+    { name:'Setup Completion Rate',         val: p.setupCompletionRate + '%',   desc:'% completing full onboarding' }
+  ];
+  document.getElementById('product20Grid').innerHTML = items.map(it => `
+    <div class="pm-box">
+      <div class="pm-num">${it.val}</div>
+      <div class="pm-name">${it.name}</div>
+      <div class="pm-desc">${it.desc}</div>
+    </div>
+  `).join('');
+}
+
+// ── Band 3.1: Feature Interest Heatmap ────────────────────────────────────────
+function renderFeatureHeatmap() {
+  const rows = ANALYTICS.advancedMetrics.featureInterestHeatmap || [];
+  const maxCell = Math.max(...rows.flatMap(r => [r.School, r.Institute, r.College]), 1);
+  const heatStyle = (v) => {
+    if (!v) return 'background:#f8fafc;color:#94a3b8;';
+    const alpha = Math.min(0.85, 0.14 + (v / maxCell) * 0.7);
+    const text = (v / maxCell) > 0.55 ? '#ffffff' : '#9a3412';
+    return `background:rgba(249,115,22,${alpha.toFixed(2)});color:${text};`;
+  };
+  document.getElementById('heatmapTable').innerHTML = `
+    <thead>
+      <tr>
+        <th>Feature / Module</th>
+        <th>Category</th>
+        <th style="text-align:center">School</th>
+        <th style="text-align:center">Institute</th>
+        <th style="text-align:center">College</th>
+        <th style="text-align:right">Total Hits</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${rows.map(r => `
+        <tr>
+          <td style="font-weight:700">${esc(r.name)}</td>
+          <td><span class="badge ${r.category === 'Core Module' ? 'badge-blue' : 'badge-orange'}">${r.category}</span></td>
+          <td><div class="heat-cell" style="${heatStyle(r.School)}">${r.School}</div></td>
+          <td><div class="heat-cell" style="${heatStyle(r.Institute)}">${r.Institute}</div></td>
+          <td><div class="heat-cell" style="${heatStyle(r.College)}">${r.College}</div></td>
+          <td style="text-align:right;font-weight:800;color:#ea580c">${r.totalInterest}</td>
+        </tr>
+      `).join('')}
+    </tbody>
+  `;
+}
+
+// ── Band 3.2: Lead Intent Score & Competitor Comparison Interest ──────────────
+function renderIntentAndCompetitor() {
+  const intent = ANALYTICS.advancedMetrics.leadIntentDistribution;
+  const comp = ANALYTICS.advancedMetrics.competitorComparisonInterest;
+  const tot = Math.max(intent.total, 1);
+  const hPct = Math.round((intent.high / tot) * 100);
+  const mPct = Math.round((intent.medium / tot) * 100);
+  const lPct = Math.max(0, 100 - hPct - mPct);
+
+  document.getElementById('intentAndCompetitorBox').innerHTML = `
+    <div style="margin-bottom:18px">
+      <div style="display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;margin-bottom:6px">
+        <span>Lead Intent Score Distribution (Avg Engagement: ${intent.avgScore}/100)</span>
+        <span>${intent.total} Leads</span>
+      </div>
+      <div style="display:flex;height:14px;border-radius:8px;overflow:hidden;background:#f1f5f9;margin-bottom:10px">
+        <div style="width:${hPct}%;background:#16a34a" title="High Intent: ${intent.high}"></div>
+        <div style="width:${mPct}%;background:#f97316" title="Medium Intent: ${intent.medium}"></div>
+        <div style="width:${lPct}%;background:#cbd5e1" title="Low Intent: ${intent.low}"></div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:.76rem">
+        <span class="badge badge-green">🔥 High: ${intent.high} (${hPct}%)</span>
+        <span class="badge badge-orange">🌤 Medium: ${intent.medium} (${mPct}%)</span>
+        <span class="badge badge-slate">❄️ Low: ${intent.low} (${lPct}%)</span>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid #f1f5f9;padding-top:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="font-size:.82rem;font-weight:800;color:#0f172a">⚖️ Competitor Comparison &amp; TCO Interest</div>
+        <span class="badge badge-purple">${comp.totalLeadsWithInterest} Leads · ${comp.totalSignals} Signals</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px;text-align:center">
+          <div style="font-weight:900;font-size:1.1rem;color:#6d28d9">${comp.breakdown.multiPlan}</div>
+          <div style="font-size:.68rem;color:#64748b">Multi-Plan Compare</div>
+        </div>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px;text-align:center">
+          <div style="font-weight:900;font-size:1.1rem;color:#0284c7">${comp.breakdown.multiCycleOrCurrency}</div>
+          <div style="font-size:.68rem;color:#64748b">Cycle / Currency TCO</div>
+        </div>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px;text-align:center">
+          <div style="font-weight:900;font-size:1.1rem;color:#ea580c">${comp.breakdown.competitorQueries}</div>
+          <div style="font-size:.68rem;color:#64748b">Comparison Queries</div>
+        </div>
+      </div>
+      ${comp.topLeads.length ? comp.topLeads.map(tl => `
+        <div onclick="openLeadDrawer('${tl.sessionId}')" style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:.75rem;border-bottom:1px solid #f8fafc" onmouseover="this.style.background='#fff7ed'" onmouseout="this.style.background='transparent'">
+          <span style="font-weight:700">${esc(tl.institutionName)}</span>
+          <span style="color:#6d28d9;font-size:.7rem">${esc((tl.triggers||[]).join(', ') || 'Plan Comparison')}</span>
+        </div>
+      `).join('') : '<div style="font-size:.75rem;color:#94a3b8">No comparison signals captured in this range yet.</div>'}
+    </div>
+  `;
+}
+
+// ── Band 3.3: Engagement Timeline & Lead Source Performance ───────────────────
+function renderTimelineAndSources() {
+  const tl = ANALYTICS.advancedMetrics.engagementTimeline || [];
+  const sources = ANALYTICS.advancedMetrics.leadSourcePerformance || [];
+
+  const maxLeads = Math.max(...tl.map(d => d.leads), 1);
+  const tlHtml = tl.length ? tl.map(d => {
+    const pct = Math.round((d.leads / maxLeads) * 100);
+    return `
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:.74rem">
+        <div style="width:78px;color:#64748b;font-family:monospace">${esc(d.date.slice(5))}</div>
+        <div style="flex:1;background:#f1f5f9;height:14px;border-radius:4px;overflow:hidden">
+          <div style="width:${pct}%;height:100%;background:#ea580c"></div>
+        </div>
+        <div style="width:155px;text-align:right;color:#334155;white-space:nowrap">
+          <strong>${d.leads}</strong> leads · ${d.views} views · <span style="color:#16a34a">${d.conversions} conv</span>
+        </div>
+      </div>
+    `;
+  }).join('') : '<div style="font-size:.75rem;color:#94a3b8">No daily timeline data yet.</div>';
+
+  const srcHtml = sources.length ? `
+    <table style="margin-top:8px">
+      <thead><tr><th>Source / Channel</th><th>Leads</th><th>Named</th><th>Avg Score</th><th>Conv %</th></tr></thead>
+      <tbody>
+        ${sources.map(s => `
+          <tr>
+            <td style="font-weight:700">${esc(s.channel)}</td>
+            <td>${s.leads}</td>
+            <td>${s.identified}</td>
+            <td><span class="badge badge-orange">${s.avgEngagementScore}/100</span></td>
+            <td><span class="badge badge-green">${s.conversionRate}%</span></td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  ` : '';
+
+  document.getElementById('timelineAndSourceBox').innerHTML = `
+    <div style="margin-bottom:14px">
+      <div style="font-size:.78rem;font-weight:800;color:#0f172a;margin-bottom:8px">📅 Daily Engagement Timeline</div>
+      ${tlHtml}
+    </div>
+    <div style="border-top:1px solid #f1f5f9;padding-top:12px">
+      <div style="font-size:.78rem;font-weight:800;color:#0f172a;margin-bottom:4px">📣 Lead Source Performance</div>
+      ${srcHtml}
+    </div>
+  `;
+}
+
+// ── Band 3.4: Sales Readiness Score ───────────────────────────────────────────
+function renderSalesReadiness() {
+  const dist = ANALYTICS.advancedMetrics.salesReadinessDistribution;
+  const board = ANALYTICS.advancedMetrics.salesReadinessLeaderboard || [];
+  document.getElementById('salesReadinessBox').innerHTML = `
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+      <span class="badge badge-green">⚡ Ready Now (≥70): ${dist.readyNow}</span>
+      <span class="badge badge-orange">🌤 Warm (40–69): ${dist.warm}</span>
+      <span class="badge badge-slate">🌱 Early (&lt;40): ${dist.early}</span>
+    </div>
+    ${board.length ? `
+      <table>
+        <thead><tr><th>Lead / Institution</th><th>Contact</th><th>Stage</th><th>Readiness</th><th>Status</th></tr></thead>
+        <tbody>
+          ${board.map(r => `
+            <tr class="lead-row" onclick="openLeadDrawer('${r.sessionId}')">
+              <td style="font-weight:700">${esc(r.institutionName)}</td>
+              <td style="font-size:.73rem">${esc(r.contactPerson)} ${r.contactPhone ? '<br>' + esc(r.contactPhone) : ''}</td>
+              <td><span class="badge badge-orange">${esc(r.furthestStepLabel)}</span></td>
+              <td><strong style="color:${r.salesReadinessScore>=70?'#15803d':'#ea580c'}">${r.salesReadinessScore}/100</strong></td>
+              <td><span class="badge badge-blue">${esc(r.crmStatus)}</span></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    ` : '<div style="font-size:.78rem;color:#94a3b8">No scored leads yet.</div>'}
+  `;
+}
+
+// ── Band 4: Institution-wise Engagement ───────────────────────────────────────
+function renderInstitutionEngagement() {
+  const insts = ANALYTICS.advancedMetrics.institutionEngagement || [];
+  document.getElementById('instCountBadge').textContent = insts.length + ' Accounts';
+  const tbody = document.getElementById('institutionBody');
+  if (!insts.length) {
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:24px;color:#94a3b8">No institution engagement data yet.</td></tr>';
+    return;
+  }
+  const intentCls = { High:'badge-green', Medium:'badge-orange', Low:'badge-slate' };
+  tbody.innerHTML = insts.map(g => `
+    <tr class="lead-row" onclick="openLeadDrawer('${g.latestSessionId}')">
+      <td style="font-weight:800;color:#0f172a">${esc(g.institutionName)}</td>
+      <td>${esc(g.institutionType)} ${g.studentStrength ? '· <strong>' + g.studentStrength + '</strong> stu' : ''}</td>
+      <td style="font-size:.74rem">${esc(g.contactPerson||'—')}${g.contactEmail ? '<br><span style="color:#64748b">' + esc(g.contactEmail) + '</span>' : ''}</td>
+      <td><strong>${g.sessionsCount}</strong> sess / <strong>${g.totalViews}</strong> views</td>
+      <td><span class="badge badge-orange">${esc(g.furthestStepLabel)}</span></td>
+      <td><strong>${g.maxEngagement}/100</strong></td>
+      <td><span class="badge ${intentCls[g.intentLevel]||'badge-slate'}">${g.intentLevel}</span> <span class="badge badge-blue">${g.maxReadiness}/100</span></td>
+      <td style="font-size:.72rem;max-width:180px">${g.addons.length ? esc(g.addons.join(', ')) : 'Core 5'}</td>
+      <td><span class="badge badge-slate">${esc(g.crmStatus)}</span></td>
+    </tr>
+  `).join('');
+}
+
+// ── Band 5: Incoming Leads CRM Table ──────────────────────────────────────────
+function filterVisitors() {
+  const q  = (document.getElementById('visitorSearch').value || '').toLowerCase();
+  const sf = document.getElementById('crmStatusFilter').value;
+  const inf = document.getElementById('intentFilter').value;
+  const pf = document.getElementById('planFilter').value;
+  const tf = document.getElementById('typeFilter').value;
+
+  const filtered = ALL_VISITORS.filter(v => {
+    if (PIPELINE_PRESET === 'followup' && !v.followUpRequired) return false;
+    if (PIPELINE_PRESET === 'high' && v.intentLevel !== 'High') return false;
+    if (PIPELINE_PRESET === 'demo_trial' && !(v.flags.demoStarted || v.flags.freeTrialStarted)) return false;
+    if (PIPELINE_PRESET === 'commercial' && !(v.flags.proposalGenerated || v.hasConverted || v.crm.status === 'Won')) return false;
+    if (PIPELINE_PRESET === 'ready' && v.salesReadinessScore < 70) return false;
+
+    const crmSt = (v.crm && v.crm.status) || 'New';
+    if (sf) {
+      if (sf === 'Follow-up Required') {
+        if (crmSt !== 'Follow-up Required' && !v.followUpRequired) return false;
+      } else if (crmSt !== sf) {
+        return false;
+      }
+    }
+    if (inf && v.intentLevel !== inf) return false;
+    if (pf && v.selectedPlan !== pf) return false;
+    if (tf && v.institutionType !== tf) return false;
+
+    if (q) {
+      const hay = [v.institutionName, v.contactPerson, v.contactEmail, v.contactPhone, v.selectedPlan, v.sessionId, v.sourceChannel].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById('filteredLeadCount').textContent = filtered.length + ' of ' + ALL_VISITORS.length + ' shown';
+  renderVisitorRows(filtered);
+}
+
+function renderVisitorRows(list) {
+  const intentBadge = { High:'badge-green', Medium:'badge-orange', Low:'badge-slate' };
+  const statusBadge = {
+    'New':'badge-blue', 'Contacted':'badge-purple', 'Demo Scheduled':'badge-amber',
+    'Proposal Sent':'badge-orange', 'Follow-up Required':'badge-red', 'Won':'badge-green', 'Lost':'badge-slate'
+  };
+  const tbody = document.getElementById('visitorsBody');
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:32px;color:#78716c">No incoming leads match these filters.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = list.map(v => {
+    const engColor = v.engagementScore >= 60 ? '#16a34a' : (v.engagementScore >= 30 ? '#f97316' : '#94a3b8');
+    const st = (v.crm && v.crm.status) || 'New';
+    return `
+      <tr class="lead-row" onclick="openLeadDrawer('${v.sessionId}')">
+        <td style="white-space:nowrap;font-size:.73rem;color:#64748b">${fmtDateTime(v.lastSeen || v.startedAt)}${v.isReturning ? '<br><span class="badge badge-blue">Returning</span>' : ''}</td>
+        <td>
+          <div style="font-weight:800;color:#0f172a">${v.institutionName ? esc(v.institutionName) : '<span style="color:#94a3b8;font-weight:500">Anonymous Visitor</span>'}</div>
+          <div style="font-size:.69rem;color:#94a3b8;font-family:monospace">${esc((v.sessionId||'').slice(-10))} · ${v.viewCount||1} view(s)</div>
+          ${v.demoRequestRef ? `<div style="margin-top:3px"><span class="badge badge-amber">${esc(v.demoRequestRef)}</span> ${v.vmsLeadId ? `<span class="badge badge-green">${esc(v.vmsLeadId)}</span>` : ''}</div>` : ''}
+        </td>
+        <td style="font-size:.74rem">
+          ${v.contactPerson ? '<strong>' + esc(v.contactPerson) + '</strong><br>' : ''}
+          ${v.contactEmail ? '<span style="color:#475569">' + esc(v.contactEmail) + '</span><br>' : ''}
+          ${v.contactPhone ? '<span style="color:#0284c7">' + esc(v.contactPhone) + '</span>' : (!v.contactPerson && !v.contactEmail ? '—' : '')}
+        </td>
+        <td style="font-size:.75rem">${esc(v.institutionType||'—')}<br><strong>${v.studentStrength ? v.studentStrength + ' stu' : '—'}</strong></td>
+        <td style="font-size:.73rem"><span class="badge badge-slate">${esc(v.sourceChannel||'Direct')}</span>${v.selectedPlan ? '<br><span class="badge badge-amber" style="margin-top:3px">' + esc(v.selectedPlan) + '</span>' : ''}</td>
+        <td>
+          <span class="badge badge-orange">${esc(v.furthestStepLabel)}</span>
+          ${v.dropOffStage ? '<div style="font-size:.67rem;color:#b45309;margin-top:2px">Stopped here</div>' : '<div style="font-size:.67rem;color:#15803d;margin-top:2px">✓ Onboarded</div>'}
+        </td>
+        <td>
+          <div class="score-pill">
+            <span class="score-bar"><span class="score-fill" style="width:${v.engagementScore}%;background:${engColor}"></span></span>
+            <span>${v.engagementScore}</span>
+          </div>
+        </td>
+        <td><span class="badge ${intentBadge[v.intentLevel]||'badge-slate'}">${v.intentLevel}</span></td>
+        <td><strong style="color:${v.salesReadinessScore>=70?'#15803d':'#334155'}">${v.salesReadinessScore}/100</strong></td>
+        <td>
+          <span class="badge ${statusBadge[st]||'badge-blue'}">${esc(st)}</span>
+          ${v.followUpRequired ? '<div style="font-size:.66rem;color:#dc2626;font-weight:700;margin-top:2px">📞 Follow-up</div>' : ''}
+        </td>
+        <td onclick="event.stopPropagation()">
+          <button class="btn btn-secondary btn-sm" onclick="openLeadDrawer('${v.sessionId}')">Open</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteVisitor('${v.sessionId}')">🗑️</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+// ── CRM Lead Detail Drawer ────────────────────────────────────────────────────
+function openLeadDrawer(sessionId) {
+  const lead = ALL_VISITORS.find(v => v.sessionId === sessionId);
+  if (!lead) return;
+  ACTIVE_DRAWER_SID = sessionId;
+  renderLeadDrawer(lead);
+  document.getElementById('leadDrawerBg').classList.add('open');
+}
+
+function closeLeadDrawer() {
+  ACTIVE_DRAWER_SID = null;
+  document.getElementById('leadDrawerBg').classList.remove('open');
+}
+
+function renderLeadDrawer(v) {
+  document.getElementById('drawerInstName').textContent = v.institutionName || 'Anonymous Visitor (' + (v.sessionId||'').slice(-8) + ')';
+  document.getElementById('drawerSubMeta').textContent =
+    `${v.institutionType || 'School'} · ${v.studentStrength ? v.studentStrength + ' students' : 'Strength unknown'} · Started ${fmtDateTime(v.startedAt)}`;
+
+  const events = Array.isArray(v.events) && v.events.length
+    ? [...v.events].reverse()
+    : (v.steps || []).map(s => ({ type:'step_view', stepId:s, ts: v.lastSeen || v.startedAt }));
+
+  const notes = (v.crm && Array.isArray(v.crm.notes)) ? v.crm.notes : [];
+  const statuses = ['New','Contacted','Demo Scheduled','Proposal Sent','Follow-up Required','Won','Lost'];
+  const modCfgs = v.moduleConfigs || {};
+  const modCfgKeys = Object.keys(modCfgs);
+  const classesList = Array.isArray(v.classesList) ? v.classesList : [];
+  const est = v.billingEstimate || null;
+  const sigImg = (typeof v.signedSignatureData === 'string' && v.signedSignatureData.startsWith('data:image/png;base64,'))
+    ? v.signedSignatureData : null;
+
+  document.getElementById('leadDrawerBody').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px">
+      <div class="pm-box"><div class="pm-num">${v.engagementScore}/100</div><div class="pm-name">Engagement</div></div>
+      <div class="pm-box"><div class="pm-num">${v.salesReadinessScore}/100</div><div class="pm-name">Sales Readiness</div></div>
+      <div class="pm-box"><div class="pm-num">${v.intentLevel}</div><div class="pm-name">Purchase Intent</div></div>
+    </div>
+
+    <div class="drawer-section">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div class="drawer-section-title" style="margin-bottom:0">📞 Prospect Contact &amp; Deal Details</div>
+        <button class="btn btn-secondary btn-sm" onclick="downloadLeadJson('${v.sessionId}')">⬇ Onboarding JSON</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.8rem">
+        <div><strong>Contact:</strong> ${esc(v.contactPerson||'—')}</div>
+        <div><strong>Academic Year:</strong> ${esc(v.academicYear||'2026 - 2027')}</div>
+        <div><strong>Email:</strong> ${v.contactEmail ? `<a href="mailto:${esc(v.contactEmail)}" style="color:#ea580c">${esc(v.contactEmail)}</a>` : '—'}</div>
+        <div><strong>Phone:</strong> ${v.contactPhone ? `<a href="tel:${esc(v.contactPhone)}" style="color:#0284c7">${esc(v.contactPhone)}</a>` : '—'}</div>
+        <div><strong>Source:</strong> ${esc(v.sourceChannel||'Direct')} (${esc(v.entryPath||'trial')})</div>
+        <div><strong>Plan / Cycle:</strong> ${esc(v.selectedPlan||'None')} (${esc(v.billingCycle||'annual')} · ${esc(v.currency||'INR')})</div>
+        <div><strong>Proposal #:</strong> <span style="font-family:monospace">${esc(v.proposalNumber||'—')}</span></div>
+        <div><strong>Invoice #:</strong> <span style="font-family:monospace">${esc(v.invoiceNumber||'—')}</span></div>
+        <div><strong>Est. Deal Value:</strong> ${est ? `<strong>${esc(est.currencyCode)} ${Number(est.grandTotal||0).toLocaleString()}</strong>` : '—'}</div>
+        <div><strong>Time to Convert:</strong> ${v.hasConverted ? fmtDuration(v.timeToConversionMs) : 'Not yet converted'}</div>
+      </div>
+      <div style="margin-top:8px;font-size:.76rem;color:#475569">
+        <strong>Add-ons:</strong> ${(v.addons||[]).length ? esc(v.addons.join(', ')) : 'None'}<br>
+        <strong>Comparison Signals:</strong> ${(v.competitorTriggers||[]).length ? esc(v.competitorTriggers.join(', ')) : 'None detected'}
+      </div>
+    </div>
+
+    ${v.demoRequestRef ? `
+    <div class="drawer-section" style="border-color:#fed7aa;background:#fffaf5">
+      <div class="drawer-section-title">📅 Demo Request &amp; VMS Presales Integration</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.78rem">
+        <div><strong>Enquiry Ref:</strong> <span style="font-family:monospace;color:#ea580c;font-weight:800">${esc(v.demoRequestRef)}</span></div>
+        <div><strong>VMS Lead ID:</strong> <span style="font-family:monospace;font-weight:800">${esc(v.vmsLeadId||'Pending')}</span></div>
+        <div><strong>VMS Sync Status:</strong> <span class="badge ${v.vmsSyncStatus==='Successfully Created'?'badge-green':(v.vmsSyncStatus==='Duplicate'?'badge-amber':'badge-red')}">${esc(v.vmsSyncStatus||'—')}</span></div>
+        <div><strong>Presales Stage:</strong> <span class="badge badge-purple">${esc(v.presalesStage||'Lead Verification')}</span></div>
+        <div><strong>Location:</strong> ${esc(v.location||'—')}</div>
+        <div><strong>Preferred Slot:</strong> ${esc(v.preferredDemoDate||'—')} ${esc(v.preferredDemoTime||'')} (${esc(v.timeZone||'')})</div>
+        <div style="grid-column:span 2"><strong>Modules of Interest:</strong> ${Array.isArray(v.modulesOfInterest) && v.modulesOfInterest.length ? esc(v.modulesOfInterest.join(', ')) : '—'}</div>
+        ${v.demoComments ? `<div style="grid-column:span 2"><strong>Comments:</strong> ${esc(v.demoComments)}</div>` : ''}
+        <div style="grid-column:span 2"><strong>Trial Account Association:</strong> ${v.trialAssociation && v.trialAssociation.found ? `<span class="badge badge-blue">Linked (${esc(v.trialAssociation.accountEmail || '')})</span>` : 'No prior trial found'}</div>
+      </div>
+    </div>` : ''}
+
+    <div class="drawer-section">
+      <div class="drawer-section-title">🔐 Superadmin, MOU &amp; Onboarding Data Store</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.78rem;margin-bottom:10px">
+        <div><strong>Superadmin Email:</strong> ${v.accountEmail ? `<span style="color:#047857;font-weight:700">${esc(v.accountEmail)}</span>` : '—'}</div>
+        <div><strong>Account Created:</strong> ${v.isAccountCreated || v.flags.accountCreated ? '<span class="badge badge-green">Yes ✓</span>' : '<span class="badge badge-slate">No</span>'}</div>
+        <div style="grid-column:span 2"><strong>Tenant Subdomain:</strong> ${v.accountSubdomain ? `<span style="font-family:monospace;color:#ea580c">${esc(v.accountSubdomain)}</span>` : '—'}</div>
+        <div><strong>MOU Signed:</strong> ${v.isSigned || v.flags.mouSigned ? '<span class="badge badge-green">Signed ✓</span>' : '<span class="badge badge-slate">Pending</span>'}</div>
+        <div><strong>Students Imported:</strong> <strong>${Number(v.importedStudentsCount)||0}</strong> records</div>
+      </div>
+      ${sigImg ? `
+        <div style="background:#fffaf5;border:1px solid #fed7aa;border-radius:8px;padding:8px 10px;margin-bottom:10px">
+          <div style="font-size:.7rem;font-weight:700;color:#9a3412;margin-bottom:4px">Captured MOU Signature ${v.signedAt ? '· ' + fmtDateTime(v.signedAt) : ''}</div>
+          <img src="${sigImg}" alt="MOU Signature" style="max-height:70px;background:#fff;border:1px solid #f3e2d2;border-radius:4px;padding:4px">
+        </div>
+      ` : ''}
+
+      <div style="font-size:.75rem;font-weight:800;color:#334155;margin:8px 0 4px">⚙️ Module Config Answers (${modCfgKeys.length} modules)</div>
+      ${modCfgKeys.length ? `
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;max-height:150px;overflow-y:auto;font-size:.73rem;margin-bottom:10px">
+          ${modCfgKeys.map(mk => {
+            const ans = modCfgs[mk] || {};
+            const vals = Object.values(ans).filter(Boolean).map(x => esc(x)).join(' · ');
+            return `<div style="padding:3px 0;border-bottom:1px dashed #e2e8f0"><strong>${esc(mk)}:</strong> ${vals || 'Configured'}</div>`;
+          }).join('')}
+        </div>
+      ` : '<div style="font-size:.74rem;color:#94a3b8;margin-bottom:8px">No module questionnaire answers saved yet.</div>'}
+
+      <div style="font-size:.75rem;font-weight:800;color:#334155;margin:8px 0 4px">🏫 Classes (${classesList.length || v.classesCount || 0})</div>
+      ${classesList.length ? `
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px 10px;max-height:110px;overflow-y:auto;font-size:.72rem;margin-bottom:8px">
+          ${classesList.map(c => `<span class="badge badge-orange" style="margin:2px">${esc(c.name)} (${esc(c.section)} · ${esc(c.stream)} · Cap ${c.capacity||45})</span>`).join('')}
+        </div>
+      ` : '<div style="font-size:.74rem;color:#94a3b8;margin-bottom:6px">No classes stored yet.</div>'}
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-section-title">💼 CRM Pipeline &amp; Follow-up Actions</div>
+      <div class="form-row" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+        <div class="form-group">
+          <label>Lead Status</label>
+          <select id="crmEditStatus">
+            ${statuses.map(st => `<option value="${st}" ${(v.crm.status||'New')===st?'selected':''}>${st}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Assigned Sales Owner</label>
+          <input type="text" id="crmEditOwner" value="${esc(v.crm.owner||'')}" placeholder="e.g. Rajesh / Pre-Sales">
+        </div>
+      </div>
+      <div class="form-row" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+        <div class="form-group">
+          <label>Next Follow-up Date</label>
+          <input type="date" id="crmEditFollowUp" value="${esc((v.crm.followUpDate||'').slice(0,10))}">
+        </div>
+        <div class="form-group" style="display:flex;align-items:flex-end">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:8px">
+            <input type="checkbox" id="crmEditPayment" ${v.flags.paymentCompleted ? 'checked' : ''} style="width:auto">
+            <span>💳 Payment Completed</span>
+          </label>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:10px">
+        <label>Add Sales Note / Call Outcome</label>
+        <textarea id="crmNewNote" rows="2" placeholder="Log call summary, pricing objection, or next step..."></textarea>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <button class="btn btn-primary" onclick="saveLeadCrm('${v.sessionId}')">💾 Update CRM Record</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteVisitor('${v.sessionId}')">🗑️ Delete Lead</button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-section-title">📝 Sales Notes (${notes.length})</div>
+      ${notes.length ? notes.map(n => `
+        <div style="padding:7px 0;border-bottom:1px solid #f1f5f9;font-size:.78rem">
+          <div style="color:#0f172a">${esc(n.text)}</div>
+          <div style="font-size:.68rem;color:#94a3b8;margin-top:2px">${fmtDateTime(n.ts)}</div>
+        </div>
+      `).join('') : '<div style="font-size:.76rem;color:#94a3b8">No sales notes added yet.</div>'}
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-section-title">🕒 Engagement Timeline (${events.length} Events)</div>
+      <div style="max-height:240px;overflow-y:auto">
+        ${events.map(ev => `
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div style="flex:1">
+              <div style="font-weight:700;color:#0f172a">${esc(ev.type)} <span style="color:#ea580c">→ ${esc(STEP_LABELS[ev.stepId] || ev.stepId)}</span></div>
+              ${ev.meta && Object.keys(ev.meta).length ? `<div style="font-size:.7rem;color:#64748b">${esc(JSON.stringify(ev.meta))}</div>` : ''}
+            </div>
+            <div style="font-size:.69rem;color:#94a3b8;white-space:nowrap">${fmtDateTime(ev.ts)}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+async function saveLeadCrm(sessionId) {
+  const payload = {
+    status: document.getElementById('crmEditStatus').value,
+    owner: document.getElementById('crmEditOwner').value,
+    followUpDate: document.getElementById('crmEditFollowUp').value || null,
+    paymentCompleted: document.getElementById('crmEditPayment').checked,
+    noteText: document.getElementById('crmNewNote').value.trim()
+  };
+  const r = await fetch('/api/journey/leads/' + encodeURIComponent(sessionId), {
+    method: 'PATCH',
+    headers: { 'Content-Type':'application/json', 'x-admin-token': TOKEN },
+    body: JSON.stringify(payload)
+  });
+  if (r.ok) {
+    showToast('✅ Lead CRM record updated!');
+    await loadVisitors();
+  } else {
+    showToast('❌ Failed to update lead.', true);
+  }
+}
+
+async function deleteVisitor(sid) {
+  if (!confirm('Delete this lead session?')) return;
+  await fetch('/api/journey/logs/' + encodeURIComponent(sid), {method:'DELETE',headers:{'x-admin-token':TOKEN}});
+  if (ACTIVE_DRAWER_SID === sid) closeLeadDrawer();
+  await loadVisitors();
+  showToast('Session deleted.');
+}
+
+function downloadLeadJson(sid) {
+  const lead = ALL_VISITORS.find(v => v.sessionId === sid);
+  if (!lead) return;
+  const blob = new Blob([JSON.stringify(lead, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  const slug = (lead.institutionName || sid).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  a.download = `aivrm-onboarding-${slug}.json`;
+  a.click();
+}
+
+function exportCSV() {
+  const cols = ['sessionId','startedAt','lastSeen','ip','institutionName','institutionType','studentStrength','academicYear','contactPerson','contactEmail','contactPhone','accountEmail','accountSubdomain','proposalNumber','invoiceNumber','sourceChannel','entryPath','selectedPlan','billingCycle','currency','furthestStep','engagementScore','intentLevel','salesReadinessScore','followUpRequired','crmStatus','crmOwner','classesCount','subjectsCount','importedStudentsCount','addons'];
+  const rows = [cols.join(',')];
+  ALL_VISITORS.forEach(v => {
+    rows.push(cols.map(c => {
+      let val = v[c];
+      if (c === 'addons') val = (v.addons || []).join('|');
+      else if (c === 'crmStatus') val = (v.crm && v.crm.status) || 'New';
+      else if (c === 'crmOwner') val = (v.crm && v.crm.owner) || '';
+      return '"' + String(val === null || val === undefined ? '' : val).replace(/"/g,'""') + '"';
+    }).join(','));
+  });
+  const blob = new Blob([rows.join('\n')], {type:'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'aivrm-crm-leads-' + new Date().toISOString().slice(0,10) + '.csv';
+  a.click();
+}
+
+// ── Password change ───────────────────────────────────────────────────────────
+async function changePassword() {
+  const p1 = document.getElementById('newPwd').value;
+  const p2 = document.getElementById('confirmPwd').value;
+  if (!p1 || p1.length < 6) { showToast('Password must be at least 6 characters.',true); return; }
+  if (p1 !== p2) { showToast('Passwords do not match.',true); return; }
+  const r = await fetch('/api/admin/change-password', {
+    method:'POST', headers:{'Content-Type':'application/json','x-admin-token':TOKEN},
+    body: JSON.stringify({newPassword:p1})
+  });
+  const d = await r.json();
+  if (r.ok) {
+    TOKEN = d.newToken;
+    document.getElementById('newPwd').value='';
+    document.getElementById('confirmPwd').value='';
+    showToast('✅ Password updated. Use new password next login.');
+  } else {
+    showToast('❌ Failed to update password.',true);
+  }
+}
+
+// ── Demo Requests & VMS Presales Tab ──────────────────────────────────────────
+async function loadDemoRequests(silent) {
+  try {
+    const r = await fetch('/api/admin/demo-requests', { headers: { 'x-admin-token': TOKEN } });
+    if (!r.ok) return;
+    DEMO_DATA = await r.json();
+    const s = DEMO_DATA.summary || {};
+
+    const tabBadge = document.getElementById('demoTabBadge');
+    if (tabBadge) {
+      if (s.manualIntervention > 0) {
+        tabBadge.style.display = 'inline-flex';
+        tabBadge.className = 'badge badge-red';
+        tabBadge.textContent = `🚨 ${s.manualIntervention} Alert`;
+      } else if (s.total > 0) {
+        tabBadge.style.display = 'inline-flex';
+        tabBadge.className = 'badge badge-orange';
+        tabBadge.textContent = s.total;
+      } else {
+        tabBadge.style.display = 'none';
+      }
+    }
+
+    const alertBanner = document.getElementById('vmsAlertBanner');
+    const alertBannerText = document.getElementById('vmsAlertBannerText');
+    if (alertBanner && alertBannerText) {
+      if (s.manualIntervention > 0) {
+        alertBanner.style.display = 'flex';
+        alertBannerText.textContent = `🚨 ${s.manualIntervention} Demo Request(s) exhausted automatic VMS sync retries and require Administrator manual intervention.`;
+      } else {
+        alertBanner.style.display = 'none';
+      }
+    }
+
+    const totalBadge = document.getElementById('demoTotalBadge');
+    if (totalBadge) totalBadge.textContent = `${s.total || 0} Enquiries`;
+
+    const stageFilter = document.getElementById('demoStageFilter');
+    if (stageFilter && stageFilter.options.length <= 1 && Array.isArray(DEMO_DATA.presalesStages)) {
+      DEMO_DATA.presalesStages.forEach(st => {
+        const opt = document.createElement('option');
+        opt.value = st;
+        opt.textContent = st;
+        stageFilter.appendChild(opt);
+      });
+    }
+
+    renderDemoKpis();
+    renderDemoManualAlerts();
+    renderDemoRequestsTable();
+  } catch (e) {
+    if (!silent) console.error('Failed to load demo requests', e);
+  }
+}
+
+function renderDemoKpis() {
+  const s = DEMO_DATA.summary || {};
+  const cards = [
+    { label:'Total Demo Requests', value: s.total || 0, meta:'Captured via 12-field form', color:'#ea580c' },
+    { label:'VMS Created', value: s.created || 0, meta:'Synced with VMS Lead ID', color:'#16a34a' },
+    { label:'Duplicate Caught', value: s.duplicate || 0, meta:'Linked to existing VMS Lead', color:'#d97706' },
+    { label:'Trial Associated', value: s.trialMatched || 0, meta:'Existing trial email matched', color:'#2563eb' },
+    { label:'Pending Retry', value: s.pendingRetry || 0, meta:'Auto-retry queue active', color:'#7c3aed' },
+    { label:'Manual Intervention', value: s.manualIntervention || 0, meta:'Admin action required', color:'#dc2626' }
+  ];
+  const grid = document.getElementById('demoKpiGrid');
+  if (grid) {
+    grid.innerHTML = cards.map(c => `
+      <div class="kpi-card" style="border-top-color:${c.color}">
+        <div class="kpi-label">${c.label}</div>
+        <div class="kpi-value" style="color:${c.color}">${c.value}</div>
+        <div class="kpi-meta">${c.meta}</div>
+      </div>
+    `).join('');
+  }
+}
+
+function renderDemoManualAlerts() {
+  const alerts = (DEMO_DATA.requests || []).filter(r => r.vmsStatus === 'Manual Intervention Required' && !(r.adminNotification && r.adminNotification.resolved));
+  const box = document.getElementById('demoManualAlertBox');
+  const list = document.getElementById('demoManualAlertList');
+  if (!box || !list) return;
+  if (!alerts.length) {
+    box.style.display = 'none';
+    return;
+  }
+  box.style.display = 'block';
+  list.innerHTML = alerts.map(a => `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;background:#fff;border:1px solid #fecaca;border-radius:8px;margin-top:6px;flex-wrap:wrap;font-size:.78rem;">
+      <div>
+        <strong style="font-family:monospace;color:#b91c1c">${esc(a.enquiryRef)}</strong> ·
+        <strong>${esc(a.institutionName)}</strong> (${esc(a.email)}) —
+        <span style="color:#7f1d1d">${esc((a.adminNotification && a.adminNotification.reason) || a.lastError || 'VMS Lead Creation failed')}</span>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-primary btn-sm" onclick="retryDemoVms('${esc(a.enquiryRef)}')">🔄 Retry VMS Sync</button>
+        <button class="btn btn-success btn-sm" onclick="resolveDemoManual('${esc(a.enquiryRef)}')">✅ Create VMS Lead &amp; Resolve</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function resetDemoFilters() {
+  document.getElementById('demoSearchInput').value = '';
+  document.getElementById('demoVmsStatusFilter').value = '';
+  document.getElementById('demoStageFilter').value = '';
+  renderDemoRequestsTable();
+}
+
+function renderDemoRequestsTable() {
+  const q = ((document.getElementById('demoSearchInput') || {}).value || '').toLowerCase();
+  const sf = (document.getElementById('demoVmsStatusFilter') || {}).value || '';
+  const stf = (document.getElementById('demoStageFilter') || {}).value || '';
+  const stages = DEMO_DATA.presalesStages || [
+    'Lead Verification','Lead Assignment / Transfer','Demo Scheduling','Demo Update',
+    'Lead Follow-up','Quotation Request','Quotation Approval','Negotiation & Approval','Lead Conversion / Closure'
+  ];
+
+  const list = (DEMO_DATA.requests || []).filter(r => {
+    if (sf && r.vmsStatus !== sf) return false;
+    if (stf && r.presalesStage !== stf) return false;
+    if (q) {
+      const hay = [r.enquiryRef, r.vmsLeadId, r.institutionName, r.contactPerson, r.email, r.mobile, r.location].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const cntEl = document.getElementById('demoFilteredCount');
+  if (cntEl) cntEl.textContent = `${list.length} of ${(DEMO_DATA.requests || []).length} shown`;
+
+  const tbody = document.getElementById('demoRequestsBody');
+  if (!tbody) return;
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:32px;color:#78716c">No demo requests match these filters yet.</td></tr>';
+    return;
+  }
+
+  const vmsBadge = (st) => {
+    if (st === 'Successfully Created') return 'badge-green';
+    if (st === 'Duplicate') return 'badge-amber';
+    if (st === 'Pending Retry') return 'badge-purple';
+    return 'badge-red';
+  };
+
+  tbody.innerHTML = list.map(r => {
+    const t = r.trialAssociation || {};
+    const linkedSessionId = r.sessionId || `sess_demo_${r.enquiryRef}`;
+    return `
+      <tr>
+        <td style="white-space:nowrap;">
+          <div style="font-family:monospace;font-weight:900;color:#ea580c;font-size:.86rem">${esc(r.enquiryRef)}</div>
+          <div style="font-size:.7rem;color:#64748b">${fmtDateTime(r.submittedAt)}</div>
+          <div style="margin-top:3px"><span class="badge badge-green">✉️ Ack Sent</span></div>
+        </td>
+        <td>
+          <div style="font-weight:800;color:#0f172a">${esc(r.institutionName)} <span class="badge badge-slate">${esc(r.institutionType)}</span></div>
+          <div style="font-size:.74rem;color:#334155"><strong>${esc(r.contactPerson)}</strong> · ${esc(r.studentStrength)} stu</div>
+          <div style="font-size:.72rem;color:#475569">${esc(r.email)} · ${esc(r.mobile)}</div>
+          <div style="font-size:.7rem;color:#64748b">📍 ${esc(r.location)}</div>
+        </td>
+        <td style="max-width:220px;font-size:.73rem;">
+          <div style="font-weight:700;color:#9a3412">📅 ${esc(r.preferredDate)} · ${esc(r.preferredTime)}</div>
+          <div style="color:#64748b;margin-bottom:4px">🌐 ${esc(r.timeZone)}</div>
+          <div>${(r.modulesOfInterest || []).map(m => `<span class="badge badge-orange" style="margin:1px">${esc(m)}</span>`).join('')}</div>
+          ${r.comments ? `<div style="margin-top:4px;color:#475569;font-style:italic">"${esc(r.comments)}"</div>` : ''}
+        </td>
+        <td style="font-size:.74rem;">
+          ${t.found
+            ? `<span class="badge badge-blue">🔗 Trial Linked</span><div style="font-size:.7rem;color:#1e40af;margin-top:3px">${esc(t.accountEmail || r.email)}</div>${t.accountSubdomain ? `<div style="font-size:.66rem;font-family:monospace;color:#64748b">${esc(t.accountSubdomain)}</div>` : ''}`
+            : '<span class="badge badge-slate">No Prior Trial</span>'}
+        </td>
+        <td>
+          <span class="badge ${vmsBadge(r.vmsStatus)}">${esc(r.vmsStatus)}</span>
+          <div style="font-family:monospace;font-weight:800;font-size:.76rem;color:#0f172a;margin-top:4px">
+            ${r.vmsLeadId ? esc(r.vmsLeadId) : '—'}
+          </div>
+          ${r.duplicateOf ? `<div style="font-size:.68rem;color:#b45309">Dup of ${esc(r.duplicateOf)}</div>` : ''}
+          ${r.retryCount > 0 || r.vmsStatus === 'Pending Retry' ? `<div style="font-size:.68rem;color:#64748b">Retries: ${r.retryCount || 0}/${r.maxRetries ?? 3}</div>` : ''}
+          ${r.lastError ? `<div style="font-size:.67rem;color:#dc2626;max-width:170px">${esc(r.lastError)}</div>` : ''}
+        </td>
+        <td>
+          <select class="crm-select" style="font-size:.73rem;padding:5px 8px;max-width:190px" onchange="updateDemoPresalesStage('${esc(r.enquiryRef)}', this.value)">
+            ${stages.map(st => `<option value="${esc(st)}" ${r.presalesStage === st ? 'selected' : ''}>${esc(st)}</option>`).join('')}
+          </select>
+        </td>
+        <td style="white-space:nowrap;">
+          ${(r.vmsStatus === 'Pending Retry' || r.vmsStatus === 'Manual Intervention Required')
+            ? `<button class="btn btn-primary btn-sm" onclick="retryDemoVms('${esc(r.enquiryRef)}')" title="Retry VMS Sync Now">🔄 Retry</button>`
+            : ''}
+          ${r.vmsStatus === 'Manual Intervention Required'
+            ? `<button class="btn btn-success btn-sm" onclick="resolveDemoManual('${esc(r.enquiryRef)}')" title="Manually Create Lead & Resolve">✅</button>`
+            : ''}
+          <button class="btn btn-secondary btn-sm" onclick="openLeadFromDemo('${esc(linkedSessionId)}')" title="Open in CRM Lead Drawer">CRM</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteDemoRequest('${esc(r.enquiryRef)}')" title="Delete Enquiry">🗑️</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+async function openLeadFromDemo(sessionId) {
+  await loadVisitors(true);
+  const found = ALL_VISITORS.find(v => v.sessionId === sessionId);
+  if (found) {
+    openLeadDrawer(sessionId);
+  } else {
+    showToast('CRM lead session not found yet — try refreshing CRM.', true);
+  }
+}
+
+async function retryDemoVms(enquiryRef) {
+  const r = await fetch(`/api/admin/demo-requests/${encodeURIComponent(enquiryRef)}/retry`, {
+    method: 'POST',
+    headers: { 'x-admin-token': TOKEN }
+  });
+  if (r.ok) {
+    showToast(`🔄 Retried VMS sync for ${enquiryRef}`);
+    await Promise.all([loadDemoRequests(), loadVisitors(true)]);
+  } else {
+    showToast('❌ Failed to retry VMS sync.', true);
+  }
+}
+
+async function resolveDemoManual(enquiryRef) {
+  const r = await fetch(`/api/admin/demo-requests/${encodeURIComponent(enquiryRef)}/vms`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', 'x-admin-token': TOKEN },
+    body: JSON.stringify({
+      vmsStatus: 'Successfully Created',
+      presalesStage: 'Lead Verification',
+      resolveAlert: true,
+      note: 'Manually resolved and created VMS Lead by Administrator.'
+    })
+  });
+  if (r.ok) {
+    showToast(`✅ Resolved ${enquiryRef} and created VMS Lead.`);
+    await Promise.all([loadDemoRequests(), loadVisitors(true)]);
+  } else {
+    showToast('❌ Failed to resolve.', true);
+  }
+}
+
+async function updateDemoPresalesStage(enquiryRef, presalesStage) {
+  const r = await fetch(`/api/admin/demo-requests/${encodeURIComponent(enquiryRef)}/vms`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', 'x-admin-token': TOKEN },
+    body: JSON.stringify({ presalesStage })
+  });
+  if (r.ok) {
+    showToast(`✅ Updated ${enquiryRef} → ${presalesStage}`);
+    await Promise.all([loadDemoRequests(true), loadVisitors(true)]);
+  } else {
+    showToast('❌ Failed to update presales stage.', true);
+  }
+}
+
+async function deleteDemoRequest(enquiryRef) {
+  if (!confirm(`Delete demo request ${enquiryRef}?`)) return;
+  const r = await fetch(`/api/admin/demo-requests/${encodeURIComponent(enquiryRef)}`, {
+    method: 'DELETE',
+    headers: { 'x-admin-token': TOKEN }
+  });
+  if (r.ok) {
+    showToast(`Deleted ${enquiryRef}`);
+    await loadDemoRequests();
+  }
+}
+
+// ── Tab switching ─────────────────────────────────────────────────────────────
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach((t,i)=>{
+    const names=['visitors','demos','pricing','modules','addons','settings'];
+    t.classList.toggle('active', names[i]===name);
+  });
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if (name==='visitors') { loadVisitors(); loadDemoRequests(true); }
+  if (name==='demos') loadDemoRequests();
+}
+
+// ── Toast ─────────────────────────────────────────────────────────────────────
+function showToast(msg, isError=false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = isError ? 'error' : '';
+  t.style.display='block';
+  setTimeout(()=>{t.style.display='none';}, 3000);
+}
+</script>
+</body>
+</html>

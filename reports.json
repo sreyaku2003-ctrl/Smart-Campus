@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1794638485736,
+    "submittedAt": "2026-11-14T06:41:25.736Z",
+    "name": "V Lokesh",
+    "department": "AI DEVELOPER",
+    "role": "Development",
+    "suggestions": "it good work flow"
+  },
+  {
+    "id": 1796022970854,
+    "submittedAt": "2026-11-30T07:16:10.854Z",
+    "name": "Nithin",
+    "department": "Immplementation",
+    "role": "Back Office",
+    "suggestions": "............"
+  },
+  {
+    "id": 1796033800615,
+    "submittedAt": "2026-11-30T10:16:40.615Z",
+    "name": "yhgj",
+    "department": "it",
+    "role": "Admin",
+    "suggestions": "dgyhjjjj"
+  },
+  {
+    "id": 1796033864969,
+    "submittedAt": "2026-11-30T10:17:44.969Z",
+    "name": "balu",
+    "department": "it",
+    "role": "Module Head",
+    "suggestions": "Kindly give suggestions to implement correctly workflow for the Smart Campus"
+  },
+  {
+    "id": 1796123875814,
+    "submittedAt": "2026-12-01T11:17:55.814Z",
+    "name": "GopikaV",
+    "department": "Sales & Marketing",
+    "role": "Admin",
+    "suggestions": "AIVRM Smart Campus can be further strengthened by focusing on a well-integrated, automated, user-friendly and efficient workflow. My suggestions are:\n\nCentralised System Integration: Integrate all applicable campus modules into one unified platform to ensure seamless communication and data flow between departments.\n\nWorkflow Automation: Minimise repetitive manual activities through automation, including notifications, approvals, reminders, report generation and routine administrative processes.\n\nUser-Friendly Interface: Maintain a simple, organised and responsive interface so that administrators, teachers, students and parents can easily access their respective functionalities.\n\nAI-Based Innovation: Enhance the implementation of AI-powered features, intelligent monitoring, smart attendance and automated alerts to make campus management more efficient and technologically advanced.\n\nData Accuracy & Validation: Implement proper data validation, duplicate-entry prevention and consistent data management to maintain accuracy and reliability across all modules.\n\nReal-Time Monitoring & Reporting: Provide centralised dashboards, real-time updates and analytical reports to help management monitor activities and make informed decisions.\n\nSeamless Module Implementation: Follow a structured, module-wise implementation approach, ensuring that every feature is properly configured, tested and verified before moving to the next stage.\n\nSecurity & Access Management: Strengthen role-based access permissions, data protection and secure information handling to maintain institutional confidentiality.\n\nContinuous Testing & Improvement: Conduct regular functional testing, identify workflow gaps, resolve technical issues and collect user feedback to improve overall system performance.\n\nFuture-Ready Development: Focus on scalable solutions, innovative features and continuous technological improvements to meet the evolving requirements of educational institutions."
+  },
+  {
+    "id": 1796124692924,
+    "submittedAt": "2026-12-01T11:31:32.924Z",
+    "name": "Uday Bhanu",
+    "department": "Sales & Marketing",
+    "role": "Admin",
+    "suggestions": "This software provides an efficient and integrated solution for managing every process"
+  },
+  {
+    "id": 1796125165768,
+    "submittedAt": "2026-12-01T11:39:25.768Z",
+    "name": "Kavana.R",
+    "department": "Sales and marketing",
+    "role": "Admin",
+    "suggestions": "Good work flow"
+  },
+  {
+    "id": 1796125785907,
+    "submittedAt": "2026-12-01T11:49:45.907Z",
+    "name": "Kavana.R",
+    "department": "Sales and marketing",
+    "role": "Admin",
+    "suggestions": "Good work flow"
+  },
+  {
+    "id": 1796126262820,
+    "submittedAt": "2026-12-01T11:57:42.820Z",
+    "name": "Kavana.R",
+    "department": "Sales and marketing",
+    "role": "Admin",
+    "suggestions": "Good"
+  },
+  {
+    "id": 1796126281565,
+    "submittedAt": "2026-12-01T11:58:01.565Z",
+    "name": "uday",
+    "department": "Sales & Marketing",
+    "role": "Admin",
+    "suggestions": "This software provides an efficient and user-friendly solution for lead generation, making the entire process easier and more organised. It helps identify potential clients, manage lead information, and track follow-up activities effectively. It also saves time, improves productivity, and streamlines the overall sales and marketing process."
+  },
+  {
+    "id": 1796127321930,
+    "submittedAt": "2026-12-01T12:15:21.930Z",
+    "name": "UDAY",
+    "department": "Sales & Marketing",
+    "role": "Admin",
+    "suggestions": "This software provides an efficient and user-friendly solution for lead generation, making the entire process easier and more organised. It helps identify potential clients, manage lead information, and track follow-up activities effectively. It also saves time, improves productivity, and streamlines the overall sales and marketing process."
+  },
+  {
+    "id": 1796128846958,
+    "submittedAt": "2026-12-01T12:40:46.958Z",
+    "name": "GopikaV",
+    "department": "Sales & Marketing",
+    "role": "Admin",
+    "suggestions": "Smart Notifications: Introduce automated, event-based notifications to ensure timely communication with parents, students and staff.\n\nSingle Dashboard: Provide a unified dashboard to access important campus activities, updates and reports in one place.\n\nPredictive Analytics: Use data insights to identify trends, monitor performance and support better management decisions.\n\nPaperless Campus: Encourage digital approvals, online records and automated documentation to reduce paperwork.\n\nSmart Issue Tracking: Introduce a centralised complaint and issue-tracking system with status updates and resolution monitoring.\n\nCustomisable Workflows: Allow institutions to configure workflows based on their individual administrative requirements.\nPerformance Optimisation: Improve loading speed, system responsiveness and overall user experience.\n\nContinuous Innovation: Regularly identify improvement opportunities and introduce practical features based on institutional needs."
+  },
+  {
+    "id": 1796129112609,
+    "submittedAt": "2026-12-01T12:45:12.609Z",
+    "name": "GopikaV",
+    "department": "Sales & Marketing",
+    "role": "Admin",
+    "suggestions": "Smart Timetable Management: Automate timetable planning and scheduling to avoid conflicts.\n\nCentralised Communication: Maintain a common communication channel for all campus stakeholders.\n\nQuick Data Access: Enable faster searching and retrieval of student and staff records.\n\nAutomated Follow-ups: Introduce reminders for pending tasks, approvals and activities.\n\nSmart Resource Management: Track classrooms, equipment and campus resources efficiently.\n\nFeedback Integration: Collect user feedback regularly to identify and improve workflow gaps.\n\nOne-Click Reports: Enable quick generation of customised institutional reports."
+  }
+]

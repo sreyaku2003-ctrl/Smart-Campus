@@ -1,0 +1,145 @@
+{
+  "adminPassword": "vaps@admin2026",
+  "pricing": {
+    "trial": {
+      "usdPerStudentMonth": 0,
+      "label": "Free Trial",
+      "cap": 50,
+      "durationDays": 30,
+      "overageUSD": 0
+    },
+    "basic": {
+      "usdPerStudentMonth": 1.2,
+      "label": "Basic",
+      "cap": 500,
+      "durationDays": null,
+      "overageUSD": 0.4
+    },
+    "pro": {
+      "usdPerStudentMonth": 2.1,
+      "label": "Pro",
+      "cap": 1500,
+      "durationDays": null,
+      "overageUSD": 0.6
+    },
+    "royal": {
+      "usdPerStudentMonth": 3.5,
+      "label": "Royal",
+      "cap": null,
+      "durationDays": null,
+      "overageUSD": 0
+    }
+  },
+  "annualDiscountPct": 20,
+  "taxPct": 18,
+  "addonMonthlyINR": 500,
+  "modules": [
+    {
+      "id": "pre_admission_admission",
+      "name": "Pre-Admission & Admission",
+      "enabled": true,
+      "icon": "📝",
+      "badge": "Admissions Suite",
+      "desc": "Inquiries, online forms, merit & enrollment."
+    },
+    {
+      "id": "fees",
+      "name": "Fees & Payments",
+      "enabled": true,
+      "icon": "💳",
+      "badge": "Finance & Accounts",
+      "desc": "Fee rules, online payments & receipts."
+    },
+    {
+      "id": "exam",
+      "name": "Exam Management",
+      "enabled": true,
+      "icon": "📊",
+      "badge": "Academics & Grading",
+      "desc": "Schedules, marks entry & report cards."
+    },
+    {
+      "id": "hrms",
+      "name": "HRMS & Payroll",
+      "enabled": true,
+      "icon": "👥",
+      "badge": "Staff & Payroll",
+      "desc": "Biometric attendance, leaves & payroll."
+    },
+    {
+      "id": "portals_dashboards",
+      "name": "Portals & Dashboards",
+      "enabled": true,
+      "icon": "🖥️",
+      "badge": "Portals & Dashboards",
+      "desc": "Student, parent & staff role-based portals."
+    }
+  ],
+  "addons": [
+    {
+      "id": "transport",
+      "name": "Transport Management",
+      "priceINR": 500,
+      "enabled": true,
+      "icon": "🚌",
+      "badge": "Fleet & GPS",
+      "desc": "Bus routes, live GPS & alerts."
+    },
+    {
+      "id": "hostel",
+      "name": "Hostel & Dormitory",
+      "priceINR": 600,
+      "enabled": true,
+      "icon": "🏠",
+      "badge": "Residency",
+      "desc": "Rooms, mess billing & gate passes."
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp Integration",
+      "priceINR": 400,
+      "enabled": true,
+      "icon": "💬",
+      "badge": "Instant Comms",
+      "desc": "Fee receipts, alerts & broadcasts."
+    },
+    {
+      "id": "library",
+      "name": "Library Management",
+      "priceINR": 450,
+      "enabled": true,
+      "icon": "📚",
+      "badge": "Catalog & Barcode",
+      "desc": "Catalog, barcode/RFID & fines."
+    },
+    {
+      "id": "assetManagement",
+      "name": "Asset Management",
+      "priceINR": 500,
+      "enabled": true,
+      "icon": "🗃️",
+      "badge": "Fixed Assets & IT",
+      "desc": "Inventory, lab upkeep & warranties."
+    },
+    {
+      "id": "classworkHomework",
+      "name": "Classwork & Homework",
+      "priceINR": 350,
+      "enabled": true,
+      "icon": "📓",
+      "badge": "Digital Academics",
+      "desc": "Daily tasks, submissions & grading."
+    }
+  ],
+  "vmsConfig": {
+    "enabled": true,
+    "mode": "internal",
+    "externalApiUrl": "",
+    "apiKey": "",
+    "leadSource": "Website",
+    "maxRetries": 3,
+    "retryDelaySeconds": 15,
+    "timeoutMs": 5000,
+    "simulateFailure": false
+  }
+}

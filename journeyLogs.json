@@ -1,0 +1,2361 @@
+[
+  {
+    "sessionId": "sess_1795699396704_4j2fzl",
+    "startedAt": "2026-11-26T13:23:16.734Z",
+    "lastSeen": "2026-11-26T13:24:19.118Z",
+    "ip": "127.0.0.1",
+    "steps": [
+      "landing",
+      "inst_type",
+      "inst_details",
+      "addons",
+      "config"
+    ],
+    "furthestStep": "config",
+    "institutionName": "Lokesh high school",
+    "institutionType": "School",
+    "studentStrength": 1000,
+    "contactEmail": "lokesh@google.com",
+    "contactPerson": "lokesh",
+    "contactPhone": "8796541232",
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": [
+      "hostel",
+      "classworkHomework"
+    ]
+  },
+  {
+    "sessionId": "sess_1795852389281_o4yxh0",
+    "startedAt": "2026-11-28T07:53:09.474Z",
+    "lastSeen": "2026-11-28T07:53:09.474Z",
+    "ip": "125.22.214.242",
+    "steps": [
+      "landing"
+    ],
+    "furthestStep": "landing",
+    "institutionName": null,
+    "institutionType": "School",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": []
+  },
+  {
+    "sessionId": "sess_1795852706551_ks7ewj",
+    "startedAt": "2026-11-28T07:58:24.295Z",
+    "lastSeen": "2026-11-28T07:58:24.295Z",
+    "ip": "14.98.144.214",
+    "steps": [
+      "landing"
+    ],
+    "furthestStep": "landing",
+    "institutionName": null,
+    "institutionType": "School",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": []
+  },
+  {
+    "sessionId": "sess_1795861896819_i1uwmj",
+    "startedAt": "2026-11-28T10:31:35.557Z",
+    "lastSeen": "2026-11-28T10:32:25.221Z",
+    "ip": "125.22.214.242",
+    "steps": [
+      "landing",
+      "inst_type",
+      "inst_details"
+    ],
+    "furthestStep": "inst_details",
+    "institutionName": null,
+    "institutionType": "School",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": []
+  },
+  {
+    "sessionId": "sess_1795861972006_0rtpac",
+    "startedAt": "2026-11-28T10:32:50.427Z",
+    "lastSeen": "2026-11-28T10:34:06.679Z",
+    "ip": "125.22.214.242",
+    "steps": [
+      "landing",
+      "demo_choice",
+      "free_access",
+      "inst_type"
+    ],
+    "furthestStep": "landing",
+    "institutionName": null,
+    "institutionType": "School",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": []
+  },
+  {
+    "sessionId": "sess_1795862054495_6ll170",
+    "startedAt": "2026-11-28T10:34:12.872Z",
+    "lastSeen": "2026-11-28T10:48:17.110Z",
+    "ip": "125.22.214.242",
+    "steps": [
+      "landing",
+      "inst_type",
+      "inst_details",
+      "addons",
+      "config",
+      "plan_select"
+    ],
+    "furthestStep": "plan_select",
+    "institutionName": "wpps school",
+    "institutionType": "School",
+    "studentStrength": 500,
+    "contactEmail": "chaithra@gmail.com",
+    "contactPerson": "chaithra",
+    "contactPhone": "9008867322",
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": []
+  },
+  {
+    "sessionId": "sess_1795863769435_mgit06",
+    "startedAt": "2026-11-28T11:02:49.575Z",
+    "lastSeen": "2026-11-28T11:16:04.403Z",
+    "ip": "125.22.214.242",
+    "steps": [
+      "landing",
+      "inst_type",
+      "inst_details",
+      "addons",
+      "config",
+      "plan_select",
+      "proposal",
+      "mou_sign",
+      "account_created",
+      "add_class",
+      "add_subject",
+      "import_data"
+    ],
+    "furthestStep": "import_data",
+    "institutionName": "keerthi ",
+    "institutionType": "School",
+    "studentStrength": 500,
+    "contactEmail": "keerthi@google.com",
+    "contactPerson": "keerthi ",
+    "contactPhone": "455687954",
+    "selectedPlan": "trial",
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": []
+  },
+  {
+    "sessionId": "sess_1795868084964_hhbe74",
+    "startedAt": "2026-11-28T12:14:43.590Z",
+    "lastSeen": "2026-12-01T12:52:17.344Z",
+    "ip": "125.22.214.242",
+    "steps": [
+      "landing",
+      "inst_type",
+      "inst_details",
+      "free_access"
+    ],
+    "furthestStep": "inst_details",
+    "institutionName": null,
+    "institutionType": "School",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": []
+  },
+  {
+    "sessionId": "sess_1796021800107_0tc3xq",
+    "startedAt": "2026-11-30T06:56:36.165Z",
+    "lastSeen": "2026-11-30T08:40:25.774Z",
+    "ip": "125.22.214.242",
+    "steps": [
+      "landing",
+      "demo_choice",
+      "free_access",
+      "inst_type",
+      "inst_details",
+      "addons",
+      "config",
+      "plan_select",
+      "proposal",
+      "mou_sign",
+      "invoice",
+      "account_created",
+      "add_class",
+      "add_subject",
+      "import_data"
+    ],
+    "furthestStep": "import_data",
+    "institutionName": "WPPS School",
+    "institutionType": "School",
+    "studentStrength": 1000,
+    "contactEmail": "wppsprincipal@gmail.com",
+    "contactPerson": "Principal",
+    "contactPhone": "9110605541",
+    "selectedPlan": "basic",
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": [
+      "whatsapp"
+    ]
+  },
+  {
+    "sessionId": "sess_1796027279495_c3woc2",
+    "startedAt": "2026-11-30T08:27:56.868Z",
+    "lastSeen": "2026-11-30T08:27:56.868Z",
+    "ip": "125.22.214.242",
+    "steps": [
+      "landing"
+    ],
+    "furthestStep": "landing",
+    "institutionName": null,
+    "institutionType": "School",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": []
+  },
+  {
+    "sessionId": "sess_1796033522336_yxez71",
+    "startedAt": "2026-11-30T10:12:00.787Z",
+    "lastSeen": "2026-11-30T10:16:09.404Z",
+    "ip": "125.22.214.242",
+    "steps": [
+      "landing",
+      "inst_type",
+      "inst_details",
+      "addons",
+      "config",
+      "plan_select",
+      "account_created",
+      "add_class",
+      "add_subject",
+      "import_data"
+    ],
+    "furthestStep": "import_data",
+    "institutionName": "sss",
+    "institutionType": "School",
+    "studentStrength": 500,
+    "contactEmail": "teja@gmail.com",
+    "contactPerson": "teja",
+    "contactPhone": "9122112235",
+    "selectedPlan": "trial",
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": []
+  },
+  {
+    "sessionId": "sess_1796038024240_jmoinq",
+    "startedAt": "2026-11-30T11:27:01.293Z",
+    "lastSeen": "2026-11-30T11:33:11.987Z",
+    "ip": "125.22.214.242",
+    "steps": [
+      "landing",
+      "demo_choice",
+      "free_access",
+      "inst_type",
+      "inst_details",
+      "addons",
+      "config",
+      "plan_select",
+      "account_created",
+      "add_class",
+      "add_subject",
+      "import_data",
+      "mou_sign",
+      "proposal",
+      "invoice"
+    ],
+    "furthestStep": "import_data",
+    "institutionName": "uday school",
+    "institutionType": "School",
+    "studentStrength": 500,
+    "contactEmail": "uk@gmail.com",
+    "contactPerson": "uday bhanu",
+    "contactPhone": "9874566321",
+    "selectedPlan": "trial",
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": []
+  },
+  {
+    "sessionId": "sess_1796040391888_zq1oam",
+    "startedAt": "2026-11-30T12:06:30.261Z",
+    "lastSeen": "2026-11-30T12:06:42.971Z",
+    "ip": "14.98.144.214",
+    "steps": [
+      "landing",
+      "inst_type",
+      "inst_details"
+    ],
+    "furthestStep": "inst_details",
+    "institutionName": null,
+    "institutionType": "School",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": []
+  },
+  {
+    "sessionId": "sess_1796040959423_lfmeb6",
+    "startedAt": "2026-11-30T12:15:56.327Z",
+    "lastSeen": "2026-11-30T12:32:21.209Z",
+    "ip": "125.22.214.242",
+    "steps": [
+      "landing",
+      "demo_choice",
+      "inst_type",
+      "inst_details",
+      "addons",
+      "config",
+      "plan_select",
+      "proposal",
+      "mou_sign",
+      "invoice",
+      "account_created",
+      "import_data",
+      "add_subject",
+      "add_class",
+      "free_access"
+    ],
+    "furthestStep": "inst_details",
+    "institutionName": null,
+    "institutionType": "College",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "selectedPlan": "basic",
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": []
+  },
+  {
+    "sessionId": "sess_1796101764702_i16vdh",
+    "startedAt": "2026-12-01T05:09:22.897Z",
+    "lastSeen": "2026-12-01T11:18:08.395Z",
+    "ip": "14.98.144.214",
+    "steps": [
+      "landing",
+      "inst_type",
+      "inst_details",
+      "demo_choice",
+      "free_access",
+      "addons",
+      "config",
+      "plan_select",
+      "proposal",
+      "mou_sign",
+      "invoice",
+      "account_created",
+      "add_class",
+      "add_subject",
+      "import_data"
+    ],
+    "furthestStep": "inst_details",
+    "institutionName": " Nava Jyothi Vidyalaya",
+    "institutionType": "College",
+    "studentStrength": 500,
+    "contactEmail": "moncymundackal@gmail.com",
+    "contactPerson": "Geethu Augustine(Rev. Sr. Moncy Mundackal S.H)",
+    "contactPhone": "9526534815",
+    "selectedPlan": "basic",
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": []
+  },
+  {
+    "sessionId": "sess_1796123972184_db5ld7",
+    "startedAt": "2026-12-01T11:19:29.295Z",
+    "lastSeen": "2026-12-01T11:27:32.102Z",
+    "ip": "125.22.214.242",
+    "steps": [
+      "landing",
+      "inst_type",
+      "inst_details",
+      "addons",
+      "config",
+      "plan_select",
+      "proposal",
+      "mou_sign",
+      "invoice",
+      "account_created",
+      "add_class",
+      "add_subject",
+      "import_data"
+    ],
+    "furthestStep": "import_data",
+    "institutionName": "Radiant Institute of Pharmaceutical Sciences",
+    "institutionType": "College",
+    "studentStrength": 900,
+    "contactEmail": "stxavierskishanganj@gmail.com",
+    "contactPerson": "Aniket Gupta",
+    "contactPhone": "7461838300",
+    "selectedPlan": "basic",
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": []
+  },
+  {
+    "sessionId": "sess_1796124671842_txxoct",
+    "startedAt": "2026-12-01T11:31:09.691Z",
+    "lastSeen": "2026-12-01T11:55:37.459Z",
+    "ip": "14.98.144.214",
+    "steps": [
+      "landing",
+      "inst_type",
+      "inst_details",
+      "addons",
+      "config",
+      "plan_select",
+      "proposal",
+      "mou_sign",
+      "invoice",
+      "account_created",
+      "add_class",
+      "add_subject",
+      "import_data",
+      "demo_choice"
+    ],
+    "furthestStep": "import_data",
+    "institutionName": "Priya English School",
+    "institutionType": "School",
+    "studentStrength": 1200,
+    "contactEmail": "pesgubbi@gmail.com",
+    "contactPerson": "Arun Kumar",
+    "contactPhone": "9916659059",
+    "selectedPlan": "pro",
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": []
+  },
+  {
+    "sessionId": "sess_1796125776996_kfhk1n",
+    "startedAt": "2026-12-01T11:49:34.077Z",
+    "lastSeen": "2026-12-01T12:34:25.246Z",
+    "ip": "125.22.214.242",
+    "steps": [
+      "landing",
+      "inst_type",
+      "inst_details",
+      "addons",
+      "config",
+      "plan_select",
+      "proposal",
+      "mou_sign",
+      "invoice",
+      "account_created",
+      "add_class",
+      "add_subject",
+      "import_data",
+      "demo_choice"
+    ],
+    "furthestStep": "landing",
+    "institutionName": "A.K. Gopalan Degree College",
+    "institutionType": "College",
+    "studentStrength": 410,
+    "contactEmail": "akgdegreecollege2017@gmail.com",
+    "contactPerson": "Binay",
+    "contactPhone": "7808695527",
+    "selectedPlan": "trial",
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": []
+  },
+  {
+    "sessionId": "sess_1796128452702_xuc1ty",
+    "startedAt": "2026-12-01T12:34:10.473Z",
+    "lastSeen": "2026-12-01T12:45:22.847Z",
+    "ip": "14.98.144.214",
+    "steps": [
+      "landing",
+      "inst_type",
+      "inst_details",
+      "addons",
+      "config",
+      "plan_select",
+      "proposal",
+      "mou_sign",
+      "invoice",
+      "account_created",
+      "add_class",
+      "add_subject",
+      "import_data"
+    ],
+    "furthestStep": "inst_details",
+    "institutionName": "Little Flower Vidyanikethan",
+    "institutionType": "College",
+    "studentStrength": 450,
+    "contactEmail": "lfvnprincipal@gmail.com",
+    "contactPerson": "Sajitha Balan",
+    "contactPhone": "8281767296",
+    "selectedPlan": "pro",
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": []
+  },
+  {
+    "sessionId": "sess_1796128454187_b9y25b",
+    "startedAt": "2026-12-01T12:34:14.220Z",
+    "lastSeen": "2026-12-01T12:45:08.938Z",
+    "ip": "125.22.214.242",
+    "steps": [
+      "landing",
+      "import_data"
+    ],
+    "furthestStep": "import_data",
+    "institutionName": null,
+    "institutionType": "School",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": []
+  },
+  {
+    "sessionId": "sess_1796392062030_163fg2",
+    "startedAt": "2026-12-04T13:47:42.041Z",
+    "lastSeen": "2026-12-05T06:38:34.045Z",
+    "ip": "172.16.10.34",
+    "steps": [
+      "landing",
+      "inst_type",
+      "inst_details",
+      "addons",
+      "config",
+      "plan_select"
+    ],
+    "furthestStep": "landing",
+    "institutionName": null,
+    "institutionType": "School",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "academicYear": "2026 - 2027",
+    "demoType": "guided_video",
+    "guidedModule": "pre_admission",
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": [],
+    "configuredModules": [],
+    "configuredModulesCount": 0,
+    "moduleConfigs": {},
+    "proposalNumber": "PROP-2026-4017",
+    "invoiceNumber": "INV-2026-4017",
+    "billingEstimate": null,
+    "isSigned": false,
+    "signedSignatureData": null,
+    "signedAt": null,
+    "accountEmail": null,
+    "accountSubdomain": null,
+    "isAccountCreated": false,
+    "paymentCompleted": false,
+    "classesList": [],
+    "classesCount": 0,
+    "subjectsList": [],
+    "subjectsCount": 0,
+    "importedStudentsCount": 0,
+    "visitorId": "vis_1796392062031_kj35db",
+    "source": {
+      "channel": "Direct",
+      "utmSource": "",
+      "utmMedium": "",
+      "utmCampaign": "",
+      "referrer": "http://172.16.10.34:4000/admin"
+    },
+    "events": [
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": "http://172.16.10.34:4000/admin"
+          }
+        },
+        "ts": "2026-12-05T06:38:34.045Z"
+      }
+    ],
+    "demoModulesViewed": [],
+    "modulesExplored": [],
+    "modulesConfigured": [],
+    "addonsExplored": [],
+    "plansCompared": [],
+    "cyclesCompared": [],
+    "currenciesCompared": [],
+    "competitorSignals": {
+      "count": 0,
+      "triggers": []
+    },
+    "milestones": {
+      "firstViewedAt": "2026-12-05T06:38:34.045Z"
+    },
+    "crm": {
+      "status": "New",
+      "owner": "",
+      "followUpDate": null,
+      "notes": [],
+      "updatedAt": null
+    },
+    "currentStep": "landing",
+    "viewCount": 1
+  },
+  {
+    "sessionId": "sess_1796447250054_ra2akv",
+    "visitorId": "vis_1796447250054_65s5qc",
+    "visitNumber": 1,
+    "isReturning": false,
+    "viewCount": 1,
+    "startedAt": "2026-12-05T05:07:30.346Z",
+    "lastSeen": "2026-12-05T05:08:27.557Z",
+    "ip": "172.16.10.77",
+    "source": {
+      "channel": "Direct",
+      "utmSource": "",
+      "utmMedium": "",
+      "utmCampaign": "",
+      "referrer": ""
+    },
+    "steps": [
+      "landing",
+      "inst_type",
+      "inst_details",
+      "addons",
+      "config"
+    ],
+    "currentStep": "landing",
+    "furthestStep": "config",
+    "events": [
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-05T05:07:30.346Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-05T05:08:13.847Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-05T05:08:14.646Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-05T05:08:15.143Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "config",
+        "meta": {},
+        "ts": "2026-12-05T05:08:16.103Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "landing",
+        "meta": {},
+        "ts": "2026-12-05T05:08:27.557Z"
+      }
+    ],
+    "demoModulesViewed": [],
+    "modulesExplored": [],
+    "modulesConfigured": [],
+    "addonsExplored": [],
+    "plansCompared": [],
+    "cyclesCompared": [],
+    "currenciesCompared": [],
+    "competitorSignals": {
+      "count": 0,
+      "triggers": []
+    },
+    "milestones": {
+      "firstViewedAt": "2026-12-05T05:07:30.346Z",
+      "trialStartedAt": "2026-12-05T05:08:13.847Z"
+    },
+    "crm": {
+      "status": "New",
+      "owner": "",
+      "followUpDate": null,
+      "notes": [],
+      "updatedAt": null
+    },
+    "institutionName": null,
+    "institutionType": "School",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "academicYear": "2026 - 2027",
+    "demoType": "guided_video",
+    "guidedModule": "pre_admission",
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": [],
+    "moduleConfigs": {},
+    "proposalNumber": "PROP-2026-0051",
+    "invoiceNumber": "INV-2026-0051",
+    "billingEstimate": null,
+    "signedAt": null,
+    "accountEmail": null,
+    "accountSubdomain": null,
+    "classesList": [],
+    "classesCount": 0,
+    "subjectsList": [],
+    "subjectsCount": 0,
+    "importedStudentsCount": 0,
+    "configuredModulesCount": 0,
+    "isSigned": false,
+    "isAccountCreated": false,
+    "paymentCompleted": false,
+    "signedSignatureData": null
+  },
+  {
+    "sessionId": "sess_1796452775157_ky7qp3",
+    "visitorId": "vis_1796452775169_5pgqsu",
+    "visitNumber": 1,
+    "isReturning": false,
+    "viewCount": 1,
+    "startedAt": "2026-12-05T06:39:35.273Z",
+    "lastSeen": "2026-12-05T06:39:35.273Z",
+    "ip": "125.22.214.242",
+    "source": {
+      "channel": "Direct",
+      "utmSource": "",
+      "utmMedium": "",
+      "utmCampaign": "",
+      "referrer": ""
+    },
+    "steps": [
+      "landing"
+    ],
+    "currentStep": "landing",
+    "furthestStep": "landing",
+    "events": [
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-05T06:39:35.273Z"
+      }
+    ],
+    "demoModulesViewed": [],
+    "modulesExplored": [],
+    "modulesConfigured": [],
+    "addonsExplored": [],
+    "plansCompared": [],
+    "cyclesCompared": [],
+    "currenciesCompared": [],
+    "competitorSignals": {
+      "count": 0,
+      "triggers": []
+    },
+    "milestones": {
+      "firstViewedAt": "2026-12-05T06:39:35.273Z"
+    },
+    "crm": {
+      "status": "New",
+      "owner": "",
+      "followUpDate": null,
+      "notes": [],
+      "updatedAt": null
+    },
+    "institutionName": null,
+    "institutionType": "School",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "academicYear": "2026 - 2027",
+    "demoType": "guided_video",
+    "guidedModule": "pre_admission",
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": [],
+    "moduleConfigs": {},
+    "proposalNumber": "PROP-2026-5155",
+    "invoiceNumber": "INV-2026-5155",
+    "billingEstimate": null,
+    "signedAt": null,
+    "accountEmail": null,
+    "accountSubdomain": null,
+    "classesList": [],
+    "classesCount": 0,
+    "subjectsList": [],
+    "subjectsCount": 0,
+    "importedStudentsCount": 0,
+    "configuredModulesCount": 0,
+    "isSigned": false,
+    "isAccountCreated": false,
+    "paymentCompleted": false,
+    "signedSignatureData": null
+  },
+  {
+    "sessionId": "sess_1796453135612_1adw0w",
+    "visitorId": "vis_1796453135613_ic3fj1",
+    "visitNumber": 1,
+    "isReturning": false,
+    "viewCount": 1,
+    "startedAt": "2026-12-05T06:45:35.852Z",
+    "lastSeen": "2026-12-05T06:45:56.547Z",
+    "ip": "125.22.214.242",
+    "source": {
+      "channel": "Direct",
+      "utmSource": "",
+      "utmMedium": "",
+      "utmCampaign": "",
+      "referrer": ""
+    },
+    "steps": [
+      "landing",
+      "demo_choice",
+      "import_data",
+      "config"
+    ],
+    "currentStep": "config",
+    "furthestStep": "import_data",
+    "events": [
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-05T06:45:35.852Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "demo_choice",
+        "meta": {},
+        "ts": "2026-12-05T06:45:41.688Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "import_data",
+        "meta": {},
+        "ts": "2026-12-05T06:45:52.646Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "config",
+        "meta": {},
+        "ts": "2026-12-05T06:45:56.547Z"
+      }
+    ],
+    "demoModulesViewed": [],
+    "modulesExplored": [],
+    "modulesConfigured": [],
+    "addonsExplored": [],
+    "plansCompared": [],
+    "cyclesCompared": [],
+    "currenciesCompared": [],
+    "competitorSignals": {
+      "count": 0,
+      "triggers": []
+    },
+    "milestones": {
+      "firstViewedAt": "2026-12-05T06:45:35.852Z",
+      "demoStartedAt": "2026-12-05T06:45:41.688Z",
+      "trialStartedAt": "2026-12-05T06:45:52.646Z",
+      "mouSignedAt": "2026-12-05T06:45:52.646Z",
+      "convertedAt": "2026-12-05T06:45:52.646Z",
+      "accountCreatedAt": "2026-12-05T06:45:52.646Z",
+      "classesConfiguredAt": "2026-12-05T06:45:52.646Z",
+      "subjectsConfiguredAt": "2026-12-05T06:45:52.646Z"
+    },
+    "crm": {
+      "status": "New",
+      "owner": "",
+      "followUpDate": null,
+      "notes": [],
+      "updatedAt": null
+    },
+    "institutionName": null,
+    "institutionType": "School",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "academicYear": "2026 - 2027",
+    "demoType": "guided_video",
+    "guidedModule": "pre_admission",
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": [],
+    "moduleConfigs": {},
+    "proposalNumber": "PROP-2026-5609",
+    "invoiceNumber": "INV-2026-5609",
+    "billingEstimate": null,
+    "signedAt": null,
+    "accountEmail": null,
+    "accountSubdomain": null,
+    "classesList": [],
+    "classesCount": 0,
+    "subjectsList": [],
+    "subjectsCount": 0,
+    "importedStudentsCount": 0,
+    "configuredModulesCount": 0,
+    "isSigned": false,
+    "isAccountCreated": false,
+    "paymentCompleted": false,
+    "signedSignatureData": null
+  },
+  {
+    "sessionId": "sess_1796454615240_a31vo8",
+    "visitorId": "vis_1796454615240_tx3im7",
+    "visitNumber": 1,
+    "isReturning": false,
+    "viewCount": 1,
+    "startedAt": "2026-12-05T07:10:15.244Z",
+    "lastSeen": "2026-12-05T07:12:34.716Z",
+    "ip": "172.16.10.26",
+    "source": {
+      "channel": "Direct",
+      "utmSource": "",
+      "utmMedium": "",
+      "utmCampaign": "",
+      "referrer": ""
+    },
+    "steps": [
+      "landing",
+      "demo_choice",
+      "free_access",
+      "inst_type",
+      "inst_details",
+      "addons"
+    ],
+    "currentStep": "landing",
+    "furthestStep": "addons",
+    "events": [
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-05T07:10:15.244Z"
+      },
+      {
+        "type": "demo_started",
+        "stepId": "demo_choice",
+        "meta": {
+          "entryPath": "demo",
+          "demoType": "request_demo"
+        },
+        "ts": "2026-12-05T07:10:18.520Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "demo_choice",
+        "meta": {},
+        "ts": "2026-12-05T07:10:18.523Z"
+      },
+      {
+        "type": "demo_started",
+        "stepId": "demo_choice",
+        "meta": {
+          "demoType": "request_demo"
+        },
+        "ts": "2026-12-05T07:10:25.889Z"
+      },
+      {
+        "type": "demo_started",
+        "stepId": "demo_choice",
+        "meta": {
+          "demoType": "request_demo"
+        },
+        "ts": "2026-12-05T07:10:28.121Z"
+      },
+      {
+        "type": "demo_completed",
+        "stepId": "free_access",
+        "meta": {
+          "fromStep": "demo_choice"
+        },
+        "ts": "2026-12-05T07:11:35.093Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "free_access",
+        "meta": {},
+        "ts": "2026-12-05T07:11:35.095Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-05T07:11:38.740Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-05T07:11:40.567Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-05T07:11:41.516Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "landing",
+        "meta": {},
+        "ts": "2026-12-05T07:11:45.110Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "demo_choice",
+        "meta": {},
+        "ts": "2026-12-05T07:12:33.775Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "landing",
+        "meta": {},
+        "ts": "2026-12-05T07:12:34.716Z"
+      }
+    ],
+    "demoModulesViewed": [],
+    "modulesExplored": [],
+    "modulesConfigured": [],
+    "addonsExplored": [],
+    "plansCompared": [],
+    "cyclesCompared": [],
+    "currenciesCompared": [],
+    "competitorSignals": {
+      "count": 0,
+      "triggers": []
+    },
+    "milestones": {
+      "firstViewedAt": "2026-12-05T07:10:15.244Z",
+      "demoStartedAt": "2026-12-05T07:10:18.520Z",
+      "demoCompletedAt": "2026-12-05T07:11:35.093Z",
+      "trialStartedAt": "2026-12-05T07:11:35.093Z"
+    },
+    "crm": {
+      "status": "New",
+      "owner": "",
+      "followUpDate": null,
+      "notes": [],
+      "updatedAt": null
+    },
+    "institutionName": null,
+    "institutionType": "School",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "academicYear": "2026 - 2027",
+    "demoType": "request_demo",
+    "guidedModule": "pre_admission",
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "demo",
+    "addons": [],
+    "moduleConfigs": {},
+    "proposalNumber": "PROP-2026-5239",
+    "invoiceNumber": "INV-2026-5239",
+    "billingEstimate": null,
+    "signedAt": null,
+    "accountEmail": null,
+    "accountSubdomain": null,
+    "classesList": [],
+    "classesCount": 0,
+    "subjectsList": [],
+    "subjectsCount": 0,
+    "importedStudentsCount": 0,
+    "configuredModulesCount": 0,
+    "isSigned": false,
+    "isAccountCreated": false,
+    "paymentCompleted": false,
+    "signedSignatureData": null
+  },
+  {
+    "sessionId": "sess_1796455339079_e0inuu",
+    "visitorId": "vis_1796455339079_dthold",
+    "visitNumber": 1,
+    "isReturning": false,
+    "viewCount": 3,
+    "startedAt": "2026-12-05T07:22:19.082Z",
+    "lastSeen": "2026-12-05T10:11:19.816Z",
+    "ip": "127.0.0.1",
+    "source": {
+      "channel": "Direct",
+      "utmSource": "",
+      "utmMedium": "",
+      "utmCampaign": "",
+      "referrer": ""
+    },
+    "steps": [
+      "landing",
+      "demo_choice",
+      "free_access",
+      "inst_type",
+      "inst_details",
+      "addons",
+      "config",
+      "plan_select"
+    ],
+    "currentStep": "inst_details",
+    "furthestStep": "plan_select",
+    "events": [
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-05T07:22:19.082Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "demo_choice",
+        "meta": {},
+        "ts": "2026-12-05T07:22:27.968Z"
+      },
+      {
+        "type": "demo_completed",
+        "stepId": "free_access",
+        "meta": {
+          "fromStep": "demo_choice"
+        },
+        "ts": "2026-12-05T07:22:36.593Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "free_access",
+        "meta": {},
+        "ts": "2026-12-05T07:22:36.595Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-05T07:22:43.415Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "free_access",
+        "meta": {},
+        "ts": "2026-12-05T07:27:07.849Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "demo_choice",
+        "meta": {},
+        "ts": "2026-12-05T07:27:10.784Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "landing",
+        "meta": {},
+        "ts": "2026-12-05T07:27:13.480Z"
+      },
+      {
+        "type": "trial_started",
+        "stepId": "inst_type",
+        "meta": {
+          "entryPath": "trial"
+        },
+        "ts": "2026-12-05T07:27:14.878Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-05T07:27:14.880Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "demo_choice",
+        "meta": {},
+        "ts": "2026-12-05T07:27:17.623Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "landing",
+        "meta": {},
+        "ts": "2026-12-05T07:27:20.519Z"
+      },
+      {
+        "type": "trial_started",
+        "stepId": "inst_type",
+        "meta": {
+          "entryPath": "trial"
+        },
+        "ts": "2026-12-05T07:27:21.712Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-05T07:27:21.716Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-05T07:27:23.527Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-05T07:27:30.705Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "config",
+        "meta": {},
+        "ts": "2026-12-05T07:27:41.288Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "plan_select",
+        "meta": {},
+        "ts": "2026-12-05T07:30:23.640Z"
+      },
+      {
+        "type": "plan_selected",
+        "stepId": "plan_select",
+        "meta": {
+          "planId": "basic",
+          "billingCycle": "annual",
+          "currency": "INR"
+        },
+        "ts": "2026-12-05T07:30:26.431Z"
+      },
+      {
+        "type": "plan_selected",
+        "stepId": "plan_select",
+        "meta": {
+          "planId": "pro",
+          "billingCycle": "annual",
+          "currency": "INR"
+        },
+        "ts": "2026-12-05T07:30:27.567Z"
+      },
+      {
+        "type": "plan_selected",
+        "stepId": "plan_select",
+        "meta": {
+          "planId": "royal",
+          "billingCycle": "annual",
+          "currency": "INR"
+        },
+        "ts": "2026-12-05T07:30:28.270Z"
+      },
+      {
+        "type": "plan_selected",
+        "stepId": "plan_select",
+        "meta": {
+          "planId": "pro",
+          "billingCycle": "annual",
+          "currency": "INR"
+        },
+        "ts": "2026-12-05T07:30:45.303Z"
+      },
+      {
+        "type": "plan_selected",
+        "stepId": "plan_select",
+        "meta": {
+          "planId": "basic",
+          "billingCycle": "annual",
+          "currency": "INR"
+        },
+        "ts": "2026-12-05T07:30:45.853Z"
+      },
+      {
+        "type": "plan_selected",
+        "stepId": "plan_select",
+        "meta": {
+          "planId": "royal",
+          "billingCycle": "annual",
+          "currency": "INR"
+        },
+        "ts": "2026-12-05T07:30:46.671Z"
+      },
+      {
+        "type": "plan_selected",
+        "stepId": "plan_select",
+        "meta": {
+          "planId": "pro",
+          "billingCycle": "annual",
+          "currency": "INR"
+        },
+        "ts": "2026-12-05T07:30:49.040Z"
+      },
+      {
+        "type": "plan_compared",
+        "stepId": "plan_select",
+        "meta": {
+          "planId": "pro",
+          "billingCycle": "monthly",
+          "currency": "INR"
+        },
+        "ts": "2026-12-05T07:30:54.416Z"
+      },
+      {
+        "type": "plan_compared",
+        "stepId": "plan_select",
+        "meta": {
+          "planId": "pro",
+          "billingCycle": "annual",
+          "currency": "INR"
+        },
+        "ts": "2026-12-05T07:30:55.447Z"
+      },
+      {
+        "type": "plan_compared",
+        "stepId": "plan_select",
+        "meta": {
+          "planId": "pro",
+          "billingCycle": "monthly",
+          "currency": "INR"
+        },
+        "ts": "2026-12-05T07:30:56.679Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-05T07:31:13.076Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-05T10:08:29.275Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "demo_choice",
+        "meta": {},
+        "ts": "2026-12-05T10:09:58.861Z"
+      },
+      {
+        "type": "demo_completed",
+        "stepId": "free_access",
+        "meta": {
+          "fromStep": "demo_choice"
+        },
+        "ts": "2026-12-05T10:10:09.738Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "free_access",
+        "meta": {},
+        "ts": "2026-12-05T10:10:09.741Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-05T10:11:04.411Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-05T10:11:19.816Z"
+      }
+    ],
+    "demoModulesViewed": [],
+    "modulesExplored": [],
+    "modulesConfigured": [],
+    "addonsExplored": [],
+    "plansCompared": [
+      "basic",
+      "pro",
+      "royal"
+    ],
+    "cyclesCompared": [
+      "annual",
+      "monthly"
+    ],
+    "currenciesCompared": [
+      "INR"
+    ],
+    "competitorSignals": {
+      "count": 0,
+      "triggers": [
+        "Multi-Plan Comparison",
+        "TCO / Currency Evaluation"
+      ]
+    },
+    "milestones": {
+      "firstViewedAt": "2026-12-05T07:22:19.082Z",
+      "demoStartedAt": "2026-12-05T07:22:27.968Z",
+      "demoCompletedAt": "2026-12-05T07:22:36.593Z",
+      "trialStartedAt": "2026-12-05T07:22:36.593Z",
+      "configCompletedAt": "2026-12-05T07:30:23.640Z",
+      "planViewedAt": "2026-12-05T07:30:23.640Z",
+      "planSelectedAt": "2026-12-05T07:30:26.431Z"
+    },
+    "crm": {
+      "status": "New",
+      "owner": "",
+      "followUpDate": null,
+      "notes": [],
+      "updatedAt": null
+    },
+    "institutionName": null,
+    "institutionType": "School",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "academicYear": "2026 - 2027",
+    "demoType": "guided_video",
+    "guidedModule": "pre_admission",
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": [],
+    "moduleConfigs": {},
+    "proposalNumber": "PROP-2026-9271",
+    "invoiceNumber": "INV-2026-9271",
+    "billingEstimate": null,
+    "signedAt": null,
+    "accountEmail": null,
+    "accountSubdomain": null,
+    "classesList": [],
+    "classesCount": 0,
+    "subjectsList": [],
+    "subjectsCount": 0,
+    "importedStudentsCount": 0,
+    "configuredModulesCount": 0,
+    "isSigned": false,
+    "isAccountCreated": false,
+    "paymentCompleted": false,
+    "signedSignatureData": null
+  },
+  {
+    "sessionId": "sess_1796470533584_bazpn8",
+    "visitorId": "vis_1796455339079_dthold",
+    "visitNumber": 2,
+    "isReturning": true,
+    "viewCount": 1,
+    "startedAt": "2026-12-05T11:35:33.588Z",
+    "lastSeen": "2026-12-07T04:28:51.567Z",
+    "ip": "127.0.0.1",
+    "source": {
+      "channel": "Direct",
+      "utmSource": "",
+      "utmMedium": "",
+      "utmCampaign": "",
+      "referrer": ""
+    },
+    "steps": [
+      "landing",
+      "free_access"
+    ],
+    "currentStep": "free_access",
+    "furthestStep": "free_access",
+    "events": [
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-05T11:35:33.588Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "free_access",
+        "meta": {},
+        "ts": "2026-12-07T04:28:51.567Z"
+      }
+    ],
+    "demoModulesViewed": [],
+    "modulesExplored": [],
+    "modulesConfigured": [],
+    "addonsExplored": [],
+    "plansCompared": [],
+    "cyclesCompared": [],
+    "currenciesCompared": [],
+    "competitorSignals": {
+      "count": 0,
+      "triggers": []
+    },
+    "milestones": {
+      "firstViewedAt": "2026-12-05T11:35:33.588Z",
+      "trialStartedAt": "2026-12-07T04:28:51.567Z"
+    },
+    "crm": {
+      "status": "New",
+      "owner": "",
+      "followUpDate": null,
+      "notes": [],
+      "updatedAt": null
+    },
+    "institutionName": null,
+    "institutionType": "School",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "academicYear": "2026 - 2027",
+    "demoType": "guided_video",
+    "guidedModule": "pre_admission",
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": [],
+    "moduleConfigs": {},
+    "proposalNumber": "PROP-2026-3583",
+    "invoiceNumber": "INV-2026-3583",
+    "billingEstimate": null,
+    "signedAt": null,
+    "accountEmail": null,
+    "accountSubdomain": null,
+    "classesList": [],
+    "classesCount": 0,
+    "subjectsList": [],
+    "subjectsCount": 0,
+    "importedStudentsCount": 0,
+    "configuredModulesCount": 0,
+    "isSigned": false,
+    "isAccountCreated": false,
+    "paymentCompleted": false,
+    "signedSignatureData": null
+  },
+  {
+    "sessionId": "sess_1796472690357_keeb6r",
+    "visitorId": "vis_1796472690358_ijnv5n",
+    "visitNumber": 1,
+    "isReturning": false,
+    "viewCount": 1,
+    "startedAt": "2026-12-05T12:11:30.380Z",
+    "lastSeen": "2026-12-05T12:11:30.380Z",
+    "ip": "125.22.214.242",
+    "source": {
+      "channel": "Direct",
+      "utmSource": "",
+      "utmMedium": "",
+      "utmCampaign": "",
+      "referrer": ""
+    },
+    "steps": [
+      "landing"
+    ],
+    "currentStep": "landing",
+    "furthestStep": "landing",
+    "events": [
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-05T12:11:30.380Z"
+      }
+    ],
+    "demoModulesViewed": [],
+    "modulesExplored": [],
+    "modulesConfigured": [],
+    "addonsExplored": [],
+    "plansCompared": [],
+    "cyclesCompared": [],
+    "currenciesCompared": [],
+    "competitorSignals": {
+      "count": 0,
+      "triggers": []
+    },
+    "milestones": {
+      "firstViewedAt": "2026-12-05T12:11:30.380Z"
+    },
+    "crm": {
+      "status": "New",
+      "owner": "",
+      "followUpDate": null,
+      "notes": [],
+      "updatedAt": null
+    },
+    "institutionName": null,
+    "institutionType": "School",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "academicYear": "2026 - 2027",
+    "demoType": "guided_video",
+    "guidedModule": "pre_admission",
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": [],
+    "moduleConfigs": {},
+    "proposalNumber": "PROP-2026-0356",
+    "invoiceNumber": "INV-2026-0356",
+    "billingEstimate": null,
+    "signedAt": null,
+    "accountEmail": null,
+    "accountSubdomain": null,
+    "classesList": [],
+    "classesCount": 0,
+    "subjectsList": [],
+    "subjectsCount": 0,
+    "importedStudentsCount": 0,
+    "configuredModulesCount": 0,
+    "isSigned": false,
+    "isAccountCreated": false,
+    "paymentCompleted": false,
+    "signedSignatureData": null
+  },
+  {
+    "sessionId": "sess_1796478301612_cdfr7g",
+    "visitorId": "vis_1796478301613_nj1h9h",
+    "visitNumber": 1,
+    "isReturning": false,
+    "viewCount": 2,
+    "startedAt": "2026-12-05T13:41:56.625Z",
+    "lastSeen": "2026-12-05T13:44:15.983Z",
+    "ip": "14.98.144.214",
+    "source": {
+      "channel": "Direct",
+      "utmSource": "",
+      "utmMedium": "",
+      "utmCampaign": "",
+      "referrer": ""
+    },
+    "steps": [
+      "landing",
+      "inst_type",
+      "inst_details",
+      "addons",
+      "config",
+      "plan_select"
+    ],
+    "currentStep": "landing",
+    "furthestStep": "plan_select",
+    "events": [
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-05T13:41:56.625Z"
+      },
+      {
+        "type": "trial_started",
+        "stepId": "inst_type",
+        "meta": {
+          "entryPath": "trial"
+        },
+        "ts": "2026-12-05T13:41:59.776Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-05T13:41:59.796Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-05T13:42:02.317Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-05T13:42:20.730Z"
+      },
+      {
+        "type": "inst_details_completed",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-05T13:42:20.772Z"
+      },
+      {
+        "type": "addon_toggled",
+        "stepId": "addons",
+        "meta": {
+          "addonId": "transport",
+          "enabled": true
+        },
+        "ts": "2026-12-05T13:42:29.749Z"
+      },
+      {
+        "type": "addon_toggled",
+        "stepId": "addons",
+        "meta": {
+          "addonId": "hostel",
+          "enabled": true
+        },
+        "ts": "2026-12-05T13:42:32.408Z"
+      },
+      {
+        "type": "addon_toggled",
+        "stepId": "addons",
+        "meta": {
+          "addonId": "hostel",
+          "enabled": false
+        },
+        "ts": "2026-12-05T13:42:39.184Z"
+      },
+      {
+        "type": "addon_toggled",
+        "stepId": "addons",
+        "meta": {
+          "addonId": "assetManagement",
+          "enabled": true
+        },
+        "ts": "2026-12-05T13:42:39.874Z"
+      },
+      {
+        "type": "addon_toggled",
+        "stepId": "addons",
+        "meta": {
+          "addonId": "hostel",
+          "enabled": true
+        },
+        "ts": "2026-12-05T13:42:44.063Z"
+      },
+      {
+        "type": "addon_toggled",
+        "stepId": "addons",
+        "meta": {
+          "addonId": "assetManagement",
+          "enabled": false
+        },
+        "ts": "2026-12-05T13:42:45.313Z"
+      },
+      {
+        "type": "addon_toggled",
+        "stepId": "addons",
+        "meta": {
+          "addonId": "whatsapp",
+          "enabled": true
+        },
+        "ts": "2026-12-05T13:42:47.048Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "config",
+        "meta": {},
+        "ts": "2026-12-05T13:43:01.560Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "plan_select",
+        "meta": {},
+        "ts": "2026-12-05T13:43:06.786Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-05T13:44:15.983Z"
+      }
+    ],
+    "demoModulesViewed": [],
+    "modulesExplored": [],
+    "modulesConfigured": [],
+    "addonsExplored": [
+      "transport",
+      "hostel",
+      "assetManagement",
+      "whatsapp"
+    ],
+    "plansCompared": [],
+    "cyclesCompared": [],
+    "currenciesCompared": [],
+    "competitorSignals": {
+      "count": 0,
+      "triggers": []
+    },
+    "milestones": {
+      "firstViewedAt": "2026-12-05T13:41:56.625Z",
+      "trialStartedAt": "2026-12-05T13:41:59.776Z",
+      "detailsCompletedAt": "2026-12-05T13:42:20.730Z",
+      "configCompletedAt": "2026-12-05T13:43:06.786Z",
+      "planViewedAt": "2026-12-05T13:43:06.786Z"
+    },
+    "crm": {
+      "status": "New",
+      "owner": "",
+      "followUpDate": null,
+      "notes": [],
+      "updatedAt": null
+    },
+    "institutionName": null,
+    "institutionType": "School",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "academicYear": "2026 - 2027",
+    "demoType": "guided_video",
+    "guidedModule": "pre_admission",
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": [],
+    "moduleConfigs": {},
+    "proposalNumber": "PROP-2026-0974",
+    "invoiceNumber": "INV-2026-0974",
+    "billingEstimate": null,
+    "signedAt": null,
+    "accountEmail": null,
+    "accountSubdomain": null,
+    "classesList": [],
+    "classesCount": 0,
+    "subjectsList": [],
+    "subjectsCount": 0,
+    "importedStudentsCount": 0,
+    "configuredModulesCount": 0,
+    "isSigned": false,
+    "isAccountCreated": false,
+    "paymentCompleted": false,
+    "signedSignatureData": null
+  },
+  {
+    "sessionId": "sess_1796714093196_0bfeqn",
+    "visitorId": "vis_1796472690358_ijnv5n",
+    "visitNumber": 2,
+    "isReturning": true,
+    "viewCount": 2,
+    "startedAt": "2026-12-08T07:14:53.454Z",
+    "lastSeen": "2026-12-10T12:08:32.216Z",
+    "ip": "125.22.214.242",
+    "source": {
+      "channel": "Direct",
+      "utmSource": "",
+      "utmMedium": "",
+      "utmCampaign": "",
+      "referrer": ""
+    },
+    "steps": [
+      "landing"
+    ],
+    "currentStep": "landing",
+    "furthestStep": "landing",
+    "events": [
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-08T07:14:53.454Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-10T12:08:32.216Z"
+      }
+    ],
+    "demoModulesViewed": [],
+    "modulesExplored": [],
+    "modulesConfigured": [],
+    "addonsExplored": [],
+    "plansCompared": [],
+    "cyclesCompared": [],
+    "currenciesCompared": [],
+    "competitorSignals": {
+      "count": 0,
+      "triggers": []
+    },
+    "milestones": {
+      "firstViewedAt": "2026-12-08T07:14:53.454Z"
+    },
+    "crm": {
+      "status": "New",
+      "owner": "",
+      "followUpDate": null,
+      "notes": [],
+      "updatedAt": null
+    },
+    "institutionName": null,
+    "institutionType": "School",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "academicYear": "2026 - 2027",
+    "demoType": "guided_video",
+    "guidedModule": "pre_admission",
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": [],
+    "moduleConfigs": {},
+    "proposalNumber": "PROP-2026-2170",
+    "invoiceNumber": "INV-2026-2170",
+    "billingEstimate": null,
+    "signedAt": null,
+    "accountEmail": null,
+    "accountSubdomain": null,
+    "classesList": [],
+    "classesCount": 0,
+    "subjectsList": [],
+    "subjectsCount": 0,
+    "importedStudentsCount": 0,
+    "configuredModulesCount": 0,
+    "isSigned": false,
+    "isAccountCreated": false,
+    "paymentCompleted": false,
+    "signedSignatureData": null
+  },
+  {
+    "sessionId": "sess_1798535834091_bs3dk5",
+    "visitorId": "vis_1796454615240_tx3im7",
+    "visitNumber": 2,
+    "isReturning": true,
+    "viewCount": 1,
+    "startedAt": "2026-12-29T09:17:14.137Z",
+    "lastSeen": "2026-12-29T09:17:14.137Z",
+    "ip": "172.16.10.26",
+    "source": {
+      "channel": "Direct",
+      "utmSource": "",
+      "utmMedium": "",
+      "utmCampaign": "",
+      "referrer": ""
+    },
+    "steps": [
+      "landing"
+    ],
+    "currentStep": "landing",
+    "furthestStep": "landing",
+    "events": [
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-29T09:17:14.137Z"
+      }
+    ],
+    "demoModulesViewed": [],
+    "modulesExplored": [],
+    "modulesConfigured": [],
+    "addonsExplored": [],
+    "plansCompared": [],
+    "cyclesCompared": [],
+    "currenciesCompared": [],
+    "competitorSignals": {
+      "count": 0,
+      "triggers": []
+    },
+    "milestones": {
+      "firstViewedAt": "2026-12-29T09:17:14.137Z"
+    },
+    "crm": {
+      "status": "New",
+      "owner": "",
+      "followUpDate": null,
+      "notes": [],
+      "updatedAt": null
+    },
+    "institutionName": null,
+    "institutionType": "School",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "academicYear": "2026 - 2027",
+    "demoType": "guided_video",
+    "guidedModule": "pre_admission",
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": [],
+    "moduleConfigs": {},
+    "proposalNumber": "PROP-2026-4088",
+    "invoiceNumber": "INV-2026-4088",
+    "billingEstimate": null,
+    "signedAt": null,
+    "accountEmail": null,
+    "accountSubdomain": null,
+    "classesList": [],
+    "classesCount": 0,
+    "subjectsList": [],
+    "subjectsCount": 0,
+    "importedStudentsCount": 0,
+    "configuredModulesCount": 0,
+    "isSigned": false,
+    "isAccountCreated": false,
+    "paymentCompleted": false,
+    "signedSignatureData": null
+  },
+  {
+    "sessionId": "sess_1798535841438_y3zyqz",
+    "visitorId": "vis_1796455339079_dthold",
+    "visitNumber": 3,
+    "isReturning": true,
+    "viewCount": 1,
+    "startedAt": "2026-12-29T09:17:21.442Z",
+    "lastSeen": "2026-12-29T09:25:39.718Z",
+    "ip": "127.0.0.1",
+    "source": {
+      "channel": "Direct",
+      "utmSource": "",
+      "utmMedium": "",
+      "utmCampaign": "",
+      "referrer": ""
+    },
+    "steps": [
+      "landing",
+      "plan_select",
+      "proposal",
+      "invoice",
+      "account_created",
+      "add_class",
+      "add_subject",
+      "import_data",
+      "inst_details"
+    ],
+    "currentStep": "account_created",
+    "furthestStep": "import_data",
+    "events": [
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-29T09:17:21.442Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "plan_select",
+        "meta": {},
+        "ts": "2026-12-29T09:17:26.862Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "proposal",
+        "meta": {},
+        "ts": "2026-12-29T09:17:27.848Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "invoice",
+        "meta": {},
+        "ts": "2026-12-29T09:17:28.462Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "account_created",
+        "meta": {},
+        "ts": "2026-12-29T09:17:29.165Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "add_class",
+        "meta": {},
+        "ts": "2026-12-29T09:17:29.605Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "account_created",
+        "meta": {},
+        "ts": "2026-12-29T09:19:01.894Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "add_class",
+        "meta": {},
+        "ts": "2026-12-29T09:19:03.125Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "add_subject",
+        "meta": {},
+        "ts": "2026-12-29T09:19:04.325Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "import_data",
+        "meta": {},
+        "ts": "2026-12-29T09:19:06.406Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "add_subject",
+        "meta": {},
+        "ts": "2026-12-29T09:19:09.750Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "import_data",
+        "meta": {},
+        "ts": "2026-12-29T09:21:26.302Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-29T09:24:56.583Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "account_created",
+        "meta": {},
+        "ts": "2026-12-29T09:25:39.718Z"
+      }
+    ],
+    "demoModulesViewed": [],
+    "modulesExplored": [],
+    "modulesConfigured": [],
+    "addonsExplored": [],
+    "plansCompared": [],
+    "cyclesCompared": [],
+    "currenciesCompared": [],
+    "competitorSignals": {
+      "count": 0,
+      "triggers": []
+    },
+    "milestones": {
+      "firstViewedAt": "2026-12-29T09:17:21.442Z",
+      "trialStartedAt": "2026-12-29T09:17:26.862Z",
+      "planViewedAt": "2026-12-29T09:17:26.862Z",
+      "planSelectedAt": "2026-12-29T09:17:27.848Z",
+      "proposalAt": "2026-12-29T09:17:27.848Z",
+      "mouSignedAt": "2026-12-29T09:17:28.462Z",
+      "convertedAt": "2026-12-29T09:17:28.462Z",
+      "invoiceAt": "2026-12-29T09:17:28.462Z",
+      "accountCreatedAt": "2026-12-29T09:17:29.605Z",
+      "classesConfiguredAt": "2026-12-29T09:19:04.325Z",
+      "subjectsConfiguredAt": "2026-12-29T09:19:06.406Z"
+    },
+    "crm": {
+      "status": "New",
+      "owner": "",
+      "followUpDate": null,
+      "notes": [],
+      "updatedAt": null
+    },
+    "institutionName": null,
+    "institutionType": "School",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "academicYear": "2026 - 2027",
+    "demoType": "guided_video",
+    "guidedModule": "pre_admission",
+    "selectedPlan": "trial",
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": [],
+    "moduleConfigs": {},
+    "proposalNumber": "PROP-2026-1437",
+    "invoiceNumber": "INV-2026-1437",
+    "billingEstimate": {
+      "periodSubtotal": 0,
+      "tax": 0,
+      "grandTotal": 0,
+      "currencyCode": "INR",
+      "billingCycle": "annual"
+    },
+    "signedAt": null,
+    "accountEmail": null,
+    "accountSubdomain": null,
+    "classesList": [],
+    "classesCount": 0,
+    "subjectsList": [],
+    "subjectsCount": 0,
+    "importedStudentsCount": 0,
+    "configuredModulesCount": 0,
+    "isSigned": false,
+    "isAccountCreated": false,
+    "paymentCompleted": false,
+    "signedSignatureData": null
+  }
+]
