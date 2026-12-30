@@ -8,6 +8,13 @@ const {
   enrichLead,
   computeCrmAnalytics
 } = require('./crm-analytics');
+const {
+  DEFAULT_BASE_CURRENCY,
+  DEFAULT_EXCHANGE_RATES,
+  DEFAULT_PRICING_INR,
+  normalizeConfig,
+  calculateBilling
+} = require('./billing');
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -47,11 +54,13 @@ const DEFAULT_VMS_CONFIG = {
 // ── Default config (written if config.json is missing) ───────────────────────
 const DEFAULT_CONFIG = {
   adminPassword: 'vaps@admin2026',
+  baseCurrency: DEFAULT_BASE_CURRENCY,
+  exchangeRates: { ...DEFAULT_EXCHANGE_RATES },
   pricing: {
-    trial: { usdPerStudentMonth: 0.00, label: 'Free Trial', cap: 50, durationDays: 30, overageUSD: 0 },
-    basic: { usdPerStudentMonth: 1.20, label: 'Basic', cap: 500, durationDays: null, overageUSD: 0.40 },
-    pro: { usdPerStudentMonth: 2.10, label: 'Pro', cap: 1500, durationDays: null, overageUSD: 0.60 },
-    royal: { usdPerStudentMonth: 3.50, label: 'Royal', cap: null, durationDays: null, overageUSD: 0 }
+    trial: { ...DEFAULT_PRICING_INR.trial },
+    basic: { ...DEFAULT_PRICING_INR.basic },
+    pro:   { ...DEFAULT_PRICING_INR.pro },
+    royal: { ...DEFAULT_PRICING_INR.royal }
   },
   annualDiscountPct: 20,
   taxPct: 18,
@@ -87,7 +96,8 @@ function saveJSON(filePath, data) {
   fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
 }
 function loadConfig() {
-  const cfg = loadJSON(CONFIG_FILE, DEFAULT_CONFIG);
+  const raw = loadJSON(CONFIG_FILE, DEFAULT_CONFIG);
+  const cfg = normalizeConfig(raw, DEFAULT_CONFIG);
   cfg.vmsConfig = { ...DEFAULT_VMS_CONFIG, ...(cfg.vmsConfig || {}) };
   return cfg;
 }
@@ -548,6 +558,20 @@ app.get('/api/config', (req, res) => {
   res.json(pub);
 });
 
+// ── POST /api/billing/calculate — authoritative INR-base billing calculation ─
+app.post('/api/billing/calculate', (req, res) => {
+  const cfg = loadConfig();
+  const b = req.body || {};
+  const estimate = calculateBilling(cfg, {
+    plan: b.plan,
+    billingCycle: b.billingCycle,
+    currency: b.currency || cfg.baseCurrency || 'INR',
+    studentStrength: b.studentStrength,
+    addonIds: Array.isArray(b.addonIds) ? b.addonIds : (Array.isArray(b.addons) ? b.addons : [])
+  });
+  res.json(estimate);
+});
+
 // ── POST /api/submit-report ───────────────────────────────────────────────────
 app.post('/api/submit-report', (req, res) => {
   const { name, department, role, suggestions } = req.body;
@@ -583,6 +607,39 @@ app.post('/api/journey/track', (req, res) => {
     const idx = logs.findIndex(l => l.sessionId === sessionId);
     const ip = req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown';
     const now = new Date().toISOString();
+
+    // Server-verify billingEstimate from authoritative config.json whenever a plan is selected
+    const jd = payload.journeyData;
+    if (jd && typeof jd === 'object' && jd.selectedPlan) {
+      const cfg = loadConfig();
+      const est = calculateBilling(cfg, {
+        plan: jd.selectedPlan,
+        billingCycle: jd.billingCycle || 'annual',
+        currency: jd.currency || cfg.baseCurrency || 'INR',
+        studentStrength: jd.studentStrength,
+        addonIds: Array.isArray(jd.addons) ? jd.addons : []
+      });
+      jd.billingEstimate = {
+        baseCurrency: est.baseCurrency,
+        currencyCode: est.currencyCode,
+        billingCycle: est.billingCycle,
+        studentStrengthUsed: est.totalStrength,
+        usedDefaultStrength: est.usedDefaultStrength,
+        baseSeats: est.baseSeats,
+        overageSeats: est.overageSeats,
+        discountPct: est.discountPct,
+        taxPct: est.taxPct,
+        basePeriodTotal: est.basePeriodTotal,
+        overagePeriodTotal: est.overagePeriodTotal,
+        addonsPeriodTotal: est.addonsPeriodTotal,
+        periodSubtotal: est.periodSubtotal,
+        tax: est.tax,
+        grandTotal: est.grandTotal,
+        periodSubtotalINR: est.periodSubtotalINR,
+        taxINR: est.taxINR,
+        grandTotalINR: est.grandTotalINR
+      };
+    }
 
     const updated = applyTelemetryEvent(idx === -1 ? null : logs[idx], payload, ip, now);
     if (idx === -1) logs.push(updated);
@@ -1052,13 +1109,15 @@ app.get('/api/admin/config', requireAdmin, (req, res) => {
 
 // ── POST /api/admin/config — save full config ─────────────────────────────────
 app.post('/api/admin/config', requireAdmin, (req, res) => {
-  const incoming = req.body;
+  const incoming = req.body || {};
   // Always preserve password from disk (don't allow overwriting via API body)
   const current = loadConfig();
-  incoming.adminPassword = incoming.adminPassword || current.adminPassword;
-  saveJSON(CONFIG_FILE, incoming);
-  console.log(`[${new Date().toISOString()}] Admin config updated.`);
-  res.json({ success: true });
+  const normalized = normalizeConfig(incoming, current);
+  normalized.adminPassword = current.adminPassword;
+  normalized.vmsConfig = { ...DEFAULT_VMS_CONFIG, ...(current.vmsConfig || {}), ...(incoming.vmsConfig || {}) };
+  saveJSON(CONFIG_FILE, normalized);
+  console.log(`[${new Date().toISOString()}] Admin config updated (baseCurrency=${normalized.baseCurrency}).`);
+  res.json({ success: true, config: normalized });
 });
 
 // ── POST /api/admin/change-password ───────────────────────────────────────────

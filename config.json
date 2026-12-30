@@ -1,33 +1,41 @@
 {
   "adminPassword": "vaps@admin2026",
+  "baseCurrency": "INR",
+  "exchangeRates": {
+    "INR": 1,
+    "USD": 85,
+    "EUR": 92.39,
+    "GBP": 107.59,
+    "AED": 23.16
+  },
   "pricing": {
     "trial": {
-      "usdPerStudentMonth": 0,
+      "inrPerStudentMonth": 0,
       "label": "Free Trial",
       "cap": 50,
       "durationDays": 30,
-      "overageUSD": 0
+      "overageINR": 0
     },
     "basic": {
-      "usdPerStudentMonth": 1.2,
+      "inrPerStudentMonth": 102,
       "label": "Basic",
       "cap": 500,
       "durationDays": null,
-      "overageUSD": 0.4
+      "overageINR": 34
     },
     "pro": {
-      "usdPerStudentMonth": 2.1,
+      "inrPerStudentMonth": 178.5,
       "label": "Pro",
       "cap": 1500,
       "durationDays": null,
-      "overageUSD": 0.6
+      "overageINR": 51
     },
     "royal": {
-      "usdPerStudentMonth": 3.5,
+      "inrPerStudentMonth": 297.5,
       "label": "Royal",
       "cap": null,
       "durationDays": null,
-      "overageUSD": 0
+      "overageINR": 0
     }
   },
   "annualDiscountPct": 20,

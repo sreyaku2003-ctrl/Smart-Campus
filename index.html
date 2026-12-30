@@ -1908,6 +1908,7 @@
                 style="background: #fffaf5; border: 1.5px solid #fb923c; font-size: 0.725rem; padding: 6px 10px; border-radius: 6px; text-align: left; min-width: 105px;">
                 <b>Free Trial</b><br><span style="color: #ea580c;">30 days / ≤ 50 stu</span>
               </div>
+
             </div>
           </div>
           <div>↓</div>
@@ -2024,16 +2025,49 @@
       } catch (e) {
         console.warn('Could not load config from server, using defaults.');
         APP_CONFIG = {
+          baseCurrency: 'INR',
+          exchangeRates: { INR: 1, USD: 85, EUR: 92.39, GBP: 107.59, AED: 23.16 },
           pricing: {
-            trial: { usdPerStudentMonth: 0,    cap: 50,   overageUSD: 0 },
-            basic: { usdPerStudentMonth: 1.20, cap: 500,  overageUSD: 0.40 },
-            pro:   { usdPerStudentMonth: 2.10, cap: 1500, overageUSD: 0.60 },
-            royal: { usdPerStudentMonth: 3.50, cap: null, overageUSD: 0 }
+            trial: { inrPerStudentMonth: 0,     cap: 50,   overageINR: 0 },
+            basic: { inrPerStudentMonth: 102,   cap: 500,  overageINR: 34 },
+            pro:   { inrPerStudentMonth: 178.5, cap: 1500, overageINR: 51 },
+            royal: { inrPerStudentMonth: 297.5, cap: null, overageINR: 0 }
           },
           annualDiscountPct: 20, taxPct: 18, addonMonthlyINR: 500,
           modules: [], addons: []
         };
       }
+      if (typeof syncExchangeRatesFromConfig === 'function') syncExchangeRatesFromConfig();
+    }
+
+    async function refreshAppConfigSilently() {
+      try {
+        const prevSig = JSON.stringify({
+          pricing: APP_CONFIG.pricing,
+          annualDiscountPct: APP_CONFIG.annualDiscountPct,
+          taxPct: APP_CONFIG.taxPct,
+          addonMonthlyINR: APP_CONFIG.addonMonthlyINR,
+          exchangeRates: APP_CONFIG.exchangeRates,
+          addons: APP_CONFIG.addons
+        });
+        const res = await fetch('/api/config');
+        if (!res.ok) return;
+        const fresh = await res.json();
+        APP_CONFIG = fresh;
+        syncModulesAndAddonsFromConfig();
+        if (typeof syncExchangeRatesFromConfig === 'function') syncExchangeRatesFromConfig();
+        const nextSig = JSON.stringify({
+          pricing: APP_CONFIG.pricing,
+          annualDiscountPct: APP_CONFIG.annualDiscountPct,
+          taxPct: APP_CONFIG.taxPct,
+          addonMonthlyINR: APP_CONFIG.addonMonthlyINR,
+          exchangeRates: APP_CONFIG.exchangeRates,
+          addons: APP_CONFIG.addons
+        });
+        if (prevSig !== nextSig && ['addons', 'plan_select', 'proposal', 'invoice'].includes(journeyState.currentStepId)) {
+          renderCurrentScreen();
+        }
+      } catch (e) { /* silent */ }
     }
 
     function syncModulesAndAddonsFromConfig() {
@@ -2059,7 +2093,9 @@
             badgeColor: a.badgeColor || { bg: '#fff7ed', text: '#ea580c' },
             icon: a.icon && a.icon.includes('<svg') ? a.icon : (a.icon ? `<span style="font-size:1.35rem;display:inline-block;line-height:1;">${a.icon}</span>` : `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle></svg>`),
             desc: a.desc || '',
-            priceINR: a.priceINR !== undefined ? a.priceINR : (APP_CONFIG.addonMonthlyINR || 500)
+            priceINR: (a.priceINR !== undefined && a.priceINR !== null && a.priceINR !== '')
+              ? Number(a.priceINR)
+              : ((APP_CONFIG.addonMonthlyINR !== undefined && APP_CONFIG.addonMonthlyINR !== null) ? Number(APP_CONFIG.addonMonthlyINR) : 500)
           }));
       }
     }
@@ -2134,11 +2170,24 @@
         if (journeyState.plan && typeof calculateBillingSummary === 'function') {
           const s = calculateBillingSummary();
           billingEstimate = {
-            periodSubtotal: Math.round((s.periodSubtotal || 0) * 100) / 100,
-            tax:            Math.round((s.tax || 0) * 100) / 100,
-            grandTotal:     Math.round((s.grandTotal || 0) * 100) / 100,
+            baseCurrency:   'INR',
             currencyCode:   (s.curr && s.curr.code) || journeyState.currency || 'INR',
-            billingCycle:   journeyState.billingCycle || 'annual'
+            billingCycle:   journeyState.billingCycle || 'annual',
+            studentStrengthUsed: s.totalStrength,
+            usedDefaultStrength: !!s.usedDefaultStrength,
+            baseSeats:      s.baseSeats,
+            overageSeats:   s.overageSeats,
+            discountPct:    s.discountPct,
+            taxPct:         s.taxPct,
+            basePeriodTotal:    s.basePeriodTotal,
+            overagePeriodTotal: s.overagePeriodTotal,
+            addonsPeriodTotal:  s.addonsPeriodTotal,
+            periodSubtotal: s.periodSubtotal,
+            tax:            s.tax,
+            grandTotal:     s.grandTotal,
+            periodSubtotalINR: s.periodSubtotalINR,
+            taxINR:         s.taxINR,
+            grandTotalINR:  s.grandTotalINR
           };
         }
       } catch (e) {}
@@ -2278,62 +2327,143 @@
     };
 
     /* =====================================================================
-       CURRENCY & PRICING CONFIGURATION (prices from server config)
+       CURRENCY & PRICING CONFIGURATION (INR base currency from server config)
        ===================================================================== */
+    // rate = INR per 1 unit of currency (INR is always 1)
     const CURRENCIES = {
-      USD: { code: 'USD', symbol: '$',    rate: 1.0,  label: 'USD ($) — US Dollar' },
-      INR: { code: 'INR', symbol: '₹',   rate: 85.0, label: 'INR (₹) — Indian Rupee' },
-      EUR: { code: 'EUR', symbol: '€',   rate: 0.92, label: 'EUR (€) — Euro' },
-      GBP: { code: 'GBP', symbol: '£',   rate: 0.79, label: 'GBP (£) — British Pound' },
-      AED: { code: 'AED', symbol: 'AED ',rate: 3.67, label: 'AED (د.إ) — UAE Dirham' }
+      INR: { code: 'INR', symbol: '₹',    rate: 1,      label: 'INR (₹) — Indian Rupee' },
+      USD: { code: 'USD', symbol: '$',    rate: 85,     label: 'USD ($) — US Dollar' },
+      EUR: { code: 'EUR', symbol: '€',    rate: 92.39,  label: 'EUR (€) — Euro' },
+      GBP: { code: 'GBP', symbol: '£',    rate: 107.59, label: 'GBP (£) — British Pound' },
+      AED: { code: 'AED', symbol: 'AED ', rate: 23.16,  label: 'AED (د.إ) — UAE Dirham' }
     };
 
-    function getPlanPricing(planId) {
-      // Load from APP_CONFIG (fetched from /api/config), fallback to defaults
+    const DEFAULT_PLAN_PRICING_INR = {
+      trial: { inrPerStudentMonth: 0,     cap: 50,   overageINR: 0 },
+      basic: { inrPerStudentMonth: 102,   cap: 500,  overageINR: 34 },
+      pro:   { inrPerStudentMonth: 178.5, cap: 1500, overageINR: 51 },
+      royal: { inrPerStudentMonth: 297.5, cap: null, overageINR: 0 }
+    };
+
+    function round2(value) {
+      const num = Number(value);
+      if (!Number.isFinite(num)) return 0;
+      return Math.round((num + Number.EPSILON) * 100) / 100;
+    }
+
+    function syncExchangeRatesFromConfig() {
+      const fx = (APP_CONFIG && APP_CONFIG.exchangeRates) || {};
+      CURRENCIES.INR.rate = 1;
+      ['USD', 'EUR', 'GBP', 'AED'].forEach(code => {
+        const val = Number(fx[code]);
+        if (Number.isFinite(val) && val > 0 && CURRENCIES[code]) {
+          CURRENCIES[code].rate = round2(val);
+        }
+      });
+    }
+
+    function getEffectiveStudentStrength() {
+      const parsed = parseInt(journeyState.studentStrength, 10);
+      return (Number.isFinite(parsed) && parsed > 0) ? parsed : 650;
+    }
+
+    function hasExplicitStudentStrength() {
+      const parsed = parseInt(journeyState.studentStrength, 10);
+      return Number.isFinite(parsed) && parsed > 0;
+    }
+
+    function getConfigPlanINR(planId) {
+      const def = DEFAULT_PLAN_PRICING_INR[planId] || DEFAULT_PLAN_PRICING_INR.pro;
       const cfgPlan = (APP_CONFIG.pricing || {})[planId] || {};
-      const baseMonthlyUSD = {
-        trial: cfgPlan.usdPerStudentMonth !== undefined ? cfgPlan.usdPerStudentMonth : 0.00,
-        basic: ((APP_CONFIG.pricing || {}).basic  || {}).usdPerStudentMonth || 1.20,
-        pro:   ((APP_CONFIG.pricing || {}).pro    || {}).usdPerStudentMonth || 2.10,
-        royal: ((APP_CONFIG.pricing || {}).royal  || {}).usdPerStudentMonth || 3.50
-      };
+      const usdToInr = (CURRENCIES.USD && CURRENCIES.USD.rate) || 85;
 
-      const curr = CURRENCIES[journeyState.currency] || CURRENCIES.USD;
-      const isAnnual = journeyState.billingCycle === 'annual';
-      const discountPct = (APP_CONFIG.annualDiscountPct !== undefined ? APP_CONFIG.annualDiscountPct : 20);
-      const discount = isAnnual ? (1 - (discountPct / 100)) : 1.00;
-
-      const usdRate = baseMonthlyUSD[planId] !== undefined ? baseMonthlyUSD[planId] : 0.00;
-      const monthlyRateInCurr = usdRate * curr.rate * discount;
-      const annualRateInCurr = monthlyRateInCurr * 12;
-
-      let displayRate = '';
-      if (planId === 'trial' || usdRate === 0) {
-        displayRate = curr.symbol + '0';
-      } else if (curr.code === 'INR') {
-        displayRate = curr.symbol + Math.round(monthlyRateInCurr);
-      } else {
-        displayRate = curr.symbol + monthlyRateInCurr.toFixed(2);
+      let inrRate = def.inrPerStudentMonth;
+      if (cfgPlan.inrPerStudentMonth !== undefined && cfgPlan.inrPerStudentMonth !== null && cfgPlan.inrPerStudentMonth !== '') {
+        const n = Number(cfgPlan.inrPerStudentMonth);
+        inrRate = Number.isFinite(n) && n >= 0 ? n : def.inrPerStudentMonth;
+      } else if (cfgPlan.usdPerStudentMonth !== undefined && cfgPlan.usdPerStudentMonth !== null && cfgPlan.usdPerStudentMonth !== '') {
+        const n = Number(cfgPlan.usdPerStudentMonth);
+        inrRate = Number.isFinite(n) && n >= 0 ? round2(n * usdToInr) : def.inrPerStudentMonth;
       }
 
-      let displayAnnual = '';
-      if (planId === 'trial' || usdRate === 0) {
-        displayAnnual = curr.symbol + '0';
-      } else if (curr.code === 'INR') {
-        displayAnnual = curr.symbol + Math.round(annualRateInCurr);
-      } else {
-        displayAnnual = curr.symbol + annualRateInCurr.toFixed(2);
+      let overageINR = def.overageINR;
+      if (cfgPlan.overageINR !== undefined && cfgPlan.overageINR !== null && cfgPlan.overageINR !== '') {
+        const n = Number(cfgPlan.overageINR);
+        overageINR = Number.isFinite(n) && n >= 0 ? n : def.overageINR;
+      } else if (cfgPlan.overageUSD !== undefined && cfgPlan.overageUSD !== null && cfgPlan.overageUSD !== '') {
+        const n = Number(cfgPlan.overageUSD);
+        overageINR = Number.isFinite(n) && n >= 0 ? round2(n * usdToInr) : def.overageINR;
+      }
+
+      let cap = def.cap;
+      if (cfgPlan.cap === null || cfgPlan.cap === '') {
+        cap = null;
+      } else if (cfgPlan.cap !== undefined) {
+        const parsedCap = parseInt(cfgPlan.cap, 10);
+        cap = Number.isFinite(parsedCap) && parsedCap > 0 ? parsedCap : null;
       }
 
       return {
-        usdMonthly: usdRate,
+        inrPerStudentMonth: planId === 'trial' ? 0 : round2(inrRate),
+        overageINR: planId === 'trial' ? 0 : round2(overageINR),
+        cap
+      };
+    }
+
+    function getDiscountPct() {
+      const raw = APP_CONFIG.annualDiscountPct;
+      if (raw === undefined || raw === null || raw === '') return 20;
+      const n = Number(raw);
+      return Number.isFinite(n) ? Math.max(0, Math.min(99, round2(n))) : 20;
+    }
+
+    function getTaxPct() {
+      const raw = APP_CONFIG.taxPct;
+      if (raw === undefined || raw === null || raw === '') return 18;
+      const n = Number(raw);
+      return Number.isFinite(n) ? Math.max(0, Math.min(99, round2(n))) : 18;
+    }
+
+    function convertFromINR(amountINR, currCode) {
+      const curr = CURRENCIES[currCode || journeyState.currency] || CURRENCIES.INR;
+      if (curr.code === 'INR') return round2(amountINR);
+      return round2(Number(amountINR || 0) / (curr.rate || 1));
+    }
+
+    function getPlanPricing(planId) {
+      const planCfg = getConfigPlanINR(planId || 'pro');
+      const curr = CURRENCIES[journeyState.currency] || CURRENCIES.INR;
+      const isAnnual = journeyState.billingCycle === 'annual';
+      const discountPct = getDiscountPct();
+      const discount = isAnnual ? (1 - (discountPct / 100)) : 1.00;
+
+      const baseMonthlyINR = (planId === 'trial' || planCfg.inrPerStudentMonth === 0)
+        ? 0
+        : round2(planCfg.inrPerStudentMonth * discount);
+      const monthlyRateInCurr = convertFromINR(baseMonthlyINR, curr.code);
+      const annualRateInCurr = round2(monthlyRateInCurr * 12);
+
+      const displayRate = (planId === 'trial' || baseMonthlyINR === 0)
+        ? curr.symbol + '0'
+        : formatCurrencyAmount(monthlyRateInCurr, curr.code);
+
+      const displayAnnual = (planId === 'trial' || baseMonthlyINR === 0)
+        ? curr.symbol + '0'
+        : formatCurrencyAmount(annualRateInCurr, curr.code);
+
+      return {
+        inrMonthly: baseMonthlyINR,
+        rawInrMonthly: planCfg.inrPerStudentMonth,
         rateInCurr: monthlyRateInCurr,
-        annualRateInCurr: annualRateInCurr,
-        displayRate: displayRate,
-        displayAnnual: displayAnnual,
+        annualRateInCurr,
+        displayRate,
+        displayAnnual,
+        discountPct,
+        cap: planCfg.cap,
+        overageINR: planCfg.overageINR,
         currencySymbol: curr.symbol,
         currencyCode: curr.code,
-        isAnnual: isAnnual
+        isAnnual
       };
     }
 
@@ -2358,112 +2488,170 @@
     }
 
     function formatCurrencyAmount(amountInCurr, currCode) {
-      const curr = CURRENCIES[currCode || journeyState.currency] || CURRENCIES.USD;
+      const curr = CURRENCIES[currCode || journeyState.currency] || CURRENCIES.INR;
+      const val = round2(amountInCurr);
+      const hasDecimals = Math.abs(val - Math.round(val)) > 0.001;
       if (curr.code === 'INR') {
-        return curr.symbol + Math.round(amountInCurr).toLocaleString('en-IN');
+        const formatted = hasDecimals
+          ? val.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          : Math.round(val).toLocaleString('en-IN');
+        return curr.symbol + formatted;
       }
-      return curr.symbol + amountInCurr.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return curr.symbol + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
     function getAddonMonthlyRate(currCode) {
-      const curr = CURRENCIES[currCode || journeyState.currency] || CURRENCIES.USD;
-      // Use admin-configured default INR rate, convert to selected currency
-      const baseAddonINR = (APP_CONFIG.addonMonthlyINR !== undefined ? APP_CONFIG.addonMonthlyINR : 500);
-      if (curr.code === 'INR') return baseAddonINR;
-      return (baseAddonINR / CURRENCIES.INR.rate) * curr.rate;
+      const curr = CURRENCIES[currCode || journeyState.currency] || CURRENCIES.INR;
+      const rawDefault = APP_CONFIG.addonMonthlyINR;
+      const baseAddonINR = (rawDefault !== undefined && rawDefault !== null && rawDefault !== '')
+        ? (Number.isFinite(Number(rawDefault)) && Number(rawDefault) >= 0 ? Number(rawDefault) : 500)
+        : 500;
+      return convertFromINR(baseAddonINR, curr.code);
     }
 
     function getAddonPriceInCurr(addon, currCode) {
-      const curr = CURRENCIES[currCode || journeyState.currency] || CURRENCIES.USD;
-      const baseINR = (addon && addon.priceINR !== undefined)
-        ? addon.priceINR
-        : ((APP_CONFIG.addonMonthlyINR !== undefined) ? APP_CONFIG.addonMonthlyINR : 500);
-      if (curr.code === 'INR') return baseINR;
-      return (baseINR / CURRENCIES.INR.rate) * curr.rate;
+      const curr = CURRENCIES[currCode || journeyState.currency] || CURRENCIES.INR;
+      const rawDefault = APP_CONFIG.addonMonthlyINR;
+      const fallbackINR = (rawDefault !== undefined && rawDefault !== null && rawDefault !== '')
+        ? (Number.isFinite(Number(rawDefault)) && Number(rawDefault) >= 0 ? Number(rawDefault) : 500)
+        : 500;
+      const baseINR = (addon && addon.priceINR !== undefined && addon.priceINR !== null && addon.priceINR !== '')
+        ? (Number.isFinite(Number(addon.priceINR)) && Number(addon.priceINR) >= 0 ? Number(addon.priceINR) : fallbackINR)
+        : fallbackINR;
+      return convertFromINR(baseINR, curr.code);
     }
 
     function calculateBillingSummary() {
-      const pricing = getPlanPricing(journeyState.plan);
-      const curr = CURRENCIES[journeyState.currency] || CURRENCIES.USD;
+      const planId = journeyState.plan || 'pro';
+      const pricing = getPlanPricing(planId);
+      const curr = CURRENCIES[journeyState.currency] || CURRENCIES.INR;
       const isAnnual = journeyState.billingCycle === 'annual';
       const billingMonths = isAnnual ? 12 : 1;
-      const discountPct = (APP_CONFIG.annualDiscountPct !== undefined ? APP_CONFIG.annualDiscountPct : 20);
+      const discountPct = getDiscountPct();
       const discount = isAnnual ? (1 - (discountPct / 100)) : 1.00;
-      const totalStrength = Number(journeyState.studentStrength) || 650;
+      const taxPct = getTaxPct();
+      const taxRate = taxPct / 100;
+
+      const usedDefaultStrength = !hasExplicitStudentStrength();
+      const totalStrength = getEffectiveStudentStrength();
 
       let effectiveSeats = totalStrength;
       let baseSeats = totalStrength;
       let overageSeats = 0;
-      let overageRateUSD = 0;
       let capLimitLabel = 'Unlimited / Flexible';
 
-      if (journeyState.plan === 'trial') {
-        const cap = ((APP_CONFIG.pricing || {}).trial || {}).cap || 50;
-        effectiveSeats = Math.min(totalStrength, cap);
+      if (planId === 'trial') {
+        const trialCap = pricing.cap || 50;
+        effectiveSeats = Math.min(totalStrength, trialCap);
         baseSeats = effectiveSeats;
-        capLimitLabel = `${cap} Students Sandbox Limit`;
-      } else if (journeyState.plan === 'basic') {
-        const basicCfg = (APP_CONFIG.pricing || {}).basic || {};
-        const cap = basicCfg.cap || 500;
-        capLimitLabel = `Up to ${cap.toLocaleString()} Students`;
-        if (totalStrength > cap) {
-          baseSeats = cap;
-          overageSeats = totalStrength - cap;
-          overageRateUSD = basicCfg.overageUSD !== undefined ? basicCfg.overageUSD : 0.40;
-        }
-      } else if (journeyState.plan === 'pro') {
-        const proCfg = (APP_CONFIG.pricing || {}).pro || {};
-        const cap = proCfg.cap || 1500;
-        capLimitLabel = `Up to ${cap.toLocaleString()} Students`;
-        if (totalStrength > cap) {
-          baseSeats = cap;
-          overageSeats = totalStrength - cap;
-          overageRateUSD = proCfg.overageUSD !== undefined ? proCfg.overageUSD : 0.60;
+        capLimitLabel = `${trialCap.toLocaleString('en-IN')} Students Sandbox Limit`;
+      } else if (pricing.cap !== null && pricing.cap > 0) {
+        capLimitLabel = `Up to ${pricing.cap.toLocaleString('en-IN')} Students`;
+        if (totalStrength > pricing.cap) {
+          baseSeats = pricing.cap;
+          overageSeats = totalStrength - pricing.cap;
         }
       }
+
+      const overageMonthlyINR = (planId === 'trial' || overageSeats <= 0)
+        ? 0
+        : round2(pricing.overageINR * discount);
+      const overageRateInCurr = convertFromINR(overageMonthlyINR, curr.code);
 
       const activeAddonsList = CAMPUS_ADDONS.filter(a => journeyState.addons && journeyState.addons[a.id]);
       const activeAddonsCount = activeAddonsList.length;
+
+      let addonsMonthlyINR = 0;
+      let addonsMonthlyInCurr = 0;
+      let addonsPeriodTotalINR = 0;
       let addonsPeriodTotal = 0;
-      if (journeyState.plan !== 'trial') {
+
+      if (planId !== 'trial') {
         activeAddonsList.forEach(a => {
-          const rate = getAddonPriceInCurr(a, curr.code);
-          addonsPeriodTotal += rate * billingMonths;
+          const rawDefault = APP_CONFIG.addonMonthlyINR;
+          const fallbackINR = (rawDefault !== undefined && rawDefault !== null && rawDefault !== '') ? Number(rawDefault) : 500;
+          const priceINR = round2((a.priceINR !== undefined && a.priceINR !== null && a.priceINR !== '') ? Number(a.priceINR) : fallbackINR);
+          const monthlyInCurr = convertFromINR(priceINR, curr.code);
+          addonsMonthlyINR += priceINR;
+          addonsMonthlyInCurr += monthlyInCurr;
+          addonsPeriodTotalINR += round2(priceINR * billingMonths);
+          addonsPeriodTotal += round2(monthlyInCurr * billingMonths);
         });
       }
-      const addonMonthlyRateInCurr = activeAddonsCount > 0 ? (addonsPeriodTotal / (activeAddonsCount * billingMonths)) : 0;
+      addonsMonthlyINR = round2(addonsMonthlyINR);
+      addonsMonthlyInCurr = round2(addonsMonthlyInCurr);
+      addonsPeriodTotalINR = round2(addonsPeriodTotalINR);
+      addonsPeriodTotal = round2(addonsPeriodTotal);
+
+      const addonMonthlyRateInCurr = activeAddonsCount > 0 ? round2(addonsMonthlyInCurr / activeAddonsCount) : 0;
       const addonPeriodUnitTotal = addonsPeriodTotal;
 
-      const overageRateInCurr = overageRateUSD * curr.rate * discount;
-      const basePeriodTotal = baseSeats * pricing.rateInCurr * billingMonths;
-      const overagePeriodTotal = overageSeats * overageRateInCurr * billingMonths;
-      const periodSubtotal = basePeriodTotal + overagePeriodTotal + addonsPeriodTotal;
-      const taxRate = ((APP_CONFIG.taxPct !== undefined ? APP_CONFIG.taxPct : 18)) / 100;
-      const tax = periodSubtotal * taxRate;
-      const grandTotal = periodSubtotal + tax;
+      const basePeriodTotalINR = round2(baseSeats * pricing.inrMonthly * billingMonths);
+      const overagePeriodTotalINR = round2(overageSeats * overageMonthlyINR * billingMonths);
+      const periodSubtotalINR = round2(basePeriodTotalINR + overagePeriodTotalINR + addonsPeriodTotalINR);
+      const taxINR = planId === 'trial' ? 0 : round2(periodSubtotalINR * taxRate);
+      const grandTotalINR = round2(periodSubtotalINR + taxINR);
+
+      const basePeriodTotal = round2(baseSeats * pricing.rateInCurr * billingMonths);
+      const overagePeriodTotal = round2(overageSeats * overageRateInCurr * billingMonths);
+      const periodSubtotal = round2(basePeriodTotal + overagePeriodTotal + addonsPeriodTotal);
+      const tax = planId === 'trial' ? 0 : round2(periodSubtotal * taxRate);
+      const grandTotal = round2(periodSubtotal + tax);
 
       return {
         pricing,
         curr,
         isAnnual,
         billingMonths,
+        discountPct,
+        taxPct,
         totalStrength,
+        usedDefaultStrength,
         effectiveSeats,
         baseSeats,
         overageSeats,
+        overageMonthlyINR,
         overageRateInCurr,
         basePeriodTotal,
         overagePeriodTotal,
         activeAddonsList,
         activeAddonsCount,
+        addonsMonthlyINR,
+        addonsMonthlyInCurr,
         addonMonthlyRateInCurr,
         addonPeriodUnitTotal,
         addonsPeriodTotal,
         periodSubtotal,
         tax,
         grandTotal,
+        basePeriodTotalINR,
+        overagePeriodTotalINR,
+        addonsPeriodTotalINR,
+        periodSubtotalINR,
+        taxINR,
+        grandTotalINR,
         capLimitLabel
       };
+    }
+
+    async function verifyBillingWithServer() {
+      try {
+        const res = await fetch('/api/billing/calculate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            plan: journeyState.plan || 'pro',
+            billingCycle: journeyState.billingCycle || 'annual',
+            currency: journeyState.currency || 'INR',
+            studentStrength: getEffectiveStudentStrength(),
+            addonIds: Object.keys(journeyState.addons || {}).filter(k => journeyState.addons[k])
+          })
+        });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (e) {
+        return null;
+      }
     }
 
     /* =====================================================================
@@ -2495,6 +2683,9 @@
       trackJourneyStep(stepId);
       renderFlowSidebar();
       renderCurrentScreen();
+      if (stepId === 'addons' || stepId === 'plan_select' || stepId === 'proposal' || stepId === 'invoice') {
+        refreshAppConfigSilently();
+      }
       // Scroll to top
       const viewport = document.getElementById('viewportContent');
       if (viewport) viewport.scrollTop = 0;
@@ -2660,6 +2851,7 @@
                   </button>
                 </div>
               </div>
+
             </div>
           </div>
 
@@ -4095,7 +4287,8 @@
         badgeText: 'Fleet & GPS',
         badgeColor: { bg: '#ffedd5', text: '#c2410c' },
         icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>`,
-        desc: 'Bus routes, live GPS & alerts.'
+        desc: 'Bus routes, live GPS & alerts.',
+        priceINR: 500
       },
       {
         id: 'hostel',
@@ -4103,7 +4296,8 @@
         badgeText: 'Residency',
         badgeColor: { bg: '#fff7ed', text: '#ea580c' },
         icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>`,
-        desc: 'Rooms, mess billing & gate passes.'
+        desc: 'Rooms, mess billing & gate passes.',
+        priceINR: 600
       },
       {
         id: 'whatsapp',
@@ -4111,7 +4305,8 @@
         badgeText: 'Instant Comms',
         badgeColor: { bg: '#fef3c7', text: '#b45309' },
         icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M8 9h8"></path><path d="M8 13h6"></path></svg>`,
-        desc: 'Fee receipts, alerts & broadcasts.'
+        desc: 'Fee receipts, alerts & broadcasts.',
+        priceINR: 400
       },
       {
         id: 'library',
@@ -4119,7 +4314,8 @@
         badgeText: 'Catalog & Barcode',
         badgeColor: { bg: '#ffedd5', text: '#9a3412' },
         icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`,
-        desc: 'Catalog, barcode/RFID & fines.'
+        desc: 'Catalog, barcode/RFID & fines.',
+        priceINR: 450
       },
       {
         id: 'assetManagement',
@@ -4127,7 +4323,8 @@
         badgeText: 'Fixed Assets & IT',
         badgeColor: { bg: '#fff5eb', text: '#c2410c' },
         icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>`,
-        desc: 'Inventory, lab upkeep & warranties.'
+        desc: 'Inventory, lab upkeep & warranties.',
+        priceINR: 500
       },
       {
         id: 'classworkHomework',
@@ -4135,7 +4332,8 @@
         badgeText: 'Digital Academics',
         badgeColor: { bg: '#fff9eb', text: '#b45309' },
         icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>`,
-        desc: 'Daily tasks, submissions & grading.'
+        desc: 'Daily tasks, submissions & grading.',
+        priceINR: 350
       }
     ];
 
@@ -4143,7 +4341,10 @@
        STAGE 6: ADD-ONS NEEDED? (Default 5 Modules + Campus Add-ons)
        ===================================================================== */
     function renderAddonsScreen() {
-      const activeCount = Object.values(journeyState.addons || {}).filter(Boolean).length;
+      const selectedAddons = CAMPUS_ADDONS.filter(a => journeyState.addons && journeyState.addons[a.id]);
+      const activeCount = selectedAddons.length;
+      const addonMonthlyTotal = round2(selectedAddons.reduce((sum, a) => sum + getAddonPriceInCurr(a), 0));
+      const curr = CURRENCIES[journeyState.currency] || CURRENCIES.INR;
 
       return `
         <div class="card">
@@ -4232,6 +4433,17 @@
                   `;
       }).join('')}
               </div>
+
+              <div style="margin-top: 14px; background: #fffaf5; border: 1.5px solid #fed7aa; border-radius: 10px; padding: 11px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                <div style="font-size: 0.8rem; color: #57534e;">
+                  ${activeCount > 0
+                    ? `<strong>Selected Add-ons:</strong> ${selectedAddons.map(a => `${a.name} (${formatCurrencyAmount(getAddonPriceInCurr(a), curr.code)})`).join(' + ')}`
+                    : 'No optional add-ons selected yet. Free during 30-day Trial.'}
+                </div>
+                <div style="font-size: 0.84rem; font-weight: 800; color: #ea580c; white-space: nowrap;">
+                  Add-ons Total: ${formatCurrencyAmount(addonMonthlyTotal, curr.code)} / mo <span style="font-size: 0.72rem; font-weight: 600; color: #78716c;">(excl. GST)</span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -4306,7 +4518,7 @@
             q: 'Should automated late fee surcharges be calculated on overdue balances?',
             sub: 'Automate late fee penalties after payment due date passes.',
             options: [
-              { label: 'Yes, Daily Flat Surcharge', desc: 'Applies flat daily surcharge (e.g. ₹50 / $2) starting 10 days after due date', badge: 'Automated Rule' },
+              { label: 'Yes, Daily Flat Surcharge', desc: 'Applies flat daily surcharge (e.g. ₹50/day) starting 10 days after due date', badge: 'Automated Rule' },
               { label: 'Percentage-Based Surcharge (2% Monthly)', desc: 'Calculates a 2% monthly fine on any remaining unpaid tuition balance', badge: 'Pro-Rata' },
               { label: 'No late fee penalty (Reminders only)', desc: 'Sends gentle reminder alerts without adding financial penalties to dues', badge: 'Grace Mode' }
             ]
@@ -4537,7 +4749,7 @@
             q: 'What fine policy applies to overdue books?',
             sub: 'Set overdue penalty rules to ensure timely book returns.',
             options: [
-              { label: 'Daily Fine of ₹5 / $1 after 3 Days Grace Period', desc: 'Automated fine ledger added directly to student quarterly fee statement', badge: 'Auto Fine' },
+              { label: 'Daily Fine of ₹5 after 3 Days Grace Period', desc: 'Automated fine ledger added directly to student quarterly fee statement', badge: 'Auto Fine' },
               { label: 'No monetary fine; Account borrowing suspension', desc: 'Student card blocked from issuing new titles until overdue item is returned', badge: 'Card Block' },
               { label: 'Forgiving Grace Mode (Email & SMS Reminders only)', desc: 'Sends return reminders to student and parent without applying financial fines', badge: 'Grace Period' }
             ]
@@ -4563,7 +4775,7 @@
             options: [
               { label: 'All Fixed Assets (IT, Lab Equipment & Class Furniture)', desc: 'Comprehensive QR tracking across all classrooms, laboratories, and offices', badge: 'Full Campus' },
               { label: 'High-Value Electronics & IT Assets Only', desc: 'Laptops, projectors, smart boards, laboratory spectrometers, and servers', badge: 'IT & Lab Only' },
-              { label: 'Capital Purchases over ₹10,000 / $200 Only', desc: 'Threshold-based asset logging compliant with audit accounting standards', badge: 'Audit Compliant' }
+              { label: 'Capital Purchases over ₹10,000 Only', desc: 'Threshold-based asset logging compliant with audit accounting standards', badge: 'Audit Compliant' }
             ]
           },
           {
@@ -4780,6 +4992,7 @@
                   </button>
                 `}
               </div>
+
             </div>
           </div>
         </div>
@@ -5091,6 +5304,7 @@
                 <div style="font-size: 1.15rem; font-weight: 700; color: #f97316;">${journeyState.studentStrength} Students</div>
                 <div style="font-size: 0.72rem; color: #78716c;">Ready for rollout</div>
               </div>
+
             </div>
           </div>
 
@@ -5122,20 +5336,31 @@
         }
       }
 
-      const curr = CURRENCIES[journeyState.currency] || CURRENCIES.USD;
+      const curr = CURRENCIES[journeyState.currency] || CURRENCIES.INR;
       const isAnnual = journeyState.billingCycle === 'annual';
-      const discount = isAnnual ? 0.80 : 1.00;
+      const discountPct = getDiscountPct();
+      const discount = isAnnual ? (1 - (discountPct / 100)) : 1.00;
+      const taxPct = getTaxPct();
       const summary = calculateBillingSummary();
+      const strength = summary.totalStrength;
+      const trialCfg = getConfigPlanINR('trial');
+      const basicCfg = getConfigPlanINR('basic');
+      const proCfg = getConfigPlanINR('pro');
+      const trialCap = trialCfg.cap || 50;
+      const basicCap = basicCfg.cap || 500;
+      const proCap = proCfg.cap || 1500;
+      const basicOverageInCurr = convertFromINR(round2(basicCfg.overageINR * discount), curr.code);
+      const proOverageInCurr = convertFromINR(round2(proCfg.overageINR * discount), curr.code);
 
       const freeTrialPlan = {
         id: 'trial',
         name: 'Free Trial',
         badge: '30-Day Sandbox',
         badgeTop: 'ZERO RISK',
-        strengthLabel: 'Strictly 50 Active Students',
-        afterStrength: 'Up to 50 sandbox students — upgrade anytime.',
+        strengthLabel: `Strictly ${trialCap.toLocaleString('en-IN')} Active Students`,
+        afterStrength: `Up to ${trialCap.toLocaleString('en-IN')} sandbox students — upgrade anytime.`,
         highlights: [
-          'Strictly 50 Active Students',
+          `Strictly ${trialCap.toLocaleString('en-IN')} Active Students`,
           'All 5 Core Modules + Selected Add-ons',
           'No Credit Card Required'
         ]
@@ -5145,15 +5370,15 @@
         {
           id: 'basic',
           name: 'Basic',
-          badge: 'Up to 500 Students',
-          strengthLimit: 500,
-          strengthLabel: 'Capped at 500 Students',
+          badge: `Up to ${basicCap.toLocaleString('en-IN')} Students`,
+          strengthLimit: basicCap,
+          strengthLabel: `Capped at ${basicCap.toLocaleString('en-IN')} Students`,
           desc: 'Core ERP for growing schools.',
-          exceeded: journeyState.studentStrength > 500,
-          fitsCampus: journeyState.studentStrength <= 500,
-          afterStrength: 'Over 500 students: Upgrade to Pro or ' + formatCurrencyAmount(0.40 * curr.rate * discount) + '/student/mo.',
+          exceeded: strength > basicCap,
+          fitsCampus: strength <= basicCap,
+          afterStrength: `Over ${basicCap.toLocaleString('en-IN')} students: Upgrade to Pro or ${formatCurrencyAmount(basicOverageInCurr, curr.code)}/student/mo.`,
           features: [
-            'Up to 500 Students',
+            `Up to ${basicCap.toLocaleString('en-IN')} Students`,
             '5 Core Modules + Add-ons',
             'Daily Cloud Backups',
             'Email Support (24–48h SLA)'
@@ -5162,17 +5387,17 @@
         {
           id: 'pro',
           name: 'Pro',
-          badge: 'Up to 1,500 Students',
+          badge: `Up to ${proCap.toLocaleString('en-IN')} Students`,
           badgeTop: 'MOST POPULAR',
           popular: true,
-          strengthLimit: 1500,
-          strengthLabel: 'Up to 1,500 Students',
+          strengthLimit: proCap,
+          strengthLabel: `Up to ${proCap.toLocaleString('en-IN')} Students`,
           desc: 'Full automation for growing institutions.',
-          exceeded: journeyState.studentStrength > 1500,
-          fitsCampus: journeyState.studentStrength > 500 && journeyState.studentStrength <= 1500,
-          afterStrength: 'Over 1,500 students: ' + formatCurrencyAmount(0.60 * curr.rate * discount) + '/student/mo or Royal tier.',
+          exceeded: strength > proCap,
+          fitsCampus: strength > basicCap && strength <= proCap,
+          afterStrength: `Over ${proCap.toLocaleString('en-IN')} students: ${formatCurrencyAmount(proOverageInCurr, curr.code)}/student/mo or Royal tier.`,
           features: [
-            'Up to 1,500 Students',
+            `Up to ${proCap.toLocaleString('en-IN')} Students`,
             '5 Core Modules + Add-ons',
             'High-Concurrency Cluster',
             '24/7 Priority Support'
@@ -5187,7 +5412,7 @@
           strengthLabel: 'Unlimited Students',
           desc: 'Multi-branch institutions & universities.',
           exceeded: false,
-          fitsCampus: journeyState.studentStrength > 1500,
+          fitsCampus: strength > proCap,
           afterStrength: 'Unlimited scaling across all branches.',
           features: [
             'Unlimited Students',
@@ -5200,7 +5425,9 @@
 
       const isTrialSelected = journeyState.plan === 'trial';
       const trialPricing = getPlanPricing('trial');
-      const activeAddonsCount = Object.values(journeyState.addons || {}).filter(Boolean).length;
+      const activeAddonsList = CAMPUS_ADDONS.filter(a => journeyState.addons && journeyState.addons[a.id]);
+      const activeAddonsCount = activeAddonsList.length;
+      const selectedAddonsMonthly = round2(activeAddonsList.reduce((sum, a) => sum + getAddonPriceInCurr(a, curr.code), 0));
 
       return `
         <div class="card">
@@ -5212,7 +5439,7 @@
             </div>
             <div style="background: #fff7ed; color: #c2410c; font-size: 0.8rem; font-weight: 800; padding: 6px 14px; border-radius: 20px; border: 1px solid #fed7aa; display: flex; align-items: center; gap: 6px;">
               <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #f97316;"></span>
-              Campus Strength: ${journeyState.studentStrength} Students
+              Campus Strength: ${strength.toLocaleString('en-IN')} Students${summary.usedDefaultStrength ? ' (Est.)' : ''}
             </div>
           </div>
 
@@ -5220,10 +5447,10 @@
             <!-- Module Scope Summary -->
             <div style="background: #fffaf5; border: 1px solid #fed7aa; border-radius: var(--radius-md); padding: 10px 16px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
               <div style="font-size: 0.785rem; color: #9a3412;">
-                <strong>Included:</strong> 5 Core Modules${activeAddonsCount > 0 ? ` + ${activeAddonsCount} Add-on${activeAddonsCount === 1 ? '' : 's'} (${formatCurrencyAmount(getAddonMonthlyRate())}/mo each)` : ''}. Plans scale student capacity.
+                <strong>Included:</strong> 5 Core Modules${activeAddonsCount > 0 ? ` + ${activeAddonsCount} Add-on${activeAddonsCount === 1 ? '' : 's'} (${formatCurrencyAmount(selectedAddonsMonthly, curr.code)}/mo total)` : ''}. Plans scale student capacity.
               </div>
               <span style="background: #ffedd5; color: #c2410c; font-size: 0.725rem; font-weight: 800; padding: 3px 10px; border-radius: 6px; border: 1px solid #fdba74; white-space: nowrap;">
-                ${journeyState.studentStrength} Students
+                ${strength.toLocaleString('en-IN')} Students
               </span>
             </div>
 
@@ -5313,7 +5540,7 @@
                     "
                   >
                     <span>Annual Billing</span>
-                    <span style="background: #ffedd5; color: #9a3412; font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 10px;">SAVE 20%</span>
+                    ${discountPct > 0 ? `<span style="background: #ffedd5; color: #9a3412; font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 10px;">SAVE ${discountPct}%</span>` : ''}
                   </button>
                 </div>
               </div>
@@ -5414,7 +5641,7 @@
                         <span style="font-size: 1.8rem; font-weight: 800; color: #0f172a;">${pricing.displayRate}</span>
                         <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">/ student / mo</span>
                         <div style="font-size: 0.7rem; color: #ea580c; margin-top: 2px; font-weight: 600;">
-                          ${isAnnual ? 'Billed annually (' + pricing.displayAnnual + '/stu/yr • 20% off)' : 'Billed monthly'}
+                          ${isAnnual ? `Billed annually (${pricing.displayAnnual}/stu/yr${discountPct > 0 ? ` • ${discountPct}% off` : ''})` : 'Billed monthly'}
                         </div>
                       </div>
 
@@ -5478,10 +5705,10 @@
                 <span style="font-size: 1.25rem;">💡</span>
                 <span style="font-size: 0.8rem; color: #57534e;">
                   ${isTrialSelected
-          ? '<strong>Free Trial:</strong> 30 days, up to 50 students (' + curr.symbol + '0). Billing skipped.'
+          ? `<strong>Free Trial:</strong> 30 days, up to ${trialCap.toLocaleString('en-IN')} students (${curr.symbol}0). Billing skipped.`
           : summary.overageSeats > 0
-            ? `<strong>${(journeyState.plan || 'PRO').toUpperCase()} + Extension:</strong> ${summary.baseSeats} base + ${summary.overageSeats} extra seats (${isAnnual ? 'Annual' : 'Monthly'}: <strong>${formatCurrencyAmount(summary.periodSubtotal)}</strong>).`
-            : `<strong>${(journeyState.plan || 'PRO').toUpperCase()} Plan:</strong> Covers ${journeyState.studentStrength || summary.totalStrength} students (${isAnnual ? 'Annual' : 'Monthly'}: <strong>${formatCurrencyAmount(summary.periodSubtotal)}</strong>).`}
+            ? `<strong>${(journeyState.plan || 'PRO').toUpperCase()} + Extension:</strong> ${summary.baseSeats.toLocaleString('en-IN')} base + ${summary.overageSeats.toLocaleString('en-IN')} extra seats (${isAnnual ? 'Annual' : 'Monthly'}: <strong>${formatCurrencyAmount(summary.periodSubtotal, curr.code)}</strong> + ${taxPct}% GST = <strong>${formatCurrencyAmount(summary.grandTotal, curr.code)}</strong>).`
+            : `<strong>${(journeyState.plan || 'PRO').toUpperCase()} Plan:</strong> Covers ${strength.toLocaleString('en-IN')} students (${isAnnual ? 'Annual' : 'Monthly'}: <strong>${formatCurrencyAmount(summary.periodSubtotal, curr.code)}</strong> + ${taxPct}% GST = <strong>${formatCurrencyAmount(summary.grandTotal, curr.code)}</strong>).`}
                 </span>
               </div>
               ${isTrialSelected ? `
@@ -5489,7 +5716,7 @@
                   Switch to Pro (${getPlanPricing('pro').displayRate}/student)
                 </button>
               ` : `
-                <span style="font-size: 0.74rem; color: #78716c; font-weight: 600;">5 Core Modules + ${activeAddonsCount} Add-on${activeAddonsCount === 1 ? '' : 's'} (${formatCurrencyAmount(getAddonMonthlyRate())}/mo each)</span>
+                <span style="font-size: 0.74rem; color: #78716c; font-weight: 600;">5 Core Modules${activeAddonsCount > 0 ? ` + ${activeAddonsCount} Add-on${activeAddonsCount === 1 ? '' : 's'} (${formatCurrencyAmount(selectedAddonsMonthly, curr.code)}/mo total)` : ''}</span>
               `}
             </div>
           </div>
@@ -5509,7 +5736,7 @@
             ` : `
               <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
                 <span style="font-size: 0.8rem; color: var(--text-muted);">
-                  Est. <strong>${formatCurrencyAmount(summary.periodSubtotal)}</strong> / ${isAnnual ? 'year' : 'month'} (${curr.code})
+                  Total incl. ${taxPct}% GST: <strong>${formatCurrencyAmount(summary.grandTotal, curr.code)}</strong> / ${isAnnual ? 'year' : 'month'} (${curr.code})
                 </span>
                 <button class="btn btn-primary" onclick="goToStep('proposal')">
                   Generate Production Proposal (${(journeyState.plan || 'PRO').toUpperCase()}) →
@@ -5539,9 +5766,10 @@
        ===================================================================== */
     function renderProposalScreen() {
       const s = calculateBillingSummary();
-      const termBadge = s.isAnnual ? 'Annual Billing (20% Off)' : 'Monthly Billing';
+      const termBadge = s.isAnnual ? `Annual Billing${s.discountPct > 0 ? ` (${s.discountPct}% Off)` : ''}` : 'Monthly Billing';
       const termColumnHeading = s.isAnnual ? 'Annual Total' : 'Monthly Total';
       const billingPeriodLabel = s.isAnnual ? '12 Months (Annual Commitment)' : '1 Month (Monthly Billing)';
+      const taxLabel = s.curr.code === 'INR' ? `GST (${s.taxPct}%)` : `Tax / GST (${s.taxPct}%)`;
 
       return `
         <div class="card" style="border-top: 4px solid var(--color-comm-accent);">
@@ -5558,7 +5786,7 @@
             <div class="document-paper">
               <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
                 <div style="display: flex; align-items: center; gap: 14px;">
-                  <img src="assets/vaps-logo.webp" alt="VAPS Logo" style="width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #f97316;">
+                  <img src="/assets/vaps-knowledge-logo.png" alt="VAPS Logo" style="width: 48px; height: 48px; object-fit: contain; border-radius: 8px; border: 1.5px solid #f97316; background: #fff;">
                   <div>
                     <h3 style="font-size: 1.15rem; font-weight: 800; color: #0f172a;">VAPS KNOWLEDGE SERVICES</h3>
                     <p style="font-size: 0.8rem; font-weight: 700; color: #ea580c;">AIVRM smart CAMPUS • VAPS Technosoft Pvt. Ltd.</p>
@@ -5616,8 +5844,16 @@
                     </tr>
                   `}).join('')}
                   <tr>
-                    <td colspan="3" style="text-align: right; font-weight: 700;">Subtotal (${billingPeriodLabel}):</td>
-                    <td style="text-align: right; font-weight: 800; font-size: 1.1rem; color: #ea580c;">${formatCurrencyAmount(s.periodSubtotal)}</td>
+                    <td colspan="3" style="text-align: right; font-weight: 700;">Subtotal (${billingPeriodLabel}, excl. GST):</td>
+                    <td style="text-align: right; font-weight: 700;">${formatCurrencyAmount(s.periodSubtotal, s.curr.code)}</td>
+                  </tr>
+                  <tr>
+                    <td colspan="3" style="text-align: right; font-weight: 600; color: #475569;">${taxLabel}:</td>
+                    <td style="text-align: right; font-weight: 600; color: #475569;">${formatCurrencyAmount(s.tax, s.curr.code)}</td>
+                  </tr>
+                  <tr style="background: #fff7ed;">
+                    <td colspan="3" style="text-align: right; font-weight: 800; font-size: 1rem;">Estimated Total Payable (${s.curr.code}):</td>
+                    <td style="text-align: right; font-weight: 800; font-size: 1.15rem; color: #ea580c;">${formatCurrencyAmount(s.grandTotal, s.curr.code)}</td>
                   </tr>
                 </tbody>
               </table>
@@ -5625,6 +5861,7 @@
               <div style="font-size: 0.78rem; color: #64748b; background: #fff7ed; padding: 10px 14px; border-radius: 6px; border: 1px solid #fed7aa;">
                 <strong>Terms:</strong> Valid 30 days (${s.curr.code} • ${termBadge}). Includes 99.9% uptime SLA, data migration & onboarding.
               </div>
+
             </div>
           </div>
 
@@ -5658,7 +5895,7 @@
               <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 8px;">MEMORANDUM OF UNDERSTANDING (MOU)</h4>
               <p><strong>BETWEEN:</strong> VAPS Technosoft Pvt. Ltd. ("Provider") &amp; <strong>${journeyState.institutionName}</strong> ("Institution").</p>
               <br>
-              <p><strong>1. SCOPE:</strong> Deployment of AIVRM smart CAMPUS (<strong>${(journeyState.plan || 'PRO').toUpperCase()}</strong>, ${s.capLimitLabel}, <strong>${journeyState.billingCycle.toUpperCase()} / ${s.curr.code}</strong>) for ${journeyState.studentStrength} students (${journeyState.academicYear}).</p>
+              <p><strong>1. SCOPE:</strong> Deployment of AIVRM smart CAMPUS (<strong>${(journeyState.plan || 'PRO').toUpperCase()}</strong>, ${s.capLimitLabel}, <strong>${journeyState.billingCycle.toUpperCase()} / ${s.curr.code}</strong>) for ${s.totalStrength.toLocaleString('en-IN')} students (${journeyState.academicYear}).</p>
               <br>
               <p><strong>2. DATA PRIVACY:</strong> All student and institutional records remain the sole property of Institution (FERPA &amp; GDPR aligned).</p>
               <br>
@@ -5678,8 +5915,9 @@
 
               <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 0.8rem; color: var(--text-dim);">
                 <span>Signatory: <strong>${journeyState.contactPerson}</strong></span>
-                <span>Date: <strong>${new Date().toLocaleDateString()}</strong></span>
+                <span>Date: <strong>${new Date().toLocaleDateString('en-IN')}</strong></span>
               </div>
+
             </div>
           </div>
 
@@ -5776,7 +6014,8 @@
        ===================================================================== */
     function renderInvoiceScreen() {
       const s = calculateBillingSummary();
-      const termText = s.isAnnual ? '1 Year (12 Months • 20% Annual Discount)' : '1 Month (Monthly Cycle)';
+      const termText = s.isAnnual ? `1 Year (12 Months${s.discountPct > 0 ? ` • ${s.discountPct}% Annual Discount` : ''})` : '1 Month (Monthly Cycle)';
+      const taxLabel = s.curr.code === 'INR' ? `Educational Technology Tax (${s.taxPct}% GST)` : `Educational Technology Tax / GST (${s.taxPct}%)`;
 
       return `
         <div class="card" style="border-top: 4px solid var(--color-comm-accent);">
@@ -5797,7 +6036,7 @@
                 <div>
                   <h3 style="font-size: 1.25rem; font-weight: 800;">INVOICE</h3>
                   <div style="font-family: monospace; font-size: 0.9rem; color: #64748b; font-weight: 600;">${journeyState.invoiceNumber}</div>
-                  <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 4px;">Issued: ${new Date().toLocaleDateString()} • Currency: ${s.curr.code}</div>
+                  <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 4px;">Issued: ${new Date().toLocaleDateString('en-IN')} • Currency: ${s.curr.code}</div>
                 </div>
                 <div style="text-align: right;">
                   <div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase;">Billed Client</div>
@@ -5835,13 +6074,17 @@
                     </tr>
                   ` : ''}
                   <tr>
-                    <td>Educational Technology State Tax (${(APP_CONFIG.taxPct !== undefined ? APP_CONFIG.taxPct : 18)}% GST)</td>
+                    <td colspan="2" style="text-align: right; font-weight: 700;">Subtotal (Before Tax):</td>
+                    <td style="text-align: right; font-weight: 700;">${formatCurrencyAmount(s.periodSubtotal, s.curr.code)}</td>
+                  </tr>
+                  <tr>
+                    <td>${taxLabel}</td>
                     <td>Applicable Tax</td>
-                    <td style="text-align: right; font-weight: 600;">${formatCurrencyAmount(s.tax)}</td>
+                    <td style="text-align: right; font-weight: 600;">${formatCurrencyAmount(s.tax, s.curr.code)}</td>
                   </tr>
                   <tr style="background: #fff7ed;">
                     <td colspan="2" style="font-weight: 800; font-size: 1.05rem;">Total Amount Payable (${s.curr.code}):</td>
-                    <td style="text-align: right; font-weight: 800; font-size: 1.25rem; color: #ea580c;">${formatCurrencyAmount(s.grandTotal)}</td>
+                    <td style="text-align: right; font-weight: 800; font-size: 1.25rem; color: #ea580c;">${formatCurrencyAmount(s.grandTotal, s.curr.code)}</td>
                   </tr>
                 </tbody>
               </table>
@@ -5857,6 +6100,7 @@
                   ` : ''}
                 </div>
               </div>
+
             </div>
           </div>
 
@@ -6337,6 +6581,7 @@
                   Launch Live Portal 🚀
                 </button>
               </div>
+
             </div>
           </div>
         </div>
@@ -6438,10 +6683,10 @@
         category: 'setup',
         stageLabel: 'Setup • 06/10',
         title: 'Plans, Cycle & Currency',
-        greeting: () => `Ask how beyond-limit student overages, 20% Annual savings, or currency conversions work.`,
+        greeting: () => `Ask how beyond-limit student overages, ${getDiscountPct()}% Annual savings, or INR-based currency conversions work.`,
         suggestions: [
           'Over strength limit?',
-          'Annual 20% discount?',
+          `Annual ${getDiscountPct()}% discount?`,
           'Supported currencies?'
         ]
       },
@@ -6450,7 +6695,7 @@
         category: 'commercial',
         stageLabel: 'Commercial • 07/10',
         title: 'Commercial Proposal',
-        greeting: () => `Ask about overage seat math, zero-cost add-on lines, or updating your currency/cycle.`,
+        greeting: () => `Ask about overage seat math, ${getTaxPct()}% GST totals, or updating your currency/cycle.`,
         suggestions: [
           'Overage calculation?',
           'Edit currency or plan?'
@@ -6472,9 +6717,9 @@
         category: 'commercial',
         stageLabel: 'Commercial • 09/10',
         title: 'Tax Invoice',
-        greeting: () => `Ask about the 5% EdTech tax calculation or provisioning your cloud subdomain next.`,
+        greeting: () => `Ask about the ${getTaxPct()}% GST tax calculation or provisioning your cloud subdomain next.`,
         suggestions: [
-          '5% tax details?',
+          `${getTaxPct()}% GST details?`,
           'Subdomain setup?'
         ]
       },
@@ -6525,8 +6770,8 @@
       },
       planCurrencySelect: {
         label: 'Multi-Currency Selector',
-        use: 'Converts all tier rates, overage fees, Proposals, and Invoices dynamically.',
-        whatToEnter: 'Select USD ($), INR (₹), EUR (€), GBP (£), or AED.'
+        use: 'Base pricing is in INR (₹). Dynamically converts tier rates, overages, Proposals, and Invoices from INR.',
+        whatToEnter: 'Select INR (₹), USD ($), EUR (€), GBP (£), or AED.'
       },
       signatureCanvas: {
         label: 'Digital MOU Signature Pad',
@@ -6734,8 +6979,10 @@
 
     function findKnowledgeAnswer(rawQuery, currentScreen) {
       const q = normalizeHelpQuery(rawQuery);
-      const curr = CURRENCIES[journeyState.currency] || CURRENCIES.USD;
-      const strength = Number(journeyState.studentStrength) || 650;
+      const curr = CURRENCIES[journeyState.currency] || CURRENCIES.INR;
+      const strength = getEffectiveStudentStrength();
+      const discountPct = getDiscountPct();
+      const taxPct = getTaxPct();
 
       // 1. Live Demo & Consultation Scheduling (Zero third-party brand mentions)
       if (/\b(demo|arcade|book|schedule|consultation|15\s*min|meeting|video|walkthrough|unlock)\b/.test(q)) {
@@ -6748,7 +6995,7 @@
       // 2. Currencies
       if (/\b(currency|currencies|usd|inr|eur|gbp|aed|rupee|dollar|euro|pound|dirham|exchange)\b/.test(q)) {
         return `
-          <div><strong>Supported Currencies:</strong> Switch between <strong>USD ($), INR (₹), EUR (€), GBP (£), and AED</strong> using the Plan Selection dropdown. All per-student rates, overages, Proposals, and Invoices recalculate automatically.</div>
+          <div><strong>Supported Currencies:</strong> Base pricing is in <strong>INR (₹)</strong>. Switch between <strong>INR (₹), USD ($), EUR (€), GBP (£), and AED</strong> using the Plan Selection dropdown. All per-student rates, overages, Proposals, and Invoices convert automatically from INR.</div>
           ${currentScreen !== 'plan_select' ? `<div class="help-inline-actions"><button type="button" class="help-inline-btn" onclick="goToStep('plan_select')">Open Plan & Currency →</button></div>` : ''}
         `;
       }
@@ -6756,10 +7003,10 @@
       // 3. Billing Cycle (Monthly vs Annual Discount)
       if (/\b(monthly|annual|discount|20|cycle|billing)\b/.test(q) && !/\bquestion|wizard\b/.test(q)) {
         return `
-          <div><strong>20% Annual Savings:</strong> Switching to <strong>Annual Billing</strong> applies a 20% discount to both per-student tier rates and beyond-limit overage seats (currently on <strong>${journeyState.billingCycle === 'annual' ? 'Annual' : 'Monthly'}</strong> in <strong>${curr.code}</strong>).</div>
+          <div><strong>${discountPct}% Annual Savings:</strong> Switching to <strong>Annual Billing</strong> applies a ${discountPct}% discount to both per-student tier rates and beyond-limit overage seats (currently on <strong>${journeyState.billingCycle === 'annual' ? 'Annual' : 'Monthly'}</strong> in <strong>${curr.code}</strong>).</div>
           <div class="help-inline-actions">
             ${currentScreen === 'plan_select'
-            ? `<button type="button" class="help-inline-btn emerald" onclick="setBillingCycle('${journeyState.billingCycle === 'annual' ? 'monthly' : 'annual'}')">Switch to ${journeyState.billingCycle === 'annual' ? 'Monthly' : 'Annual (20% Off)'}</button>`
+            ? `<button type="button" class="help-inline-btn emerald" onclick="setBillingCycle('${journeyState.billingCycle === 'annual' ? 'monthly' : 'annual'}')">Switch to ${journeyState.billingCycle === 'annual' ? 'Monthly' : `Annual (${discountPct}% Off)`}</button>`
             : `<button type="button" class="help-inline-btn" onclick="goToStep('plan_select')">Go to Plan Selection →</button>`
           }
           </div>
@@ -6799,17 +7046,17 @@
 
       // 7. Default Core Modules & Add-ons
       if (/\b(module|core|add-on|whatsapp|transport|hostel|library|asset|classwork|homework|hrms|portal|fee)\b/.test(q)) {
-        const addonRate = formatCurrencyAmount(getAddonMonthlyRate(curr.code));
+        const defaultAddonRate = formatCurrencyAmount(getAddonMonthlyRate(curr.code), curr.code);
         return `
-          <div><strong>Modules & Add-ons:</strong> All 5 Core Modules are pre-included across every plan. Optional Add-ons (like WhatsApp Business receipts/alerts, Library OPAC, Asset inventory, Transport GPS, Hostel, Classwork & Homework) do not lock you into higher tiers and are billed at a flat campus-wide rate of <strong>${addonRate}/month</strong> each on production plans (free in 30-day Trial).</div>
+          <div><strong>Modules & Add-ons:</strong> All 5 Core Modules are pre-included across every plan. Optional Add-ons (Transport GPS, Hostel, WhatsApp alerts, Library OPAC, Asset inventory, Classwork & Homework) are individually priced per campus in INR (default <strong>${defaultAddonRate}/month</strong>) on production plans and free during the 30-day Trial.</div>
           ${currentScreen !== 'addons' ? `<div class="help-inline-actions"><button type="button" class="help-inline-btn" onclick="goToStep('addons')">Edit Add-ons →</button></div>` : ''}
         `;
       }
 
       // 8. Commercials: Proposal, MOU Signature, Tax Invoice, Legal/Privacy
-      if (/\b(proposal|mou|agreement|sign|signature|canvas|invoice|tax|pdf|ferpa|gdpr|legal|sla|redo)\b/.test(q)) {
+      if (/\b(proposal|mou|agreement|sign|signature|canvas|invoice|tax|gst|pdf|ferpa|gdpr|legal|sla|redo)\b/.test(q)) {
         return `
-          <div><strong>Commercials & Legal:</strong> Proposals reflect active currency & overage seats; the MOU guarantees institutional FERPA/GDPR data ownership and 99.9% uptime SLA (click <strong>Clear Pad</strong> anytime to redraw your signature); Invoices add 5% EdTech tax before Superadmin activation.</div>
+          <div><strong>Commercials & Legal:</strong> Proposals reflect active INR-based currency, overage seats & ${taxPct}% GST; the MOU guarantees institutional FERPA/GDPR data ownership and 99.9% uptime SLA (click <strong>Clear Pad</strong> anytime to redraw your signature); Invoices add ${taxPct}% GST before Superadmin activation.</div>
         `;
       }
 
@@ -6840,7 +7087,7 @@
       return `
         <div><strong>${escapeHtml(meta.title)} Help:</strong> ${typeof meta.greeting === 'function' ? meta.greeting() : meta.greeting}</div>
         <div style="margin-top: 4px; font-size: 0.74rem; color: #64748b;">
-          Try asking about <em>student limits</em>, <em>Annual 20% discount</em>, <em>currencies</em>, <em>CSV column headers</em>, or <em>2FA & password rules</em>.
+          Try asking about <em>student limits</em>, <em>Annual ${discountPct}% discount</em>, <em>currencies</em>, <em>${taxPct}% GST</em>, or <em>2FA & password rules</em>.
         </div>
       `;
     }
