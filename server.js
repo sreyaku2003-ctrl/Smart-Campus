@@ -18,6 +18,7 @@ const CONFIG_FILE = path.join(__dirname, 'config.json');
 const JOURNEY_LOGS_FILE = path.join(__dirname, 'journeyLogs.json');
 const DEMO_REQUESTS_FILE = path.join(__dirname, 'demoRequests.json');
 const VMS_LEADS_FILE = path.join(__dirname, 'vmsLeads.json');
+const INSTITUTIONS_FILE = path.join(__dirname, 'institutions.json');
 
 const VMS_PRESALES_STAGES = [
   'Lead Verification',
@@ -94,6 +95,7 @@ function loadJourneyLogs() { return loadJSON(JOURNEY_LOGS_FILE, []); }
 function loadReports() { return loadJSON(REPORTS_FILE, []); }
 function loadDemoRequests() { return loadJSON(DEMO_REQUESTS_FILE, []); }
 function loadVmsLeads() { return loadJSON(VMS_LEADS_FILE, []); }
+function loadInstitutions() { return loadJSON(INSTITUTIONS_FILE, []); }
 
 // ── Demo Request & VMS Presales Helpers ──────────────────────────────────────
 function generateUniqueRef(prefix, existingArr, field) {
@@ -737,24 +739,122 @@ app.post('/api/demo-request', async (req, res) => {
   }
 });
 
-// ── POST /api/institutions/sync — Forward Institution Details to Seamless API
+function deriveLogoText(instName) {
+  const cleaned = String(instName || '').replace(/['’]/g, '').trim();
+  if (!cleaned) return '';
+  const words = cleaned.match(/[A-Za-z0-9]+/g) || [];
+  if (words.length === 0) return '';
+  if (/^[A-Z0-9]{2,6}$/.test(words[0])) return words[0];
+  if (words.length === 1) return words[0].slice(0, 4).toUpperCase();
+  return words.map(w => w[0]).join('').toUpperCase();
+}
+
+// ── GET /api/institutions — Retrieve stored institution details
+app.get('/api/institutions', (req, res) => {
+  const list = loadInstitutions();
+  const sid = String(req.query.sessionId || '').trim();
+  if (sid) {
+    return res.json(list.filter(item => item && item.sessionId === sid));
+  }
+  res.json(list);
+});
+
+// ── GET /api/institutions/next-code — Sequence Institution Code by Prefix & City
+app.get('/api/institutions/next-code', (req, res) => {
+  const prefix = String(req.query.prefix || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const cityCode = String(req.query.cityCode || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
+  const currentSessionId = String(req.query.sessionId || '').trim();
+
+  if (!prefix || !cityCode) {
+    return res.json({ nextSeq: 1, seqStr: '001', institutionCode: prefix && cityCode ? `${prefix}-${cityCode}-001` : '' });
+  }
+
+  const pattern = new RegExp(`^${prefix}-${cityCode}-(\\d+)$`);
+  let maxSeq = 0;
+
+  for (const inst of loadInstitutions()) {
+    if (!inst || (currentSessionId && inst.sessionId === currentSessionId)) continue;
+    const code = String(inst.institutionCode || '').trim().toUpperCase();
+    const m = code.match(pattern);
+    if (m) {
+      const n = parseInt(m[1], 10);
+      if (!isNaN(n) && n > maxSeq) maxSeq = n;
+    }
+  }
+
+  for (const l of loadJourneyLogs()) {
+    if (!l || (currentSessionId && l.sessionId === currentSessionId)) continue;
+    const code = String(l.institutionCode || '').trim().toUpperCase();
+    const m = code.match(pattern);
+    if (m) {
+      const n = parseInt(m[1], 10);
+      if (!isNaN(n) && n > maxSeq) maxSeq = n;
+    }
+  }
+
+  const nextSeq = maxSeq + 1;
+  const seqStr = String(nextSeq).padStart(3, '0');
+  res.json({
+    nextSeq,
+    seqStr,
+    institutionCode: `${prefix}-${cityCode}-${seqStr}`
+  });
+});
+
+// ── POST /api/institutions/sync — Store Institution locally & Forward to Seamless API
 app.post('/api/institutions/sync', async (req, res) => {
   const b = req.body || {};
-  const strOrNull = (val) => {
-    if (val === undefined || val === null) return 'Null';
-    const trimmed = String(val).trim();
-    return trimmed.length > 0 ? trimmed : 'Null';
-  };
+  const cleanStr = (val) => (val !== undefined && val !== null) ? String(val).trim() : '';
+
+  const institutionName = cleanStr(b.institutionName);
+  const logoText = cleanStr(b.logoText) || deriveLogoText(institutionName);
 
   const payload = {
-    institutionCode: strOrNull(b.institutionCode),
-    institutionName: strOrNull(b.institutionName),
-    boardCode: strOrNull(b.boardCode),
-    address: strOrNull(b.address),
-    phone: strOrNull(b.phone),
-    email: strOrNull(b.email),
-    logoText: strOrNull(b.logoText),
+    institutionCode: cleanStr(b.institutionCode),
+    institutionName,
+    boardCode: cleanStr(b.boardCode),
+    address: cleanStr(b.address),
+    phone: cleanStr(b.phone),
+    email: cleanStr(b.email),
+    logoText,
     isActive: typeof b.isActive === 'boolean' ? b.isActive : true
+  };
+
+  const nowIso = new Date().toISOString();
+  const upsertStoredInstitution = (syncMeta) => {
+    const list = loadInstitutions();
+    const sid = cleanStr(b.sessionId);
+    const codeKey = payload.institutionCode;
+    const idx = list.findIndex(item =>
+      (sid && item.sessionId === sid) ||
+      (codeKey && item.institutionCode === codeKey)
+    );
+    const record = {
+      id: idx >= 0 && list[idx].id ? list[idx].id : ('INST-' + Date.now()),
+      sessionId: sid || null,
+      institutionType: cleanStr(b.institutionType) || 'School',
+      institutionCode: payload.institutionCode,
+      institutionName: payload.institutionName,
+      boardCode: payload.boardCode,
+      city: cleanStr(b.city),
+      cityCode: cleanStr(b.cityCode),
+      address: payload.address,
+      studentStrength: Number(b.studentStrength) || 0,
+      academicYear: cleanStr(b.academicYear),
+      fullName: cleanStr(b.fullName),
+      contactPerson: cleanStr(b.contactPerson) || cleanStr(b.fullName),
+      phone: payload.phone,
+      email: payload.email,
+      logoText: payload.logoText,
+      isActive: payload.isActive,
+      externalSync: syncMeta,
+      createdAt: idx >= 0 && list[idx].createdAt ? list[idx].createdAt : nowIso,
+      updatedAt: nowIso
+    };
+    if (idx >= 0) list[idx] = record;
+    else list.push(record);
+    saveJSON(INSTITUTIONS_FILE, list);
+    return record;
   };
 
   try {
@@ -772,6 +872,13 @@ app.post('/api/institutions/sync', async (req, res) => {
     let data = null;
     try { data = JSON.parse(text); } catch (_) { data = { raw: text }; }
 
+    const storedRecord = upsertStoredInstitution({
+      success: extRes.ok,
+      status: extRes.status,
+      response: data,
+      syncedAt: nowIso
+    });
+
     if (!extRes.ok) {
       console.warn(`[Institutions Sync] HTTP ${extRes.status} for "${payload.institutionName}":`, text.slice(0, 300));
     } else {
@@ -781,16 +888,126 @@ app.post('/api/institutions/sync', async (req, res) => {
       success: extRes.ok,
       status: extRes.status,
       sentPayload: payload,
+      storedInstitution: storedRecord,
       response: data
     });
   } catch (err) {
+    const errMsg = (err && err.name === 'AbortError')
+      ? 'Seamless Institutions API timed out after 30s.'
+      : ((err && err.message) || 'Failed to reach Seamless Institutions API');
+    const storedRecord = upsertStoredInstitution({
+      success: false,
+      status: 502,
+      error: errMsg,
+      syncedAt: nowIso
+    });
     console.error('[Institutions Sync] Error:', err && err.message);
     return res.status(502).json({
       success: false,
-      error: (err && err.name === 'AbortError')
-        ? 'Seamless Institutions API timed out after 30s.'
-        : ((err && err.message) || 'Failed to reach Seamless Institutions API'),
-      sentPayload: payload
+      error: errMsg,
+      sentPayload: payload,
+      storedInstitution: storedRecord
+    });
+  }
+});
+
+// ── POST /api/auth/signup — Forward Admin Signup to Seamless AuthFacade API
+app.post('/api/auth/signup', async (req, res) => {
+  const b = req.body || {};
+  const cleanStr = (val) => (val !== undefined && val !== null) ? String(val).trim() : '';
+
+  const payload = {
+    email: cleanStr(b.email),
+    fullName: cleanStr(b.fullName),
+    password: String(b.password !== undefined && b.password !== null ? b.password : ''),
+    role: cleanStr(b.role) || 'INSTITUTION_ADMIN',
+    institutionCode: cleanStr(b.institutionCode)
+  };
+
+  if (!payload.email || !payload.fullName || !payload.password || !payload.institutionCode) {
+    return res.status(400).json({
+      success: false,
+      status: 400,
+      error: 'email, fullName, password, role, and institutionCode are required.',
+      sentPayload: { ...payload, password: payload.password ? '***' : '' }
+    });
+  }
+
+  const nowIso = new Date().toISOString();
+  const recordSignupResult = (syncMeta) => {
+    const list = loadInstitutions();
+    const sid = cleanStr(b.sessionId);
+    const idx = list.findIndex(item =>
+      (sid && item.sessionId === sid) ||
+      (payload.institutionCode && item.institutionCode === payload.institutionCode)
+    );
+    if (idx >= 0) {
+      list[idx].signupAccount = {
+        email: payload.email,
+        fullName: payload.fullName,
+        role: payload.role,
+        institutionCode: payload.institutionCode,
+        externalSync: syncMeta,
+        updatedAt: nowIso
+      };
+      list[idx].updatedAt = nowIso;
+      saveJSON(INSTITUTIONS_FILE, list);
+    }
+  };
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30000);
+    const extRes = await fetch('https://vaps-seamless-api.onrender.com/api/AuthFacade/signup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+
+    const text = await extRes.text();
+    let data = null;
+    try { data = JSON.parse(text); } catch (_) { data = { raw: text }; }
+
+    recordSignupResult({
+      success: extRes.ok,
+      status: extRes.status,
+      response: data,
+      syncedAt: nowIso
+    });
+
+    if (!extRes.ok) {
+      console.warn(`[AuthFacade Signup] HTTP ${extRes.status} for "${payload.email}" (${payload.institutionCode}):`, text.slice(0, 300));
+    } else {
+      console.log(`[AuthFacade Signup] HTTP ${extRes.status} for "${payload.email}" (${payload.institutionCode})`);
+    }
+    return res.status(extRes.status).json({
+      success: extRes.ok,
+      status: extRes.status,
+      sentPayload: {
+        email: payload.email,
+        fullName: payload.fullName,
+        role: payload.role,
+        institutionCode: payload.institutionCode
+      },
+      response: data
+    });
+  } catch (err) {
+    const errMsg = (err && err.name === 'AbortError')
+      ? 'AuthFacade signup API timed out after 30s.'
+      : ((err && err.message) || 'Failed to reach AuthFacade signup API');
+    recordSignupResult({
+      success: false,
+      status: 502,
+      error: errMsg,
+      syncedAt: nowIso
+    });
+    console.error('[AuthFacade Signup] Error:', err && err.message);
+    return res.status(502).json({
+      success: false,
+      status: 502,
+      error: errMsg
     });
   }
 });

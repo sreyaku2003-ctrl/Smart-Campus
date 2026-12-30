@@ -124,7 +124,7 @@ function applyTelemetryEvent(existing, payload, ip, nowIso) {
   // Merge safe journey fields without clobbering CRM or telemetry structures
   if (journeyData && typeof journeyData === 'object') {
     const allowedFields = [
-      'institutionName', 'institutionType', 'studentStrength',
+      'institutionName', 'institutionCode', 'city', 'cityCode', 'address', 'fullName', 'institutionType', 'studentStrength',
       'contactEmail', 'contactPerson', 'contactPhone', 'academicYear',
       'demoType', 'guidedModule',
       'location', 'modulesOfInterest', 'preferredDemoDate', 'preferredDemoTime',

@@ -2148,6 +2148,11 @@
 
       return {
         institutionName:        journeyState.institutionName  || null,
+        institutionCode:        journeyState.institutionCode  || null,
+        city:                   journeyState.city             || null,
+        cityCode:               journeyState.cityCode         || null,
+        address:                journeyState.address          || null,
+        fullName:               journeyState.fullName         || null,
         institutionType:        journeyState.institutionType  || null,
         studentStrength:        journeyState.studentStrength  || null,
         contactEmail:           journeyState.contactEmail     || null,
@@ -2208,15 +2213,27 @@
       guidedModule: 'pre_admission',
       institutionType: 'School',
       institutionName: '',
+      institutionCode: '',
+      city: '',
+      cityCode: '',
+      address: '',
+      fullName: '',
+      cityCodeError: '',
+      instFieldErrors: {},
       studentStrength: '',
       contactPerson: '',
       contactEmail: '',
       contactPhone: '',
       academicYear: '2026 - 2027',
       accountEmail: '',
+      accountFullName: '',
+      accountRole: 'INSTITUTION_ADMIN',
       accountPassword: '',
       accountConfirmPassword: '',
       accountError: '',
+      accountSyncError: '',
+      accountSignupSubmitting: false,
+      externalSignupResponse: null,
       isAccountCreated: false,
       addons: {
         transport: false,
@@ -3529,55 +3546,320 @@
     }
 
     /* =====================================================================
-       STAGE 5: INSTITUTION DETAILS (Name, strength, contact, year)
+       STAGE 5: INSTITUTION DETAILS (Name, City Code, Auto Code, Address, Contact)
        ===================================================================== */
+    const VALID_CITY_CODES = [
+      { city: 'Bengaluru', code: 'BLR', aliases: ['bangalore', 'blr'] },
+      { city: 'Mysuru', code: 'MYS', aliases: ['mysore', 'mys', 'myq'] },
+      { city: 'Mumbai', code: 'MUM', aliases: ['bombay', 'mum', 'bom'] },
+      { city: 'New Delhi', code: 'DEL', aliases: ['delhi', 'new delhi', 'del'] },
+      { city: 'Hyderabad', code: 'HYD', aliases: ['hyd'] },
+      { city: 'Chennai', code: 'CHE', aliases: ['madras', 'che', 'maa'] },
+      { city: 'Pune', code: 'PUN', aliases: ['pun', 'pnq'] },
+      { city: 'Kolkata', code: 'KOL', aliases: ['calcutta', 'kol', 'ccu'] },
+      { city: 'Ahmedabad', code: 'AMD', aliases: ['amd'] },
+      { city: 'Jaipur', code: 'JAI', aliases: ['jai'] },
+      { city: 'Lucknow', code: 'LKO', aliases: ['lko'] },
+      { city: 'Kochi', code: 'COK', aliases: ['cochin', 'cok'] },
+      { city: 'Coimbatore', code: 'CJB', aliases: ['cjb', 'coi'] },
+      { city: 'Mangaluru', code: 'IXE', aliases: ['mangalore', 'ixe', 'mlr'] },
+      { city: 'Hubballi', code: 'HBX', aliases: ['hubli', 'hbx', 'hub'] },
+      { city: 'Belagavi', code: 'IXG', aliases: ['belgaum', 'ixg'] },
+      { city: 'Shivamogga', code: 'RQY', aliases: ['shimoga', 'rqy'] },
+      { city: 'Tumakuru', code: 'TMK', aliases: ['tumkur', 'tmk'] },
+      { city: 'Kalaburagi', code: 'GBR', aliases: ['gulbarga', 'gbr'] },
+      { city: 'Davanagere', code: 'DVG', aliases: ['dvg'] },
+      { city: 'Udupi', code: 'UDP', aliases: ['udp'] },
+      { city: 'Manipal', code: 'MPL', aliases: ['mpl'] },
+      { city: 'Hassan', code: 'HSN', aliases: ['hsn'] },
+      { city: 'Mandya', code: 'MND', aliases: ['mnd'] },
+      { city: 'Ballari', code: 'BEP', aliases: ['bellary', 'bep'] },
+      { city: 'Ooty', code: 'OTY', aliases: ['udhagamandalam', 'oty'] },
+      { city: 'Noida', code: 'NOI', aliases: ['noi'] },
+      { city: 'Gurugram', code: 'GGN', aliases: ['gurgaon', 'ggn'] },
+      { city: 'Faridabad', code: 'FBD', aliases: ['fbd'] },
+      { city: 'Ghaziabad', code: 'GZB', aliases: ['gzb'] },
+      { city: 'Chandigarh', code: 'IXC', aliases: ['ixc', 'chd'] },
+      { city: 'Surat', code: 'STV', aliases: ['stv', 'sur'] },
+      { city: 'Vadodara', code: 'BDQ', aliases: ['baroda', 'bdq'] },
+      { city: 'Rajkot', code: 'RAJ', aliases: ['raj'] },
+      { city: 'Indore', code: 'IDR', aliases: ['idr', 'ind'] },
+      { city: 'Bhopal', code: 'BHO', aliases: ['bho', 'bpl'] },
+      { city: 'Nagpur', code: 'NAG', aliases: ['nag', 'ngp'] },
+      { city: 'Nashik', code: 'ISK', aliases: ['nasik', 'isk', 'nsk'] },
+      { city: 'Thane', code: 'THN', aliases: ['thn'] },
+      { city: 'Visakhapatnam', code: 'VTZ', aliases: ['vizag', 'vtz', 'viz'] },
+      { city: 'Vijayawada', code: 'VGA', aliases: ['vga', 'vja'] },
+      { city: 'Tirupati', code: 'TIR', aliases: ['tir'] },
+      { city: 'Guntur', code: 'GNT', aliases: ['gnt'] },
+      { city: 'Warangal', code: 'WGC', aliases: ['wgc'] },
+      { city: 'Madurai', code: 'IXM', aliases: ['ixm'] },
+      { city: 'Tiruchirappalli', code: 'TRZ', aliases: ['trichy', 'trz'] },
+      { city: 'Salem', code: 'SXV', aliases: ['sxv'] },
+      { city: 'Vellore', code: 'VLR', aliases: ['vlr'] },
+      { city: 'Thiruvananthapuram', code: 'TRV', aliases: ['trivandrum', 'trv'] },
+      { city: 'Kozhikode', code: 'CCJ', aliases: ['calicut', 'ccj'] },
+      { city: 'Thrissur', code: 'TCR', aliases: ['tcr'] },
+      { city: 'Bhubaneswar', code: 'BBI', aliases: ['bbi'] },
+      { city: 'Cuttack', code: 'CTC', aliases: ['ctc'] },
+      { city: 'Patna', code: 'PAT', aliases: ['pat'] },
+      { city: 'Ranchi', code: 'IXR', aliases: ['ixr'] },
+      { city: 'Jamshedpur', code: 'IXW', aliases: ['ixw'] },
+      { city: 'Guwahati', code: 'GAU', aliases: ['gau'] },
+      { city: 'Raipur', code: 'RPR', aliases: ['rpr'] },
+      { city: 'Dehradun', code: 'DED', aliases: ['ded'] },
+      { city: 'Varanasi', code: 'VNS', aliases: ['banaras', 'vns'] },
+      { city: 'Kanpur', code: 'KNU', aliases: ['knu'] },
+      { city: 'Agra', code: 'AGR', aliases: ['agr'] },
+      { city: 'Prayagraj', code: 'IXD', aliases: ['allahabad', 'ixd'] },
+      { city: 'Amritsar', code: 'ATQ', aliases: ['atq'] },
+      { city: 'Ludhiana', code: 'LUH', aliases: ['luh'] },
+      { city: 'Jodhpur', code: 'JDH', aliases: ['jdh'] },
+      { city: 'Udaipur', code: 'UDR', aliases: ['udr'] },
+      { city: 'Kota', code: 'KTU', aliases: ['ktu'] },
+      { city: 'Goa', code: 'GOI', aliases: ['panaji', 'goi'] },
+      { city: 'Puducherry', code: 'PNY', aliases: ['pondicherry', 'pny'] },
+      { city: 'Srinagar', code: 'SXR', aliases: ['sxr'] },
+      { city: 'Jammu', code: 'IXJ', aliases: ['ixj'] },
+      { city: 'Shimla', code: 'SLV', aliases: ['slv'] },
+      { city: 'Siliguri', code: 'IXB', aliases: ['ixb'] },
+      { city: 'Dubai', code: 'DXB', aliases: ['dxb'] },
+      { city: 'Abu Dhabi', code: 'AUH', aliases: ['auh'] },
+      { city: 'Sharjah', code: 'SHJ', aliases: ['shj'] },
+      { city: 'Doha', code: 'DOH', aliases: ['doh'] },
+      { city: 'Riyadh', code: 'RUH', aliases: ['ruh'] },
+      { city: 'Jeddah', code: 'JED', aliases: ['jed'] },
+      { city: 'Muscat', code: 'MCT', aliases: ['mct'] },
+      { city: 'Singapore', code: 'SIN', aliases: ['sin', 'sgp'] },
+      { city: 'Kuala Lumpur', code: 'KUL', aliases: ['kul'] },
+      { city: 'London', code: 'LON', aliases: ['lon'] },
+      { city: 'New York', code: 'NYC', aliases: ['nyc'] },
+      { city: 'San Francisco', code: 'SFO', aliases: ['sfo'] },
+      { city: 'Toronto', code: 'YYZ', aliases: ['yyz'] },
+      { city: 'Sydney', code: 'SYD', aliases: ['syd'] },
+      { city: 'Melbourne', code: 'MEL', aliases: ['mel'] }
+    ];
+
+    function resolveValidCity(rawInput) {
+      const raw = String(rawInput || '').trim();
+      if (!raw) return { empty: true, valid: false, cityName: '', cityCode: '' };
+
+      // Match patterns like "Bengaluru (BLR)" or "Bengaluru - BLR" or plain city/code
+      const parenMatch = raw.match(/^(.+?)\s*\(([A-Za-z]{3})\)\s*$/);
+      const dashMatch  = raw.match(/^(.+?)\s*-\s*([A-Za-z]{3})\s*$/);
+      const candidateName = (parenMatch ? parenMatch[1] : dashMatch ? dashMatch[1] : raw).trim().toLowerCase();
+      const candidateCode = (parenMatch ? parenMatch[2] : dashMatch ? dashMatch[2] : raw).trim().toLowerCase();
+
+      for (const entry of VALID_CITY_CODES) {
+        const entryCityLow = entry.city.toLowerCase();
+        const entryCodeLow = entry.code.toLowerCase();
+        if (
+          candidateName === entryCityLow ||
+          candidateCode === entryCodeLow ||
+          (entry.aliases && (entry.aliases.includes(candidateName) || entry.aliases.includes(candidateCode)))
+        ) {
+          return { empty: false, valid: true, cityName: entry.city, cityCode: entry.code };
+        }
+      }
+      return { empty: false, valid: false, cityName: raw, cityCode: '' };
+    }
+
+    function getInstitutionNamePrefix(instName) {
+      const cleaned = String(instName || '').replace(/['’]/g, '').trim();
+      if (!cleaned) return '';
+      const words = cleaned.match(/[A-Za-z0-9]+/g) || [];
+      if (words.length === 0) return '';
+      if (words.length === 1) return words[0].slice(0, 4).toUpperCase();
+      return words.map(w => w[0]).join('').toUpperCase();
+    }
+
+    function getInstitutionLogoText(instName) {
+      const cleaned = String(instName || '').replace(/['’]/g, '').trim();
+      if (!cleaned) return '';
+      const words = cleaned.match(/[A-Za-z0-9]+/g) || [];
+      if (words.length === 0) return '';
+      if (/^[A-Z0-9]{2,6}$/.test(words[0])) return words[0];
+      return getInstitutionNamePrefix(cleaned);
+    }
+
+    const instCodeSeqCache = {};
+    let instCodeFetchTimer = null;
+
+    function updateInstCodeDOM(prefix, cityResolved, seqStr) {
+      const codeInput = document.getElementById('inputInstCode');
+      const statusEl = document.getElementById('cityCodeStatus');
+
+      if (cityResolved.valid && prefix) {
+        const finalCode = `${prefix}-${cityResolved.cityCode}-${seqStr}`;
+        journeyState.institutionCode = finalCode;
+        if (codeInput) codeInput.value = finalCode;
+      } else {
+        journeyState.institutionCode = '';
+        if (codeInput) codeInput.value = '';
+      }
+
+      if (statusEl) {
+        if (cityResolved.empty) {
+          statusEl.innerHTML = '<span style="color: var(--text-dim);">Select a valid city to generate code (e.g. Bengaluru → BLR).</span>';
+        } else if (cityResolved.valid) {
+          statusEl.innerHTML = `<span style="color: #047857; font-weight: 700;">✓ Valid City Code: <code>${cityResolved.cityCode}</code> (${escapeHtml(cityResolved.cityName)})</span>`;
+        } else {
+          statusEl.innerHTML = `<span style="color: #dc2626; font-weight: 700;">⚠️ Invalid city / city code. Choose a valid city (e.g. Bengaluru, Mysuru, BLR).</span>`;
+        }
+      }
+    }
+
+    function handleInstCodeInputsChange() {
+      const instNameEl = document.getElementById('inputInstName');
+      const cityEl = document.getElementById('inputInstCity');
+      if (instNameEl) journeyState.institutionName = instNameEl.value;
+      if (cityEl) journeyState.city = cityEl.value;
+
+      const prefix = getInstitutionNamePrefix(journeyState.institutionName);
+      const cityResolved = resolveValidCity(journeyState.city);
+      journeyState.cityCode = cityResolved.valid ? cityResolved.cityCode : '';
+      journeyState.cityCodeError = (!cityResolved.empty && !cityResolved.valid)
+        ? 'Please select or enter a valid city / city code (e.g. Bengaluru (BLR), Mysuru (MYS)).'
+        : '';
+
+      const cacheKey = `${prefix}-${cityResolved.cityCode}`;
+      const cachedSeq = instCodeSeqCache[cacheKey] || '001';
+      updateInstCodeDOM(prefix, cityResolved, cachedSeq);
+
+      if (prefix && cityResolved.valid) {
+        if (instCodeFetchTimer) clearTimeout(instCodeFetchTimer);
+        instCodeFetchTimer = setTimeout(async () => {
+          try {
+            const url = `/api/institutions/next-code?prefix=${encodeURIComponent(prefix)}&cityCode=${encodeURIComponent(cityResolved.cityCode)}&sessionId=${encodeURIComponent(getSessionId())}`;
+            const r = await fetch(url);
+            const data = await r.json();
+            if (data && data.seqStr) {
+              instCodeSeqCache[cacheKey] = data.seqStr;
+              const curPrefix = getInstitutionNamePrefix(journeyState.institutionName);
+              const curCity = resolveValidCity(journeyState.city);
+              if (curPrefix === prefix && curCity.cityCode === cityResolved.cityCode) {
+                updateInstCodeDOM(curPrefix, curCity, data.seqStr);
+              }
+            }
+          } catch (_) {}
+        }, 150);
+      }
+    }
+
+    function clearInstFieldError(field) {
+      if (journeyState.instFieldErrors && journeyState.instFieldErrors[field]) {
+        delete journeyState.instFieldErrors[field];
+        const errEl = document.getElementById('err_' + field);
+        if (errEl) errEl.remove();
+      }
+    }
+
     function renderInstitutionDetailsScreen() {
+      const cityResolved = resolveValidCity(journeyState.city);
+      const initialPrefix = getInstitutionNamePrefix(journeyState.institutionName);
+      if (initialPrefix && cityResolved.valid && !journeyState.institutionCode) {
+        const key = `${initialPrefix}-${cityResolved.cityCode}`;
+        journeyState.institutionCode = `${initialPrefix}-${cityResolved.cityCode}-${instCodeSeqCache[key] || '001'}`;
+        journeyState.cityCode = cityResolved.cityCode;
+      }
+
+      const errs = journeyState.instFieldErrors || {};
+      const errHtml = (key) => errs[key]
+        ? `<span id="err_${key}" style="font-size:0.74rem;color:#dc2626;font-weight:700;margin-top:4px;display:block;">⚠️ ${escapeHtml(errs[key])}</span>`
+        : '';
+      const errStyle = (key) => errs[key] ? 'border-color:#dc2626;background:#fef2f2;' : '';
+
       return `
         <div class="card">
           <div class="card-header" style="background: #fffaf5;">
             <div>
               <span class="stage-pill setup">Setup Phase</span>
               <h2 class="stage-title" style="margin-top: 6px;">Institution Details</h2>
-              <p class="lead-text">Enter your institution details to continue.</p>
+              <p class="lead-text">Enter required institution details (<span style="color:#dc2626">*</span> mandatory).</p>
             </div>
           </div>
 
           <div class="card-body">
+            <datalist id="validCityDatalist">
+              ${VALID_CITY_CODES.map(c => `<option value="${c.city} (${c.code})">${c.city} — ${c.code}</option>`).join('')}
+            </datalist>
+
             <div class="form-grid">
               <div class="form-group full-width">
-                <label>Institution Legal / Operating Name</label>
-                <input type="text" id="inputInstName" value="${journeyState.institutionName}" oninput="journeyState.institutionName = this.value" placeholder="e.g. Saint Mary's High School">
+                <label>Institution Legal / Operating Name <span style="color:#dc2626">*</span></label>
+                <input type="text" id="inputInstName" value="${escapeHtml(journeyState.institutionName)}" oninput="clearInstFieldError('institutionName'); handleInstCodeInputsChange()" placeholder="e.g. JSS Public International School" style="${errStyle('institutionName')}" required>
+                ${errHtml('institutionName')}
               </div>
 
               <div class="form-group">
-                <label>Estimated Student Strength</label>
-                <input type="number" id="inputStrength" value="${journeyState.studentStrength || ''}" oninput="journeyState.studentStrength = parseInt(this.value) || 0" min="1" max="25000" placeholder="e.g. 850">
+                <label>City <span style="color:#dc2626">*</span> <span style="color:#ea580c;font-weight:600;font-size:0.75rem;">(Valid City / Code)</span></label>
+                <input type="text" id="inputInstCity" list="validCityDatalist" value="${escapeHtml(journeyState.city)}" oninput="clearInstFieldError('city'); handleInstCodeInputsChange()" onchange="clearInstFieldError('city'); handleInstCodeInputsChange()" placeholder="e.g. Mysuru (MYS) or Bengaluru (BLR)" autocomplete="off" style="${errStyle('city')}" required>
+                <span id="cityCodeStatus" style="font-size: 0.725rem; margin-top: 4px; display: block;">
+                  ${cityResolved.empty
+                    ? '<span style="color: var(--text-dim);">Select a valid city to generate code (e.g. Bengaluru → BLR).</span>'
+                    : cityResolved.valid
+                      ? `<span style="color: #047857; font-weight: 700;">✓ Valid City Code: <code>${cityResolved.cityCode}</code> (${escapeHtml(cityResolved.cityName)})</span>`
+                      : `<span style="color: #dc2626; font-weight: 700;">⚠️ Invalid city / city code. Choose a valid city (e.g. Bengaluru, Mysuru, BLR).</span>`}
+                </span>
+                ${errHtml('city')}
+              </div>
+
+              <div class="form-group">
+                <label>Institution Code <span style="color: var(--text-dim); font-weight: 500;">(Auto-Generated)</span></label>
+                <input type="text" id="inputInstCode" value="${escapeHtml(journeyState.institutionCode)}" readonly placeholder="e.g. JPIS-MYS-001" style="font-family: monospace; font-weight: 800; color: #c2410c; background: #fffaf5; border-color: #fed7aa; cursor: default;">
+                <span style="font-size: 0.725rem; color: var(--text-dim);">Name initials + valid city code + sequence.</span>
+              </div>
+
+              <div class="form-group full-width">
+                <label>Address <span style="color:#dc2626">*</span></label>
+                <input type="text" id="inputInstAddress" value="${escapeHtml(journeyState.address)}" oninput="clearInstFieldError('address'); journeyState.address = this.value" placeholder="e.g. #42, MG Road, Jayanagar, Mysuru - 570014" style="${errStyle('address')}" required>
+                ${errHtml('address')}
+              </div>
+
+              <div class="form-group">
+                <label>Estimated Student Strength <span style="color:#dc2626">*</span></label>
+                <input type="number" id="inputStrength" value="${journeyState.studentStrength || ''}" oninput="clearInstFieldError('studentStrength'); journeyState.studentStrength = parseInt(this.value) || 0" min="1" max="25000" placeholder="e.g. 850" style="${errStyle('studentStrength')}" required>
                 <span style="font-size: 0.725rem; color: var(--text-dim);">Used for plan capacity & sizing.</span>
+                ${errHtml('studentStrength')}
               </div>
 
               <div class="form-group">
-                <label>Current Academic Session / Year</label>
-                <select id="selectYear" onchange="journeyState.academicYear = this.value">
+                <label>Current Academic Session / Year <span style="color:#dc2626">*</span></label>
+                <select id="selectYear" onchange="journeyState.academicYear = this.value" required>
                   <option value="2026 - 2027" ${journeyState.academicYear === '2026 - 2027' ? 'selected' : ''}>2026 - 2027 (Active Term)</option>
                   <option value="2027 - 2028" ${journeyState.academicYear === '2027 - 2028' ? 'selected' : ''}>2027 - 2028 (Upcoming)</option>
                 </select>
               </div>
 
               <div class="form-group">
-                <label>Administrator / Principal Name</label>
-                <input type="text" id="inputContactPerson" value="${journeyState.contactPerson}" oninput="journeyState.contactPerson = this.value" placeholder="e.g. Dr. Ramesh Kumar, Principal">
+                <label>Full Name <span style="color:#dc2626">*</span></label>
+                <input type="text" id="inputFullName" value="${escapeHtml(journeyState.fullName)}" oninput="clearInstFieldError('fullName'); journeyState.fullName = this.value" placeholder="e.g. Ramesh Kumar" style="${errStyle('fullName')}" required>
+                ${errHtml('fullName')}
               </div>
 
               <div class="form-group">
-                <label>Official Email Address</label>
-                <input type="email" id="inputContactEmail" value="${journeyState.contactEmail}" oninput="journeyState.contactEmail = this.value" placeholder="e.g. principal@yourschool.edu">
+                <label>Administrator / Principal Name</label>
+                <input type="text" id="inputContactPerson" value="${escapeHtml(journeyState.contactPerson)}" oninput="journeyState.contactPerson = this.value" placeholder="e.g. Dr. Ramesh Kumar, Principal">
               </div>
 
-              <div class="form-group full-width">
-                <label>Primary Contact Phone (for WhatsApp & SMS reports)</label>
-                <input type="tel" id="inputContactPhone" value="${journeyState.contactPhone}" oninput="journeyState.contactPhone = this.value" placeholder="e.g. +91 98765 43210">
+              <div class="form-group">
+                <label>Official Email Address <span style="color:#dc2626">*</span></label>
+                <input type="email" id="inputContactEmail" value="${escapeHtml(journeyState.contactEmail)}" oninput="clearInstFieldError('contactEmail'); journeyState.contactEmail = this.value" placeholder="e.g. principal@yourschool.edu" style="${errStyle('contactEmail')}" required>
+                ${errHtml('contactEmail')}
+              </div>
+
+              <div class="form-group">
+                <label>Primary Contact Phone <span style="color:#dc2626">*</span></label>
+                <input type="tel" id="inputContactPhone" value="${escapeHtml(journeyState.contactPhone)}" oninput="clearInstFieldError('contactPhone'); journeyState.contactPhone = this.value" placeholder="e.g. +91 98765 43210" style="${errStyle('contactPhone')}" required>
+                ${errHtml('contactPhone')}
               </div>
             </div>
+
+            ${Object.keys(errs).length > 0 ? `
+              <div id="instValidationBanner" style="margin-top: 16px; background: #fef2f2; border: 1.5px solid #fca5a5; color: #b91c1c; border-radius: 10px; padding: 10px 14px; font-size: 0.82rem; font-weight: 700;">
+                ⚠️ Please complete all mandatory fields highlighted above before continuing.
+              </div>
+            ` : ''}
 
             ${journeyState.instSyncError ? `
               <div id="instSyncErrorBox" style="margin-top: 18px; background: #fef2f2; border: 1.5px solid #fca5a5; color: #b91c1c; border-radius: 10px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.82rem;">
@@ -3592,7 +3874,7 @@
           </div>
 
           <div class="card-footer">
-            <button class="btn btn-secondary" onclick="journeyState.instSyncError = ''; goToStep('inst_type')">← Back to Type</button>
+            <button class="btn btn-secondary" onclick="journeyState.instSyncError = ''; journeyState.cityCodeError = ''; journeyState.instFieldErrors = {}; goToStep('inst_type')">← Back to Type</button>
             <button class="btn btn-success" id="instDetailsNextBtn" onclick="submitInstitutionDetailsAndNext()">
               ${journeyState.instSyncError ? '🔄 Retry & Continue →' : 'Next: Select Add-ons →'}
             </button>
@@ -3603,29 +3885,114 @@
 
     async function submitInstitutionDetailsAndNext() {
       const instNameEl = document.getElementById('inputInstName');
+      const cityEl = document.getElementById('inputInstCity');
+      const addressEl = document.getElementById('inputInstAddress');
       const strengthEl = document.getElementById('inputStrength');
       const yearEl = document.getElementById('selectYear');
+      const fullNameEl = document.getElementById('inputFullName');
       const personEl = document.getElementById('inputContactPerson');
       const emailEl = document.getElementById('inputContactEmail');
       const phoneEl = document.getElementById('inputContactPhone');
       const nextBtn = document.getElementById('instDetailsNextBtn');
 
       if (instNameEl) journeyState.institutionName = instNameEl.value.trim();
+      if (cityEl) journeyState.city = cityEl.value.trim();
+      if (addressEl) journeyState.address = addressEl.value.trim();
       if (strengthEl) journeyState.studentStrength = parseInt(strengthEl.value, 10) || 0;
       if (yearEl) journeyState.academicYear = yearEl.value;
+      if (fullNameEl) journeyState.fullName = fullNameEl.value.trim();
       if (personEl) journeyState.contactPerson = personEl.value.trim();
       if (emailEl) journeyState.contactEmail = emailEl.value.trim();
       if (phoneEl) journeyState.contactPhone = phoneEl.value.trim();
 
-      const valOrNull = (v) => (v !== undefined && v !== null && String(v).trim() !== '') ? String(v).trim() : 'Null';
+      const errors = {};
+      if (!journeyState.institutionName || journeyState.institutionName.length < 2) {
+        errors.institutionName = 'Institution Name is required.';
+      }
+
+      const cityResolved = resolveValidCity(journeyState.city);
+      if (cityResolved.empty) {
+        errors.city = 'City is required (e.g. Bengaluru (BLR), Mysuru (MYS)).';
+      } else if (!cityResolved.valid) {
+        errors.city = 'Enter a valid city or 3-letter city code (e.g. Bengaluru, Mysuru, BLR).';
+      }
+
+      if (!journeyState.address || journeyState.address.length < 4) {
+        errors.address = 'Address is required.';
+      }
+
+      if (!journeyState.studentStrength || journeyState.studentStrength < 1) {
+        errors.studentStrength = 'Enter estimated student strength (at least 1).';
+      }
+
+      if (!journeyState.fullName || journeyState.fullName.length < 2) {
+        errors.fullName = 'Full Name is required.';
+      }
+
+      if (!journeyState.contactEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(journeyState.contactEmail)) {
+        errors.contactEmail = 'Valid Official Email Address is required.';
+      }
+
+      const phoneDigits = (journeyState.contactPhone || '').replace(/\D/g, '');
+      if (phoneDigits.length < 7) {
+        errors.contactPhone = 'Valid Primary Contact Phone is required.';
+      }
+
+      if (Object.keys(errors).length > 0) {
+        journeyState.instFieldErrors = errors;
+        journeyState.cityCodeError = errors.city || '';
+        if (!cityResolved.valid) {
+          journeyState.cityCode = '';
+          journeyState.institutionCode = '';
+        }
+        renderCurrentScreen();
+        return;
+      }
+
+      journeyState.instFieldErrors = {};
+      journeyState.cityCodeError = '';
+      journeyState.city = cityResolved.cityName;
+      journeyState.cityCode = cityResolved.cityCode;
+      if (!journeyState.contactPerson && journeyState.fullName) {
+        journeyState.contactPerson = journeyState.fullName;
+      }
+      journeyState.accountFullName = journeyState.fullName;
+      journeyState.accountEmail = journeyState.contactEmail;
+      journeyState.accountRole = 'INSTITUTION_ADMIN';
+
+      const prefix = getInstitutionNamePrefix(journeyState.institutionName);
+      if (prefix && cityResolved.valid) {
+        try {
+          const seqRes = await fetch(`/api/institutions/next-code?prefix=${encodeURIComponent(prefix)}&cityCode=${encodeURIComponent(cityResolved.cityCode)}&sessionId=${encodeURIComponent(getSessionId())}`);
+          const seqData = await seqRes.json().catch(() => null);
+          const seqStr = (seqData && seqData.seqStr) || instCodeSeqCache[`${prefix}-${cityResolved.cityCode}`] || '001';
+          journeyState.institutionCode = `${prefix}-${cityResolved.cityCode}-${seqStr}`;
+        } catch (_) {
+          journeyState.institutionCode = `${prefix}-${cityResolved.cityCode}-001`;
+        }
+      } else {
+        journeyState.institutionCode = '';
+      }
+
+      const cleanStr = (v) => (v !== undefined && v !== null) ? String(v).trim() : '';
+      journeyState.logoText = cleanStr(journeyState.logoText) || getInstitutionLogoText(journeyState.institutionName);
+
       const payload = {
-        institutionCode: valOrNull(journeyState.institutionCode),
-        institutionName: valOrNull(journeyState.institutionName),
-        boardCode: valOrNull(journeyState.boardCode),
-        address: valOrNull(journeyState.demoRequest && journeyState.demoRequest.location),
-        phone: valOrNull(journeyState.contactPhone),
-        email: valOrNull(journeyState.contactEmail),
-        logoText: valOrNull(journeyState.logoText),
+        sessionId: getSessionId(),
+        institutionType: journeyState.institutionType || 'School',
+        institutionCode: cleanStr(journeyState.institutionCode),
+        institutionName: cleanStr(journeyState.institutionName),
+        boardCode: '',
+        city: cleanStr(journeyState.city),
+        cityCode: cleanStr(journeyState.cityCode),
+        address: cleanStr(journeyState.address || (journeyState.demoRequest && journeyState.demoRequest.location)),
+        studentStrength: journeyState.studentStrength || 0,
+        academicYear: cleanStr(journeyState.academicYear),
+        fullName: cleanStr(journeyState.fullName),
+        contactPerson: cleanStr(journeyState.contactPerson || journeyState.fullName),
+        phone: cleanStr(journeyState.contactPhone),
+        email: cleanStr(journeyState.contactEmail),
+        logoText: cleanStr(journeyState.logoText),
         isActive: true
       };
 
@@ -5515,14 +5882,76 @@
     /* =====================================================================
        STAGE 13: ACCOUNT CREATED (Email, Password & Superadmin Setup)
        ===================================================================== */
+    function getSyncedInstitutionData() {
+      const sync = journeyState.externalInstitutionSync || {};
+      const respData = (sync.response && sync.response.data) || sync.response || {};
+      const stored = sync.storedInstitution || {};
+      const sent = sync.sentPayload || {};
+      return {
+        institutionCode: (respData && respData.institutionCode) || sent.institutionCode || stored.institutionCode || journeyState.institutionCode || '',
+        institutionName: (respData && respData.institutionName) || sent.institutionName || stored.institutionName || journeyState.institutionName || '',
+        email: (respData && respData.email) || sent.email || stored.email || journeyState.contactEmail || '',
+        fullName: stored.fullName || journeyState.fullName || journeyState.contactPerson || ''
+      };
+    }
+
+    async function hydrateAccountFromStoredInstitution() {
+      if (journeyState.currentStepId !== 'account_created') return;
+      try {
+        const res = await fetch(`/api/institutions?sessionId=${encodeURIComponent(getSessionId())}`);
+        let list = await res.json().catch(() => []);
+        if (!Array.isArray(list) || list.length === 0) {
+          const allRes = await fetch('/api/institutions');
+          list = await allRes.json().catch(() => []);
+        }
+        if (Array.isArray(list) && list.length > 0) {
+          const latest = list[list.length - 1];
+          let changed = false;
+          if (!journeyState.institutionCode && latest.institutionCode) {
+            journeyState.institutionCode = latest.institutionCode;
+            changed = true;
+          }
+          if (!journeyState.institutionName && latest.institutionName) {
+            journeyState.institutionName = latest.institutionName;
+            changed = true;
+          }
+          if (!journeyState.fullName && (latest.fullName || latest.contactPerson)) {
+            journeyState.fullName = latest.fullName || latest.contactPerson;
+            changed = true;
+          }
+          if (!journeyState.contactEmail && latest.email) {
+            journeyState.contactEmail = latest.email;
+            changed = true;
+          }
+          if (changed && journeyState.currentStepId === 'account_created') {
+            renderCurrentScreen();
+          }
+        }
+      } catch (_) {}
+    }
+
     function renderAccountCreatedScreen() {
-      const slug = (journeyState.institutionName || '').toLowerCase().replace(/[^a-z0-9]/g, '') || 'campus';
+      const synced = getSyncedInstitutionData();
+      const instCodeVal = synced.institutionCode;
+      const instNameVal = synced.institutionName || 'Your Institution';
+      const slug = (instNameVal || '').toLowerCase().replace(/[^a-z0-9]/g, '') || 'campus';
       const tenantDomain = slug + '.vaps.smartcampus.io';
-      const emailVal = journeyState.accountEmail || journeyState.contactEmail || '';
+      const emailVal = journeyState.accountEmail || synced.email || '';
+      const fullNameVal = journeyState.accountFullName || synced.fullName || '';
+      const roleVal = journeyState.accountRole || 'INSTITUTION_ADMIN';
       const passwordVal = journeyState.accountPassword || '';
       const confirmVal = journeyState.accountConfirmPassword !== undefined && journeyState.accountConfirmPassword !== ''
         ? journeyState.accountConfirmPassword
         : passwordVal;
+
+      journeyState.accountEmail = emailVal;
+      journeyState.accountFullName = fullNameVal;
+      journeyState.accountRole = roleVal;
+      if (instCodeVal && !journeyState.institutionCode) journeyState.institutionCode = instCodeVal;
+
+      if (!instCodeVal) {
+        setTimeout(() => hydrateAccountFromStoredInstitution(), 0);
+      }
 
       return `
         <div class="card" style="border-top: 4px solid var(--color-setup-accent);">
@@ -5543,9 +5972,9 @@
                   <div style="font-size: 0.725rem; text-transform: uppercase; color: var(--text-dim); font-weight: 800; letter-spacing: 0.5px;">Live Campus Subdomain</div>
                   <div style="font-family: monospace; font-size: 1.15rem; font-weight: 800; color: #ea580c; margin-top: 2px;">https://${tenantDomain}</div>
                 </div>
-                <div style="display: flex; gap: 8px;">
-                  <span style="background: #ffedd5; color: #c2410c; font-size: 0.75rem; padding: 4px 10px; border-radius: 6px; font-weight: 700;">SSL 256-Bit</span>
-                  <span style="background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa; font-size: 0.75rem; padding: 4px 10px; border-radius: 6px; font-weight: 700;">Dedicated Tenant</span>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <span style="background: #ffedd5; color: #c2410c; font-size: 0.75rem; padding: 4px 10px; border-radius: 6px; font-weight: 700;">Code: ${escapeHtml(instCodeVal || 'Pending')}</span>
+                  <span style="background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa; font-size: 0.75rem; padding: 4px 10px; border-radius: 6px; font-weight: 700;">Role: ${escapeHtml(roleVal)}</span>
                 </div>
               </div>
             </div>
@@ -5558,28 +5987,68 @@
                 </div>
                 <div>
                   <h3 style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0;">Create Superadmin Account</h3>
-                  <p style="font-size: 0.8rem; color: #78716c; margin: 0;">Set login credentials for ${journeyState.institutionName}</p>
+                  <p style="font-size: 0.8rem; color: #78716c; margin: 0;">Set login credentials for ${escapeHtml(instNameVal)}</p>
                 </div>
               </div>
 
-              <!-- Email Field -->
-              <div class="form-group" style="margin-bottom: 18px;">
-                <label style="font-weight: 700; font-size: 0.85rem; color: #334155; margin-bottom: 6px; display: block;">
-                  Superadmin Email Address <span style="color: #ef4444;">*</span>
-                </label>
-                <div style="position: relative;">
-                  <input 
-                    type="email" 
-                    id="accountEmailInput" 
-                    value="${emailVal}" 
-                    oninput="journeyState.accountEmail = this.value"
-                    placeholder="admin@domain.edu"
+              <!-- Institution Code & Role Row (Populated from Institutions API) -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px;">
+                <div class="form-group">
+                  <label style="font-weight: 700; font-size: 0.85rem; color: #334155; margin-bottom: 6px; display: block;">
+                    Institution Code <span style="color: #ef4444;">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="accountInstCodeInput"
+                    value="${escapeHtml(instCodeVal)}"
+                    readonly
+                    placeholder="Auto-filled from Institution Details"
+                    style="width: 100%; padding: 11px 14px; border: 1.5px solid #fed7aa; border-radius: 8px; font-size: 0.92rem; font-family: monospace; font-weight: 800; color: #c2410c; background: #fffaf5; cursor: default;"
+                  >
+                </div>
+                <div class="form-group">
+                  <label style="font-weight: 700; font-size: 0.85rem; color: #334155; margin-bottom: 6px; display: block;">
+                    Role <span style="color: #ef4444;">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="accountRoleInput"
+                    value="${escapeHtml(roleVal)}"
+                    readonly
+                    style="width: 100%; padding: 11px 14px; border: 1.5px solid #efe2d5; border-radius: 8px; font-size: 0.9rem; font-family: monospace; font-weight: 700; color: #334155; background: #f8fafc; cursor: default;"
+                  >
+                </div>
+              </div>
+
+              <!-- Full Name & Email/Username Grid -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px;">
+                <div class="form-group">
+                  <label style="font-weight: 700; font-size: 0.85rem; color: #334155; margin-bottom: 6px; display: block;">
+                    Full Name <span style="color: #ef4444;">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="accountFullNameInput"
+                    value="${escapeHtml(fullNameVal)}"
+                    oninput="journeyState.accountFullName = this.value; journeyState.accountError = '';"
+                    placeholder="e.g. Karthik"
                     style="width: 100%; padding: 12px 14px; border: 1.5px solid #efe2d5; border-radius: 8px; font-size: 0.95rem; font-weight: 600; color: #0f172a; background: #fbf7f4;"
                   >
                 </div>
-                <span style="font-size: 0.75rem; color: #78716c; margin-top: 4px; display: block;">
-                  Master login ID for campus administration.
-                </span>
+
+                <div class="form-group">
+                  <label style="font-weight: 700; font-size: 0.85rem; color: #334155; margin-bottom: 6px; display: block;">
+                    Username / Email <span style="color: #ef4444;">*</span>
+                  </label>
+                  <input 
+                    type="text" 
+                    id="accountEmailInput" 
+                    value="${escapeHtml(emailVal)}" 
+                    oninput="journeyState.accountEmail = this.value; journeyState.accountError = '';"
+                    placeholder="e.g. admin@domain.edu or username"
+                    style="width: 100%; padding: 12px 14px; border: 1.5px solid #efe2d5; border-radius: 8px; font-size: 0.95rem; font-weight: 600; color: #0f172a; background: #fbf7f4;"
+                  >
+                </div>
               </div>
 
               <!-- Password Fields Grid -->
@@ -5592,8 +6061,8 @@
                     <input 
                       type="password" 
                       id="accountPasswordInput" 
-                      value="${passwordVal}" 
-                      oninput="journeyState.accountPassword = this.value"
+                      value="${escapeHtml(passwordVal)}" 
+                      oninput="journeyState.accountPassword = this.value; journeyState.accountError = '';"
                       placeholder="e.g. VapsCampus@2026"
                       style="width: 100%; padding: 12px 42px 12px 14px; border: 1.5px solid #efe2d5; border-radius: 8px; font-size: 0.95rem; color: #0f172a; background: #fbf7f4;"
                     >
@@ -5637,7 +6106,7 @@
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
                     </button>
                   </div>
-                  <span style="font-size: 0.725rem; color: #78716c; margin-top: 6px; display: block;">Passwords match correctly</span>
+                  <span style="font-size: 0.725rem; color: #78716c; margin-top: 6px; display: block;">Match your password above</span>
                 </div>
               </div>
 
@@ -5659,22 +6128,32 @@
                 </div>
               ` : ''}
 
+              ${journeyState.accountSyncError ? `
+                <div style="background: #fef2f2; border: 1.5px solid #fca5a5; color: #b91c1c; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.82rem;">
+                  <div><strong>⚠️ Signup API Error:</strong> ${escapeHtml(journeyState.accountSyncError)}</div>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="completeAccountOffline()">Continue Anyway →</button>
+                </div>
+              ` : ''}
+
               <!-- Create Account Button / Post-Creation Confirmation -->
               ${!journeyState.isAccountCreated ? `
                 <button 
+                  id="createAccountPrimaryBtn"
                   class="btn btn-success" 
                   style="width: 100%; padding: 14px; font-size: 1.05rem; font-weight: 800; border-radius: 8px; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 14px rgba(234, 88, 12, 0.25);"
                   onclick="handleCreateAccountAction()"
+                  ${journeyState.accountSignupSubmitting ? 'disabled' : ''}
                 >
+                  ${journeyState.accountSignupSubmitting ? '⏳ Creating Account...' : `
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
-                  Create Superadmin Account ✓
+                  Create Superadmin Account ✓`}
                 </button>
               ` : `
                 <div id="accountCreatedActionsBox" style="background: #ecfdf5; border: 1.5px solid #a7f3d0; border-radius: 10px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
                   <div>
                     <div style="font-size: 0.78rem; font-weight: 800; color: #047857; text-transform: uppercase;">✅ Account Created Successfully</div>
                     <div style="font-size: 0.85rem; color: #0f172a; margin-top: 2px;">
-                      Superadmin <strong>${escapeHtml(emailVal || 'admin@' + tenantDomain)}</strong> is active on <span style="font-family:monospace;color:#ea580c;">https://${tenantDomain}</span>
+                      Superadmin <strong>${escapeHtml(emailVal || 'admin@' + tenantDomain)}</strong> (${escapeHtml(instCodeVal || 'N/A')}) is active on <span style="font-family:monospace;color:#ea580c;">https://${tenantDomain}</span>
                     </div>
                   </div>
                   <button type="button" class="btn btn-secondary btn-sm" onclick="openAccountCompleteModal()">✨ Open Next Steps</button>
@@ -5693,8 +6172,8 @@
                 </button>
               </div>
             ` : `
-              <button class="btn btn-success" onclick="handleCreateAccountAction()">
-                Create Account →
+              <button class="btn btn-success" onclick="handleCreateAccountAction()" ${journeyState.accountSignupSubmitting ? 'disabled' : ''}>
+                ${journeyState.accountSignupSubmitting ? 'Creating...' : 'Create Account →'}
               </button>
             `}
           </div>
@@ -5702,21 +6181,55 @@
       `;
     }
 
-    function handleCreateAccountAction() {
+    function completeAccountOffline() {
+      journeyState.accountError = '';
+      journeyState.accountSyncError = '';
+      journeyState.isAccountCreated = true;
+      trackJourneyEvent('account_created', 'account_created', {
+        accountEmail: journeyState.accountEmail,
+        institutionCode: journeyState.institutionCode,
+        role: journeyState.accountRole || 'INSTITUTION_ADMIN',
+        externalSignupOk: false
+      });
+      renderCurrentScreen();
+      openAccountCompleteModal();
+    }
+
+    async function handleCreateAccountAction() {
       const emailInput = document.getElementById('accountEmailInput');
+      const fullNameInput = document.getElementById('accountFullNameInput');
+      const roleInput = document.getElementById('accountRoleInput');
+      const instCodeInput = document.getElementById('accountInstCodeInput');
       const passInput = document.getElementById('accountPasswordInput');
       const confirmInput = document.getElementById('accountConfirmPasswordInput');
 
       const email = emailInput ? emailInput.value.trim() : (journeyState.accountEmail || '').trim();
+      const fullName = fullNameInput ? fullNameInput.value.trim() : (journeyState.accountFullName || journeyState.fullName || '').trim();
+      const role = (roleInput ? roleInput.value.trim() : (journeyState.accountRole || 'INSTITUTION_ADMIN')).trim() || 'INSTITUTION_ADMIN';
+      const synced = getSyncedInstitutionData();
+      const institutionCode = (instCodeInput ? instCodeInput.value.trim() : (synced.institutionCode || journeyState.institutionCode || '')).trim();
       const pass = passInput ? passInput.value : (journeyState.accountPassword || '');
       const confirmPass = confirmInput ? confirmInput.value : pass;
 
       journeyState.accountEmail = email;
+      journeyState.accountFullName = fullName;
+      journeyState.accountRole = role;
+      if (institutionCode) journeyState.institutionCode = institutionCode;
       journeyState.accountPassword = pass;
       journeyState.accountConfirmPassword = confirmPass;
 
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        journeyState.accountError = 'Please enter a valid Superadmin Email Address.';
+      if (!institutionCode) {
+        journeyState.accountError = 'Institution Code is required (complete Institution Details first).';
+        renderCurrentScreen();
+        return;
+      }
+      if (!fullName || fullName.length < 2) {
+        journeyState.accountError = 'Please enter Full Name.';
+        renderCurrentScreen();
+        return;
+      }
+      if (!email || email.length < 2) {
+        journeyState.accountError = 'Please enter a valid Username / Email Address.';
         renderCurrentScreen();
         return;
       }
@@ -5732,10 +6245,50 @@
       }
 
       journeyState.accountError = '';
-      journeyState.isAccountCreated = true;
-      trackJourneyEvent('account_created', 'account_created', { accountEmail: journeyState.accountEmail });
+      journeyState.accountSyncError = '';
+      journeyState.accountSignupSubmitting = true;
       renderCurrentScreen();
-      openAccountCompleteModal();
+
+      try {
+        const resp = await fetch('/api/auth/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            sessionId: getSessionId(),
+            email,
+            fullName,
+            password: pass,
+            role: 'INSTITUTION_ADMIN',
+            institutionCode
+          })
+        });
+        const result = await resp.json().catch(() => null);
+        journeyState.externalSignupResponse = result;
+        journeyState.accountSignupSubmitting = false;
+
+        if (resp.ok && result && result.success) {
+          journeyState.isAccountCreated = true;
+          trackJourneyEvent('account_created', 'account_created', {
+            accountEmail: email,
+            institutionCode,
+            role: 'INSTITUTION_ADMIN',
+            externalSignupOk: true,
+            externalStatus: result.status || resp.status
+          });
+          renderCurrentScreen();
+          openAccountCompleteModal();
+          return;
+        }
+
+        const errDetail = (result && (result.error || (result.response && (result.response.message || result.response.title || result.response.raw))))
+          || `HTTP ${resp.status}`;
+        journeyState.accountSyncError = String(errDetail).slice(0, 220);
+        renderCurrentScreen();
+      } catch (e) {
+        journeyState.accountSignupSubmitting = false;
+        journeyState.accountSyncError = (e && e.message) || 'Network error calling /api/auth/signup';
+        renderCurrentScreen();
+      }
     }
 
     function openAccountCompleteModal() {

@@ -2926,9 +2926,9 @@
     "visitorId": "vis_1796455339079_dthold",
     "visitNumber": 4,
     "isReturning": true,
-    "viewCount": 2,
+    "viewCount": 4,
     "startedAt": "2026-12-30T05:14:16.761Z",
-    "lastSeen": "2026-12-30T06:19:09.035Z",
+    "lastSeen": "2026-12-30T09:46:13.888Z",
     "ip": "127.0.0.1",
     "source": {
       "channel": "Direct",
@@ -2943,9 +2943,13 @@
       "demo_choice",
       "inst_type",
       "inst_details",
-      "plan_select"
+      "plan_select",
+      "addons",
+      "proposal",
+      "mou_sign",
+      "invoice"
     ],
-    "currentStep": "plan_select",
+    "currentStep": "account_created",
     "furthestStep": "account_created",
     "events": [
       {
@@ -3013,15 +3017,229 @@
         "stepId": "plan_select",
         "meta": {},
         "ts": "2026-12-30T06:19:09.035Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "landing",
+        "meta": {},
+        "ts": "2026-12-30T07:45:39.005Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "demo_choice",
+        "meta": {},
+        "ts": "2026-12-30T07:45:53.117Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-30T07:45:55.150Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-30T07:45:59.166Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "plan_select",
+        "meta": {},
+        "ts": "2026-12-30T07:46:02.046Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "landing",
+        "meta": {},
+        "ts": "2026-12-30T08:59:33.218Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-30T09:18:51.124Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-30T09:18:52.040Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-30T09:18:56.603Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-30T09:18:57.904Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-30T09:18:59.264Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "account_created",
+        "meta": {},
+        "ts": "2026-12-30T09:26:51.431Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-30T09:39:30.955Z"
+      },
+      {
+        "type": "trial_started",
+        "stepId": "inst_type",
+        "meta": {
+          "entryPath": "trial"
+        },
+        "ts": "2026-12-30T09:39:34.351Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-30T09:39:34.364Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-30T09:39:36.183Z"
+      },
+      {
+        "type": "inst_details_completed",
+        "stepId": "inst_details",
+        "meta": {
+          "externalSyncOk": true,
+          "externalStatus": 201,
+          "institutionId": null
+        },
+        "ts": "2026-12-30T09:41:20.798Z"
+      },
+      {
+        "type": "inst_details_completed",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-30T09:41:20.807Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-30T09:41:20.809Z"
+      },
+      {
+        "type": "addon_toggled",
+        "stepId": "addons",
+        "meta": {
+          "addonId": "whatsapp",
+          "enabled": true
+        },
+        "ts": "2026-12-30T09:41:23.135Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "plan_select",
+        "meta": {},
+        "ts": "2026-12-30T09:41:24.071Z"
+      },
+      {
+        "type": "plan_selected",
+        "stepId": "plan_select",
+        "meta": {
+          "planId": "pro",
+          "billingCycle": "annual",
+          "currency": "INR"
+        },
+        "ts": "2026-12-30T09:41:25.648Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "proposal",
+        "meta": {},
+        "ts": "2026-12-30T09:41:26.376Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "mou_sign",
+        "meta": {},
+        "ts": "2026-12-30T09:41:28.023Z"
+      },
+      {
+        "type": "mou_signed",
+        "stepId": "mou_sign",
+        "meta": {
+          "planId": "pro",
+          "hasSignatureImage": true
+        },
+        "ts": "2026-12-30T09:41:30.492Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "invoice",
+        "meta": {},
+        "ts": "2026-12-30T09:41:30.494Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "account_created",
+        "meta": {},
+        "ts": "2026-12-30T09:41:31.816Z"
+      },
+      {
+        "type": "account_created",
+        "stepId": "account_created",
+        "meta": {
+          "accountEmail": "lokeshh@gmail.com",
+          "institutionCode": "MIOT-COK-001",
+          "role": "INSTITUTION_ADMIN",
+          "externalSignupOk": true,
+          "externalStatus": 200
+        },
+        "ts": "2026-12-30T09:46:13.888Z"
       }
     ],
     "demoModulesViewed": [],
     "modulesExplored": [],
     "modulesConfigured": [],
-    "addonsExplored": [],
-    "plansCompared": [],
-    "cyclesCompared": [],
-    "currenciesCompared": [],
+    "addonsExplored": [
+      "whatsapp"
+    ],
+    "plansCompared": [
+      "pro"
+    ],
+    "cyclesCompared": [
+      "annual"
+    ],
+    "currenciesCompared": [
+      "INR"
+    ],
     "competitorSignals": {
       "count": 0,
       "triggers": []
@@ -3033,7 +3251,12 @@
       "convertedAt": "2026-12-30T05:14:18.563Z",
       "demoStartedAt": "2026-12-30T06:19:07.525Z",
       "demoCompletedAt": "2026-12-30T06:19:08.107Z",
-      "planViewedAt": "2026-12-30T06:19:09.035Z"
+      "planViewedAt": "2026-12-30T06:19:09.035Z",
+      "detailsCompletedAt": "2026-12-30T09:41:20.798Z",
+      "planSelectedAt": "2026-12-30T09:41:25.648Z",
+      "proposalAt": "2026-12-30T09:41:26.376Z",
+      "invoiceAt": "2026-12-30T09:41:30.494Z",
+      "accountCreatedAt": "2026-12-30T09:46:13.888Z"
     },
     "crm": {
       "status": "New",
@@ -3042,31 +3265,44 @@
       "notes": [],
       "updatedAt": null
     },
-    "institutionName": null,
+    "institutionName": "muthoot institute of technogy",
     "institutionType": "School",
-    "studentStrength": null,
-    "contactEmail": null,
-    "contactPerson": null,
-    "contactPhone": null,
+    "studentStrength": 990,
+    "contactEmail": "lokeshh@gmail.com",
+    "contactPerson": "Abi",
+    "contactPhone": "7878954565",
     "academicYear": "2026 - 2027",
     "demoType": "guided_video",
     "guidedModule": "pre_admission",
-    "selectedPlan": null,
+    "selectedPlan": "pro",
     "billingCycle": "annual",
     "currency": "INR",
     "entryPath": "trial",
-    "addons": [],
+    "addons": [
+      "whatsapp"
+    ],
     "moduleConfigs": {},
-    "proposalNumber": "PROP-2026-5253",
-    "invoiceNumber": "INV-2026-5253",
-    "billingEstimate": null,
-    "signedAt": null,
-    "accountEmail": null,
-    "accountSubdomain": null,
+    "proposalNumber": "PROP-2026-0948",
+    "invoiceNumber": "INV-2026-0948",
+    "billingEstimate": {
+      "periodSubtotal": 1701264,
+      "tax": 306227.52,
+      "grandTotal": 2007491.52,
+      "currencyCode": "INR",
+      "billingCycle": "annual"
+    },
+    "signedAt": "2026-12-30T09:41:30.486Z",
+    "accountEmail": "lokeshh@gmail.com",
+    "accountSubdomain": "https://muthootinstituteoftechnogy.vaps.smartcampus.io",
     "configuredModulesCount": 0,
-    "isSigned": false,
-    "isAccountCreated": false,
+    "isSigned": true,
+    "isAccountCreated": true,
     "paymentCompleted": false,
-    "signedSignatureData": null
+    "signedSignatureData": "data:image/png;base64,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",
+    "institutionCode": "MIOT-COK-001",
+    "city": "Kochi",
+    "cityCode": "COK",
+    "address": "mits varikoli , kochi,kerala",
+    "fullName": "abi"
   }
 ]
