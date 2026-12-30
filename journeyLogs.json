@@ -2926,9 +2926,9 @@
     "visitorId": "vis_1796455339079_dthold",
     "visitNumber": 4,
     "isReturning": true,
-    "viewCount": 5,
+    "viewCount": 12,
     "startedAt": "2026-12-30T05:14:16.761Z",
-    "lastSeen": "2026-12-30T10:17:48.873Z",
+    "lastSeen": "2026-12-30T13:50:57.956Z",
     "ip": "127.0.0.1",
     "source": {
       "channel": "Direct",
@@ -2949,99 +2949,9 @@
       "mou_sign",
       "invoice"
     ],
-    "currentStep": "plan_select",
+    "currentStep": "addons",
     "furthestStep": "account_created",
     "events": [
-      {
-        "type": "page_view",
-        "stepId": "landing",
-        "meta": {
-          "source": {
-            "channel": "Direct",
-            "utmSource": "",
-            "utmMedium": "",
-            "utmCampaign": "",
-            "referrer": ""
-          }
-        },
-        "ts": "2026-12-30T05:14:16.761Z"
-      },
-      {
-        "type": "step_view",
-        "stepId": "account_created",
-        "meta": {},
-        "ts": "2026-12-30T05:14:18.563Z"
-      },
-      {
-        "type": "page_view",
-        "stepId": "landing",
-        "meta": {
-          "source": {
-            "channel": "Direct",
-            "utmSource": "",
-            "utmMedium": "",
-            "utmCampaign": "",
-            "referrer": ""
-          }
-        },
-        "ts": "2026-12-30T06:19:05.267Z"
-      },
-      {
-        "type": "step_view",
-        "stepId": "demo_choice",
-        "meta": {},
-        "ts": "2026-12-30T06:19:07.525Z"
-      },
-      {
-        "type": "demo_completed",
-        "stepId": "inst_type",
-        "meta": {
-          "fromStep": "demo_choice"
-        },
-        "ts": "2026-12-30T06:19:08.107Z"
-      },
-      {
-        "type": "step_view",
-        "stepId": "inst_type",
-        "meta": {},
-        "ts": "2026-12-30T06:19:08.110Z"
-      },
-      {
-        "type": "step_view",
-        "stepId": "inst_details",
-        "meta": {},
-        "ts": "2026-12-30T06:19:08.604Z"
-      },
-      {
-        "type": "step_view",
-        "stepId": "plan_select",
-        "meta": {},
-        "ts": "2026-12-30T06:19:09.035Z"
-      },
-      {
-        "type": "step_view",
-        "stepId": "landing",
-        "meta": {},
-        "ts": "2026-12-30T07:45:39.005Z"
-      },
-      {
-        "type": "step_view",
-        "stepId": "demo_choice",
-        "meta": {},
-        "ts": "2026-12-30T07:45:53.117Z"
-      },
-      {
-        "type": "step_view",
-        "stepId": "addons",
-        "meta": {},
-        "ts": "2026-12-30T07:45:55.150Z"
-      },
-      {
-        "type": "step_view",
-        "stepId": "inst_details",
-        "meta": {},
-        "ts": "2026-12-30T07:45:59.166Z"
-      },
       {
         "type": "step_view",
         "stepId": "plan_select",
@@ -3309,16 +3219,606 @@
         "stepId": "plan_select",
         "meta": {},
         "ts": "2026-12-30T10:17:48.873Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "landing",
+        "meta": {},
+        "ts": "2026-12-30T10:45:29.817Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-30T11:08:18.637Z"
+      },
+      {
+        "type": "trial_started",
+        "stepId": "inst_type",
+        "meta": {
+          "entryPath": "trial"
+        },
+        "ts": "2026-12-30T11:08:21.296Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-30T11:08:21.298Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-30T11:10:21.516Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-30T11:10:29.817Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "landing",
+        "meta": {},
+        "ts": "2026-12-30T11:32:53.987Z"
+      },
+      {
+        "type": "trial_started",
+        "stepId": "inst_type",
+        "meta": {
+          "entryPath": "trial"
+        },
+        "ts": "2026-12-30T11:37:01.348Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-30T11:37:01.350Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-30T11:37:04.265Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-30T11:37:18.914Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-30T11:42:29.133Z"
+      },
+      {
+        "type": "trial_started",
+        "stepId": "inst_type",
+        "meta": {
+          "entryPath": "trial"
+        },
+        "ts": "2026-12-30T11:42:30.946Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-30T11:42:30.949Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-30T12:12:32.403Z"
+      },
+      {
+        "type": "trial_started",
+        "stepId": "inst_type",
+        "meta": {
+          "entryPath": "trial"
+        },
+        "ts": "2026-12-30T12:12:33.738Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-30T12:12:33.740Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-30T12:12:57.507Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-30T12:42:58.911Z"
+      },
+      {
+        "type": "trial_started",
+        "stepId": "inst_type",
+        "meta": {
+          "entryPath": "trial"
+        },
+        "ts": "2026-12-30T12:43:00.083Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-30T12:43:00.085Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-30T12:43:06.518Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-30T12:43:07.518Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-30T12:43:38.004Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "plan_select",
+        "meta": {},
+        "ts": "2026-12-30T12:54:04.612Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "account_created",
+        "meta": {},
+        "ts": "2026-12-30T12:54:15.884Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "plan_select",
+        "meta": {},
+        "ts": "2026-12-30T12:54:21.780Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-30T12:58:10.667Z"
+      },
+      {
+        "type": "trial_started",
+        "stepId": "inst_type",
+        "meta": {
+          "entryPath": "trial"
+        },
+        "ts": "2026-12-30T13:01:43.653Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-30T13:01:43.657Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-30T13:01:55.965Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-30T13:02:00.707Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-30T13:17:56.775Z"
+      },
+      {
+        "type": "trial_started",
+        "stepId": "inst_type",
+        "meta": {
+          "entryPath": "trial"
+        },
+        "ts": "2026-12-30T13:17:57.930Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-30T13:17:57.934Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-30T13:18:05.963Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-30T13:18:06.811Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-30T13:20:51.115Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-30T13:20:52.146Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "plan_select",
+        "meta": {},
+        "ts": "2026-12-30T13:20:54.611Z"
+      },
+      {
+        "type": "plan_selected",
+        "stepId": "plan_select",
+        "meta": {
+          "planId": "pro",
+          "billingCycle": "annual",
+          "currency": "INR"
+        },
+        "ts": "2026-12-30T13:21:26.069Z"
+      },
+      {
+        "type": "plan_selected",
+        "stepId": "plan_select",
+        "meta": {
+          "planId": "royal",
+          "billingCycle": "annual",
+          "currency": "INR"
+        },
+        "ts": "2026-12-30T13:21:29.148Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-30T13:34:17.339Z"
+      },
+      {
+        "type": "trial_started",
+        "stepId": "inst_type",
+        "meta": {
+          "entryPath": "trial"
+        },
+        "ts": "2026-12-30T13:34:19.683Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-30T13:34:19.685Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "plan_select",
+        "meta": {},
+        "ts": "2026-12-30T13:34:21.643Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-30T13:34:26.372Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-30T13:34:27.668Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-30T13:34:52.977Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-30T13:35:25.043Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-30T13:35:31.444Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "plan_select",
+        "meta": {},
+        "ts": "2026-12-30T13:36:30.461Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "account_created",
+        "meta": {},
+        "ts": "2026-12-30T13:36:33.452Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "demo_choice",
+        "meta": {},
+        "ts": "2026-12-30T13:36:39.404Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "landing",
+        "meta": {},
+        "ts": "2026-12-30T13:36:48.405Z"
+      },
+      {
+        "type": "trial_started",
+        "stepId": "inst_type",
+        "meta": {
+          "entryPath": "trial"
+        },
+        "ts": "2026-12-30T13:37:15.437Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-30T13:37:15.440Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-30T13:37:18.468Z"
+      },
+      {
+        "type": "inst_details_completed",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-30T13:37:23.676Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-30T13:37:23.679Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-30T13:37:41.733Z"
+      },
+      {
+        "type": "inst_details_completed",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-30T13:37:42.085Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-30T13:37:42.087Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-30T13:37:47.588Z"
+      },
+      {
+        "type": "inst_details_completed",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-30T13:38:18.246Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-30T13:38:18.248Z"
+      },
+      {
+        "type": "addon_toggled",
+        "stepId": "addons",
+        "meta": {
+          "addonId": "hostel",
+          "enabled": true
+        },
+        "ts": "2026-12-30T13:38:36.605Z"
+      },
+      {
+        "type": "addon_toggled",
+        "stepId": "addons",
+        "meta": {
+          "addonId": "hostel",
+          "enabled": false
+        },
+        "ts": "2026-12-30T13:38:38.260Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "plan_select",
+        "meta": {},
+        "ts": "2026-12-30T13:39:32.053Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "mou_sign",
+        "meta": {},
+        "ts": "2026-12-30T13:39:44.133Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "invoice",
+        "meta": {},
+        "ts": "2026-12-30T13:39:59.221Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-30T13:40:41.908Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "plan_select",
+        "meta": {},
+        "ts": "2026-12-30T13:40:43.996Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-30T13:40:45.244Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-30T13:42:41.845Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "demo_choice",
+        "meta": {},
+        "ts": "2026-12-30T13:42:53.918Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "account_created",
+        "meta": {},
+        "ts": "2026-12-30T13:43:05.814Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "demo_choice",
+        "meta": {},
+        "ts": "2026-12-30T13:50:37.613Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "landing",
+        "meta": {},
+        "ts": "2026-12-30T13:50:39.076Z"
+      },
+      {
+        "type": "trial_started",
+        "stepId": "inst_type",
+        "meta": {
+          "entryPath": "trial"
+        },
+        "ts": "2026-12-30T13:50:41.133Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-30T13:50:41.137Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-30T13:50:50.053Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-30T13:50:57.956Z"
       }
     ],
     "demoModulesViewed": [],
     "modulesExplored": [],
     "modulesConfigured": [],
     "addonsExplored": [
-      "whatsapp"
+      "whatsapp",
+      "hostel"
     ],
     "plansCompared": [
-      "pro"
+      "pro",
+      "royal"
     ],
     "cyclesCompared": [
       "annual"
@@ -3328,7 +3828,9 @@
     ],
     "competitorSignals": {
       "count": 0,
-      "triggers": []
+      "triggers": [
+        "Multi-Plan Comparison"
+      ]
     },
     "milestones": {
       "firstViewedAt": "2026-12-30T05:14:16.761Z",
@@ -3366,8 +3868,8 @@
     "entryPath": "trial",
     "addons": [],
     "moduleConfigs": {},
-    "proposalNumber": "PROP-2026-0879",
-    "invoiceNumber": "INV-2026-0879",
+    "proposalNumber": "PROP-2026-7334",
+    "invoiceNumber": "INV-2026-7334",
     "billingEstimate": {
       "periodSubtotal": 0,
       "tax": 0,
