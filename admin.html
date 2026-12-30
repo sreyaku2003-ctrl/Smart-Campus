@@ -525,8 +525,8 @@ tbody tr.lead-row:hover td{background:#fff7ed}
   <div class="tab-content narrow" id="tab-pricing">
     <div class="section-card">
       <div class="section-header">
-        <div class="section-title">💰 Plan Pricing Configuration</div>
-        <span style="font-size:.8rem;color:#78716c">Changes apply immediately on next app load</span>
+        <div class="section-title">💰 Plan Pricing Configuration (INR ₹)</div>
+        <span style="font-size:.8rem;color:#78716c">Enter all prices in INR (₹) — changes apply immediately</span>
       </div>
       <div class="section-body">
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;" id="planCards"></div>
@@ -534,25 +534,90 @@ tbody tr.lead-row:hover td{background:#fff7ed}
     </div>
 
     <div class="section-card">
-      <div class="section-header"><div class="section-title">🔢 Billing Settings</div></div>
+      <div class="section-header">
+        <div class="section-title">🔢 Billing Settings (INR Base Currency)</div>
+        <span class="badge badge-green">Base Currency: ₹ INR</span>
+      </div>
       <div class="section-body">
         <div class="form-row">
           <div class="form-group">
             <label>Annual Discount (%)</label>
-            <input type="number" id="cfg-annualDiscountPct" min="0" max="99" oninput="markDirty()">
-            <div class="unit">e.g. 20 = 20% off for annual billing</div>
+            <input type="number" id="cfg-annualDiscountPct" min="0" max="99" step="0.1" oninput="markDirty();updatePricingPreview()">
+            <div class="unit">e.g. 20 = 20% off for annual billing (0 allowed)</div>
           </div>
           <div class="form-group">
-            <label>Tax Rate (%)</label>
-            <input type="number" id="cfg-taxPct" min="0" max="99" step="0.1" oninput="markDirty()">
+            <label>Tax / GST Rate (%)</label>
+            <input type="number" id="cfg-taxPct" min="0" max="99" step="0.1" oninput="markDirty();updatePricingPreview()">
             <div class="unit">e.g. 18 for GST India, 0 for tax-exempt</div>
           </div>
           <div class="form-group">
             <label>Default Add-on Price (₹ INR / month)</label>
-            <input type="number" id="cfg-addonMonthlyINR" min="0" oninput="markDirty()">
-            <div class="unit">Fallback rate in INR if add-on has no custom price</div>
+            <input type="number" id="cfg-addonMonthlyINR" min="0" step="0.01" oninput="markDirty();updatePricingPreview()">
+            <div class="unit">Fallback rate in INR if an add-on has no custom price</div>
           </div>
         </div>
+        <div style="border-top:1px solid #f1f5f9;padding-top:14px;margin-top:6px">
+          <div style="font-size:.82rem;font-weight:800;color:#334155;margin-bottom:8px">💱 Optional Display Exchange Rates (INR per 1 Foreign Unit)</div>
+          <div style="font-size:.73rem;color:#64748b;margin-bottom:10px">All plans and add-ons are stored and calculated in <strong>INR (₹)</strong>. These rates only apply when a prospect switches the currency dropdown to another currency.</div>
+          <div class="form-row" style="margin-bottom:0">
+            <div class="form-group">
+              <label>1 USD ($) = ₹</label>
+              <input type="number" id="fx-USD" min="0.01" step="0.01" oninput="markDirty()">
+            </div>
+            <div class="form-group">
+              <label>1 EUR (€) = ₹</label>
+              <input type="number" id="fx-EUR" min="0.01" step="0.01" oninput="markDirty()">
+            </div>
+            <div class="form-group">
+              <label>1 GBP (£) = ₹</label>
+              <input type="number" id="fx-GBP" min="0.01" step="0.01" oninput="markDirty()">
+            </div>
+            <div class="form-group">
+              <label>1 AED (د.إ) = ₹</label>
+              <input type="number" id="fx-AED" min="0.01" step="0.01" oninput="markDirty()">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-title">🧮 Live INR Billing Preview Calculator</div>
+        <span style="font-size:.78rem;color:#64748b">Uses current form values before saving</span>
+      </div>
+      <div class="section-body">
+        <div class="form-row" style="margin-bottom:12px">
+          <div class="form-group">
+            <label>Plan</label>
+            <select id="prev-plan" onchange="updatePricingPreview()">
+              <option value="trial">Free Trial</option>
+              <option value="basic">Basic</option>
+              <option value="pro" selected>Pro</option>
+              <option value="royal">Royal</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Students</label>
+            <input type="number" id="prev-students" value="650" min="1" max="50000" oninput="updatePricingPreview()">
+          </div>
+          <div class="form-group">
+            <label>Billing Cycle</label>
+            <select id="prev-cycle" onchange="updatePricingPreview()">
+              <option value="annual" selected>Annual (12 mo)</option>
+              <option value="monthly">Monthly (1 mo)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Sample Add-ons</label>
+            <select id="prev-addons" onchange="updatePricingPreview()">
+              <option value="0">None</option>
+              <option value="transport_hostel" selected>Transport + Hostel</option>
+              <option value="all">All Enabled Add-ons</option>
+            </select>
+          </div>
+        </div>
+        <div id="pricingPreviewBox" style="background:#fffaf5;border:1.5px solid #fed7aa;border-radius:10px;padding:14px 18px;font-size:.84rem;"></div>
       </div>
     </div>
   </div>
@@ -831,18 +896,62 @@ function discardChanges() {
   loadConfig();
 }
 
+function round2(n) {
+  const num = Number(n);
+  return Number.isFinite(num) ? Math.round((num + Number.EPSILON) * 100) / 100 : 0;
+}
+
+function parseNumOr(val, fallback) {
+  if (val === '' || val === null || val === undefined) return fallback;
+  const num = parseFloat(val);
+  return Number.isFinite(num) && num >= 0 ? num : fallback;
+}
+
+function fmtINR(amount) {
+  const v = round2(amount);
+  const hasDec = Math.abs(v - Math.round(v)) > 0.001;
+  return '₹' + (hasDec
+    ? v.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    : Math.round(v).toLocaleString('en-IN'));
+}
+
+function fmtCurrAmount(amount, code) {
+  const sym = { INR:'₹', USD:'$', EUR:'€', GBP:'£', AED:'AED ' }[code] || (code + ' ');
+  const v = round2(amount);
+  if (code === 'INR') return fmtINR(v);
+  return sym + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
 async function saveConfig() {
+  CFG.baseCurrency = 'INR';
   ['basic','pro','royal','trial'].forEach(p => {
+    if (!CFG.pricing[p]) CFG.pricing[p] = {};
     const el = document.getElementById('plan-price-'+p);
-    if (el && CFG.pricing[p]) CFG.pricing[p].usdPerStudentMonth = parseFloat(el.value) || 0;
+    if (el) {
+      CFG.pricing[p].inrPerStudentMonth = p === 'trial' ? 0 : round2(parseNumOr(el.value, 0));
+      delete CFG.pricing[p].usdPerStudentMonth;
+    }
     const capEl = document.getElementById('plan-cap-'+p);
-    if (capEl && CFG.pricing[p]) CFG.pricing[p].cap = parseInt(capEl.value) || null;
+    if (capEl) {
+      const parsedCap = parseInt(capEl.value, 10);
+      CFG.pricing[p].cap = (capEl.value !== '' && Number.isFinite(parsedCap) && parsedCap > 0) ? parsedCap : null;
+    }
     const ovEl = document.getElementById('plan-ov-'+p);
-    if (ovEl && CFG.pricing[p]) CFG.pricing[p].overageUSD = parseFloat(ovEl.value) || 0;
+    if (ovEl) {
+      CFG.pricing[p].overageINR = p === 'trial' ? 0 : round2(parseNumOr(ovEl.value, 0));
+      delete CFG.pricing[p].overageUSD;
+    }
   });
-  CFG.annualDiscountPct = parseFloat(document.getElementById('cfg-annualDiscountPct').value) || 20;
-  CFG.taxPct            = parseFloat(document.getElementById('cfg-taxPct').value) || 18;
-  CFG.addonMonthlyINR   = parseFloat(document.getElementById('cfg-addonMonthlyINR').value) || 500;
+  CFG.annualDiscountPct = Math.min(99, round2(parseNumOr(document.getElementById('cfg-annualDiscountPct').value, 20)));
+  CFG.taxPct            = Math.min(99, round2(parseNumOr(document.getElementById('cfg-taxPct').value, 18)));
+  CFG.addonMonthlyINR   = round2(parseNumOr(document.getElementById('cfg-addonMonthlyINR').value, 500));
+  CFG.exchangeRates = {
+    INR: 1,
+    USD: round2(parseNumOr((document.getElementById('fx-USD') || {}).value, 85)) || 85,
+    EUR: round2(parseNumOr((document.getElementById('fx-EUR') || {}).value, 92.39)) || 92.39,
+    GBP: round2(parseNumOr((document.getElementById('fx-GBP') || {}).value, 107.59)) || 107.59,
+    AED: round2(parseNumOr((document.getElementById('fx-AED') || {}).value, 23.16)) || 23.16
+  };
   CFG.vmsConfig = {
     ...(CFG.vmsConfig || {}),
     enabled: true,
@@ -860,9 +969,13 @@ async function saveConfig() {
     body: JSON.stringify(CFG)
   });
   if (r.ok) {
+    const resp = await r.json().catch(() => ({}));
+    if (resp && resp.config) CFG = resp.config;
     isDirty = false;
     document.getElementById('saveBar').classList.remove('show');
-    showToast('✅ Config saved successfully!');
+    renderPricingTab();
+    renderAddonsTab();
+    showToast('✅ INR config saved successfully!');
   } else {
     showToast('❌ Save failed. Try again.', true);
   }
@@ -872,30 +985,98 @@ async function saveConfig() {
 function renderPricingTab() {
   const planColors = {trial:'#059669',basic:'#2563eb',pro:'#ea580c',royal:'#7c3aed'};
   const planLabels = {trial:'🆓 Free Trial',basic:'🔵 Basic',pro:'🟠 Pro',royal:'👑 Royal'};
+  const fx = CFG.exchangeRates || { INR:1, USD:85, EUR:92.39, GBP:107.59, AED:23.16 };
   let html = '';
   ['trial','basic','pro','royal'].forEach(p => {
     const pl = CFG.pricing[p] || {};
+    const inrVal = pl.inrPerStudentMonth !== undefined ? pl.inrPerStudentMonth : 0;
+    const ovVal = pl.overageINR !== undefined ? pl.overageINR : 0;
     html += `
     <div style="border:2px solid #f1f5f9;border-radius:14px;padding:20px;background:#fff;border-top:4px solid ${planColors[p]}">
       <div style="font-size:1rem;font-weight:800;color:${planColors[p]};margin-bottom:14px">${planLabels[p]}</div>
       <div class="form-group" style="margin-bottom:12px">
-        <label>Price (USD / student / month)</label>
-        <input type="number" id="plan-price-${p}" value="${pl.usdPerStudentMonth||0}" step="0.01" min="0" oninput="markDirty()">
+        <label>Price (₹ INR / student / month)</label>
+        <input type="number" id="plan-price-${p}" value="${inrVal}" step="0.01" min="0" ${p==='trial'?'readonly':''} oninput="markDirty();updatePricingPreview()">
       </div>
       <div class="form-group" style="margin-bottom:12px">
         <label>Student Cap ${p==='royal'?'(blank = unlimited)':''}</label>
-        <input type="number" id="plan-cap-${p}" value="${pl.cap||''}" min="0" placeholder="${p==='royal'?'Unlimited':''}" oninput="markDirty()">
+        <input type="number" id="plan-cap-${p}" value="${pl.cap !== null && pl.cap !== undefined ? pl.cap : ''}" min="0" placeholder="${p==='royal'?'Unlimited':''}" oninput="markDirty();updatePricingPreview()">
       </div>
       <div class="form-group">
-        <label>Overage Rate (USD / extra student)</label>
-        <input type="number" id="plan-ov-${p}" value="${pl.overageUSD||0}" step="0.01" min="0" oninput="markDirty()">
+        <label>Overage Rate (₹ INR / extra student / mo)</label>
+        <input type="number" id="plan-ov-${p}" value="${ovVal}" step="0.01" min="0" ${p==='trial'?'readonly':''} oninput="markDirty();updatePricingPreview()">
       </div>
     </div>`;
   });
   document.getElementById('planCards').innerHTML = html;
-  document.getElementById('cfg-annualDiscountPct').value = CFG.annualDiscountPct || 20;
-  document.getElementById('cfg-taxPct').value = CFG.taxPct || 18;
-  document.getElementById('cfg-addonMonthlyINR').value = CFG.addonMonthlyINR || 500;
+  document.getElementById('cfg-annualDiscountPct').value = CFG.annualDiscountPct !== undefined ? CFG.annualDiscountPct : 20;
+  document.getElementById('cfg-taxPct').value = CFG.taxPct !== undefined ? CFG.taxPct : 18;
+  document.getElementById('cfg-addonMonthlyINR').value = CFG.addonMonthlyINR !== undefined ? CFG.addonMonthlyINR : 500;
+  if (document.getElementById('fx-USD')) document.getElementById('fx-USD').value = fx.USD || 85;
+  if (document.getElementById('fx-EUR')) document.getElementById('fx-EUR').value = fx.EUR || 92.39;
+  if (document.getElementById('fx-GBP')) document.getElementById('fx-GBP').value = fx.GBP || 107.59;
+  if (document.getElementById('fx-AED')) document.getElementById('fx-AED').value = fx.AED || 23.16;
+  updatePricingPreview();
+}
+
+function updatePricingPreview() {
+  const box = document.getElementById('pricingPreviewBox');
+  if (!box) return;
+  const plan = (document.getElementById('prev-plan') || {}).value || 'pro';
+  const students = Math.max(1, parseInt((document.getElementById('prev-students') || {}).value, 10) || 650);
+  const isAnnual = ((document.getElementById('prev-cycle') || {}).value || 'annual') === 'annual';
+  const months = isAnnual ? 12 : 1;
+  const addonsMode = (document.getElementById('prev-addons') || {}).value || '0';
+
+  const priceEl = document.getElementById('plan-price-' + plan);
+  const capEl = document.getElementById('plan-cap-' + plan);
+  const ovEl = document.getElementById('plan-ov-' + plan);
+  const discPct = Math.min(99, parseNumOr((document.getElementById('cfg-annualDiscountPct') || {}).value, 20));
+  const taxPct = Math.min(99, parseNumOr((document.getElementById('cfg-taxPct') || {}).value, 18));
+  const defAddon = parseNumOr((document.getElementById('cfg-addonMonthlyINR') || {}).value, 500);
+  const discount = isAnnual ? (1 - discPct / 100) : 1;
+
+  const capRaw = capEl && capEl.value !== '' ? parseInt(capEl.value, 10) : null;
+  const cap = Number.isFinite(capRaw) && capRaw > 0 ? capRaw : null;
+
+  let baseSeats = students;
+  let overageSeats = 0;
+  if (plan === 'trial') {
+    baseSeats = Math.min(students, cap || 50);
+  } else if (cap !== null && students > cap) {
+    baseSeats = cap;
+    overageSeats = students - cap;
+  }
+
+  const unitRateINR = plan === 'trial' ? 0 : round2(parseNumOr(priceEl ? priceEl.value : 0, 0) * discount);
+  const overageRateINR = (plan === 'trial' || overageSeats <= 0) ? 0 : round2(parseNumOr(ovEl ? ovEl.value : 0, 0) * discount);
+  const baseTotal = round2(baseSeats * unitRateINR * months);
+  const overageTotal = round2(overageSeats * overageRateINR * months);
+
+  const enabledAddons = (CFG.addons || []).filter(a => a.enabled !== false);
+  let selectedAddons = [];
+  if (addonsMode === 'transport_hostel') {
+    selectedAddons = enabledAddons.filter(a => a.id === 'transport' || a.id === 'hostel');
+  } else if (addonsMode === 'all') {
+    selectedAddons = enabledAddons;
+  }
+  const addonsMonthly = plan === 'trial' ? 0 : round2(selectedAddons.reduce((sum, a) => sum + parseNumOr(a.priceINR, defAddon), 0));
+  const addonsTotal = round2(addonsMonthly * months);
+
+  const subtotal = round2(baseTotal + overageTotal + addonsTotal);
+  const tax = plan === 'trial' ? 0 : round2(subtotal * (taxPct / 100));
+  const grandTotal = round2(subtotal + tax);
+
+  box.innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">
+      <div><div style="font-size:.7rem;color:#78716c;font-weight:700;">BASE (${baseSeats} × ${fmtINR(unitRateINR)} × ${months})</div><div style="font-weight:800;color:#0f172a">${fmtINR(baseTotal)}</div></div>
+      <div><div style="font-size:.7rem;color:#78716c;font-weight:700;">OVERAGE (${overageSeats} × ${fmtINR(overageRateINR)} × ${months})</div><div style="font-weight:800;color:${overageSeats>0?'#b45309':'#64748b'}">${fmtINR(overageTotal)}</div></div>
+      <div><div style="font-size:.7rem;color:#78716c;font-weight:700;">ADD-ONS (${selectedAddons.length} • ${fmtINR(addonsMonthly)}/mo)</div><div style="font-weight:800;color:#0f172a">${fmtINR(addonsTotal)}</div></div>
+      <div><div style="font-size:.7rem;color:#78716c;font-weight:700;">SUBTOTAL (${isAnnual ? discPct + '% OFF' : 'MONTHLY'})</div><div style="font-weight:800;color:#0f172a">${fmtINR(subtotal)}</div></div>
+      <div><div style="font-size:.7rem;color:#78716c;font-weight:700;">GST (${taxPct}%)</div><div style="font-weight:800;color:#0f172a">${fmtINR(tax)}</div></div>
+      <div><div style="font-size:.7rem;color:#c2410c;font-weight:800;">GRAND TOTAL (INR)</div><div style="font-size:1.15rem;font-weight:900;color:#ea580c">${fmtINR(grandTotal)}</div></div>
+    </div>
+  `;
 }
 
 // ── Modules Tab ───────────────────────────────────────────────────────────────
@@ -927,7 +1108,7 @@ function renderAddonsTab() {
     <div class="item-info">
       <div style="display:flex;align-items:center;gap:8px;">
         <span class="item-name">${esc(a.name)}</span>
-        <span style="background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;border-radius:6px;padding:2px 8px;font-size:.76rem;font-weight:800;">₹${a.priceINR !== undefined ? a.priceINR : 500} / mo</span>
+        <span style="background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;border-radius:6px;padding:2px 8px;font-size:.76rem;font-weight:800;">${fmtINR(a.priceINR !== undefined ? a.priceINR : (CFG.addonMonthlyINR !== undefined ? CFG.addonMonthlyINR : 500))} / mo</span>
       </div>
       <div class="item-desc">${esc(a.desc||'')} <span style="background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:4px;padding:1px 6px;font-size:.68rem;font-weight:700;margin-left:4px">${esc(a.badge||'')}</span></div>
     </div>
@@ -958,8 +1139,8 @@ function getItemForm(item, isAddon) {
   ${isAddon ? `
   <div class="form-group">
     <label>Monthly Price in INR (₹) *</label>
-    <input type="number" id="f-price" value="${item.priceINR !== undefined ? item.priceINR : (CFG.addonMonthlyINR || 500)}" min="0" step="10">
-    <span style="font-size:0.75rem;color:#64748b;">Monthly rate for this add-on (auto-converted to USD/EUR based on client currency).</span>
+    <input type="number" id="f-price" value="${item.priceINR !== undefined ? item.priceINR : (CFG.addonMonthlyINR !== undefined ? CFG.addonMonthlyINR : 500)}" min="0" step="0.01">
+    <span style="font-size:0.75rem;color:#64748b;">Monthly rate in INR (₹) — auto-converted if a client chooses USD/EUR/GBP/AED.</span>
   </div>` : ''}
   <div class="form-group"><label>Icon (emoji)</label><input type="text" id="f-icon" value="${esc(item.icon||'')}" placeholder="e.g. 🚌" maxlength="4" style="width:80px"></div>
   <div class="form-group"><label>Badge Label</label><input type="text" id="f-badge" value="${esc(item.badge||'')}" placeholder="e.g. Fleet &amp; GPS"></div>
@@ -996,7 +1177,8 @@ function saveModalItem() {
   const name = document.getElementById('f-name').value.trim();
   if (!name) { alert('Name is required.'); return; }
   const priceEl = document.getElementById('f-price');
-  const priceINR = priceEl ? (parseFloat(priceEl.value) || 0) : 500;
+  const defaultAddonPrice = CFG.addonMonthlyINR !== undefined ? CFG.addonMonthlyINR : 500;
+  const priceINR = priceEl ? round2(parseNumOr(priceEl.value, defaultAddonPrice)) : defaultAddonPrice;
 
   const item = {
     id: name.toLowerCase().replace(/[^a-z0-9]/g,'_') + '_' + Date.now(),
@@ -1546,7 +1728,7 @@ function renderLeadDrawer(v) {
         <div><strong>Plan / Cycle:</strong> ${esc(v.selectedPlan||'None')} (${esc(v.billingCycle||'annual')} · ${esc(v.currency||'INR')})</div>
         <div><strong>Proposal #:</strong> <span style="font-family:monospace">${esc(v.proposalNumber||'—')}</span></div>
         <div><strong>Invoice #:</strong> <span style="font-family:monospace">${esc(v.invoiceNumber||'—')}</span></div>
-        <div><strong>Est. Deal Value:</strong> ${est ? `<strong>${esc(est.currencyCode)} ${Number(est.grandTotal||0).toLocaleString()}</strong>` : '—'}</div>
+        <div><strong>Est. Deal Value:</strong> ${est ? `<strong>${esc(fmtCurrAmount(est.grandTotal || 0, est.currencyCode || 'INR'))}</strong>${est.currencyCode && est.currencyCode !== 'INR' && est.grandTotalINR !== undefined ? ` <span style="color:#64748b;font-size:.72rem;">(${esc(fmtINR(est.grandTotalINR))})</span>` : ''}${est.tax !== undefined ? `<div style="font-size:.69rem;color:#64748b;">Sub: ${esc(fmtCurrAmount(est.periodSubtotal||0, est.currencyCode||'INR'))} + GST (${est.taxPct!==undefined?est.taxPct:18}%): ${esc(fmtCurrAmount(est.tax||0, est.currencyCode||'INR'))}</div>` : ''}` : '—'}</div>
         <div><strong>Time to Convert:</strong> ${v.hasConverted ? fmtDuration(v.timeToConversionMs) : 'Not yet converted'}</div>
       </div>
       <div style="margin-top:8px;font-size:.76rem;color:#475569">
@@ -1711,12 +1893,14 @@ function downloadLeadJson(sid) {
 }
 
 function exportCSV() {
-  const cols = ['sessionId','startedAt','lastSeen','ip','institutionName','institutionType','studentStrength','academicYear','contactPerson','contactEmail','contactPhone','accountEmail','accountSubdomain','proposalNumber','invoiceNumber','sourceChannel','entryPath','selectedPlan','billingCycle','currency','furthestStep','engagementScore','intentLevel','salesReadinessScore','followUpRequired','crmStatus','crmOwner','classesCount','subjectsCount','importedStudentsCount','addons'];
+  const cols = ['sessionId','startedAt','lastSeen','ip','institutionName','institutionType','studentStrength','academicYear','contactPerson','contactEmail','contactPhone','accountEmail','accountSubdomain','proposalNumber','invoiceNumber','sourceChannel','entryPath','selectedPlan','billingCycle','currency','estimatedSubtotalINR','estimatedGrandTotalINR','furthestStep','engagementScore','intentLevel','salesReadinessScore','followUpRequired','crmStatus','crmOwner','classesCount','subjectsCount','importedStudentsCount','addons'];
   const rows = [cols.join(',')];
   ALL_VISITORS.forEach(v => {
     rows.push(cols.map(c => {
       let val = v[c];
       if (c === 'addons') val = (v.addons || []).join('|');
+      else if (c === 'estimatedSubtotalINR') val = v.billingEstimate ? (v.billingEstimate.periodSubtotalINR ?? (v.billingEstimate.currencyCode === 'INR' ? v.billingEstimate.periodSubtotal : '')) : '';
+      else if (c === 'estimatedGrandTotalINR') val = v.billingEstimate ? (v.billingEstimate.grandTotalINR ?? (v.billingEstimate.currencyCode === 'INR' ? v.billingEstimate.grandTotal : '')) : '';
       else if (c === 'crmStatus') val = (v.crm && v.crm.status) || 'New';
       else if (c === 'crmOwner') val = (v.crm && v.crm.owner) || '';
       return '"' + String(val === null || val === undefined ? '' : val).replace(/"/g,'""') + '"';
