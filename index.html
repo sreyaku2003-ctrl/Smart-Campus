@@ -1859,9 +1859,6 @@
                   style="background: var(--color-pre-sales-bg); border: 1px solid var(--color-pre-sales-border); font-size: 0.75rem; padding: 4px 8px; border-radius: 6px;">
                   Request a demo</div>
               </div>
-              <div
-                style="background: var(--color-pre-sales-bg); border: 1px solid var(--color-pre-sales-border); color: var(--color-pre-sales-text); font-size: 0.75rem; padding: 4px 10px; border-radius: 6px;">
-                Free account access</div>
             </div>
           </div>
           <div>↓</div>
@@ -2005,15 +2002,14 @@
     const FLOW_STEPS = [
       { id: 'landing', label: 'Landing website', subtitle: 'Public entry point', category: 'setup', code: '01' },
       { id: 'demo_choice', label: 'Demo or Trial Choice', subtitle: 'Guided video or Request demo', category: 'pre-sales', code: '02' },
-      { id: 'free_access', label: 'Free account access', subtitle: 'Verified signup gate', category: 'pre-sales', code: '03' },
-      { id: 'inst_type', label: 'Select institution type', subtitle: 'School, Institute, College', category: 'setup', code: '04' },
-      { id: 'inst_details', label: 'Institution details', subtitle: 'Name, strength, contact, year', category: 'setup', code: '05' },
-      { id: 'addons', label: 'Add-ons needed?', subtitle: 'Transport, Hostel selection', category: 'setup', code: '06' },
-      { id: 'plan_select', label: 'Plan & Trial Selection', subtitle: 'Basic, Pro, Royal & Free Trial', category: 'setup', code: '07' },
-      { id: 'proposal', label: 'Proposal generated', subtitle: 'Commercial quotation & terms', category: 'commercial', code: '08' },
-      { id: 'mou_sign', label: 'MOU signing', subtitle: 'Digital signature & agreement', category: 'commercial', code: '09' },
-      { id: 'invoice', label: 'Invoice generation', subtitle: 'Itemized billing & tax invoice', category: 'commercial', code: '10' },
-      { id: 'account_created', label: 'Account created', subtitle: 'Email, password & superadmin setup', category: 'setup', code: '11' }
+      { id: 'inst_type', label: 'Select institution type', subtitle: 'School, Institute, College', category: 'setup', code: '03' },
+      { id: 'inst_details', label: 'Institution details', subtitle: 'Name, strength, contact, year', category: 'setup', code: '04' },
+      { id: 'addons', label: 'Add-ons needed?', subtitle: 'Transport, Hostel selection', category: 'setup', code: '05' },
+      { id: 'plan_select', label: 'Plan & Trial Selection', subtitle: 'Basic, Pro, Royal & Free Trial', category: 'setup', code: '06' },
+      { id: 'proposal', label: 'Proposal generated', subtitle: 'Commercial quotation & terms', category: 'commercial', code: '07' },
+      { id: 'mou_sign', label: 'MOU signing', subtitle: 'Digital signature & agreement', category: 'commercial', code: '08' },
+      { id: 'invoice', label: 'Invoice generation', subtitle: 'Itemized billing & tax invoice', category: 'commercial', code: '09' },
+      { id: 'account_created', label: 'Account created', subtitle: 'Email, password & superadmin setup', category: 'setup', code: '10' }
     ];
 
     // Global Journey State
@@ -2472,8 +2468,8 @@
       const prevStep = journeyState.currentStepId;
       journeyState.currentStepId = stepId;
 
-      if (prevStep === 'demo_choice' && stepId === 'free_access') {
-        trackJourneyEvent('free_access', 'demo_completed', { fromStep: prevStep });
+      if (prevStep === 'demo_choice' && stepId === 'inst_type') {
+        trackJourneyEvent('inst_type', 'demo_completed', { fromStep: prevStep });
       }
       if (prevStep === 'inst_details' && (journeyState.institutionName || journeyState.contactEmail || journeyState.contactPhone)) {
         trackJourneyEvent(stepId, 'inst_details_completed');
@@ -2557,9 +2553,6 @@
         case 'demo_choice':
           stage.innerHTML = renderDemoChoiceScreen();
           break;
-        case 'free_access':
-          stage.innerHTML = renderFreeAccessScreen();
-          break;
         case 'inst_type':
           stage.innerHTML = renderInstitutionTypeScreen();
           break;
@@ -2639,7 +2632,7 @@
                 <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #d97706; letter-spacing: 0.5px;">Pre-Sales Exploration</div>
                 <h3 style="font-size: 1.25rem; font-weight: 700; margin: 6px 0 10px 0; color: #0f172a;">Request a Demo</h3>
                 <p style="font-size: 0.825rem; color: var(--text-muted); margin-bottom: 16px;">
-                  Request a tailored 1-on-1 live demo with our VMS Presales team or explore interactive Arcade walkthroughs.
+                  Request a tailored 1-on-1 live demo with our VMS Presales team or explore interactive guided walkthroughs.
                 </p>
                 <div style="display: flex; flex-direction: column; gap: 8px;">
                   <button class="btn btn-primary" style="width: 100%;" onclick="startFlow('request_demo')">
@@ -2692,7 +2685,7 @@
         id: 'pre_admission',
         name: 'Pre-admission',
         title: 'Pre-Admission Lifecycle Walkthrough',
-        badge: 'LIVE ARCADE DEMO',
+        badge: 'INTERACTIVE DEMO',
         desc: 'Inquiries, digital application forms, document verification & merit lists',
         url: 'https://app.arcade.software/share/rlnfzSvloT6q2imRMI5O',
         icon: '📝',
@@ -2704,7 +2697,7 @@
         id: 'exam',
         name: 'Exam',
         title: 'Exam Management & Scheduling',
-        badge: 'LIVE ARCADE DEMO',
+        badge: 'INTERACTIVE DEMO',
         desc: 'Timetable datesheets, room allocation, hall tickets & invigilation',
         url: 'https://app.arcade.software/share/OwY0HZmBCGqj1VCmseeW',
         icon: '📊',
@@ -2721,7 +2714,7 @@
         id: 'report_exam',
         name: 'Report Exam',
         title: 'Exam Report Cards & Result Analytics',
-        badge: 'LIVE ARCADE DEMO',
+        badge: 'INTERACTIVE DEMO',
         desc: 'Grading scale calculation, CGPA rankings & 1-click report cards',
         url: 'https://app.arcade.software/share/5ahObi6i6niPMc2EbbJq',
         icon: '📑',
@@ -2738,7 +2731,7 @@
         id: 'exam_eval',
         name: 'Exam Evaluation',
         title: 'Student Marks Entry & Evaluation Workflow',
-        badge: 'LIVE ARCADE DEMO',
+        badge: 'INTERACTIVE DEMO',
         desc: 'Teacher grading interface, marks validation & subject-wise scores',
         url: 'https://app.arcade.software/share/uI2kiLmeBQdlkmVlvnvo',
         icon: '🎯',
@@ -2755,7 +2748,7 @@
         id: 'fees',
         name: 'Fees',
         title: 'Fee Collection & Online Payment Gateway',
-        badge: 'LIVE ARCADE DEMO',
+        badge: 'INTERACTIVE DEMO',
         desc: 'Fee structures, online UPI/card gateway, receipts & defaulter tracking',
         url: 'https://app.arcade.software/share/xGo8SkBzx7MxeekZoCEz',
         icon: '💳',
@@ -2813,7 +2806,7 @@
                 </div>
                 <h3 style="font-size: 1.15rem; font-weight: 800; color: #9a3412; margin-bottom: 4px;">Take guided demo now</h3>
                 <p style="font-size: 0.825rem; color: var(--text-muted);">
-                  Interactive product tours for Pre-admission, Exam, Report Exam, and Fees powered by Arcade.
+                  Interactive product tours for Pre-admission, Exam, Report Exam, and Fees.
                 </p>
                 <div style="margin-top: 14px;">
                   <button class="btn btn-sm btn-primary" style="width: 100%;">
@@ -2866,9 +2859,6 @@
                       <div class="selection-box ${isSelected ? 'selected' : ''}" style="padding: 12px 10px; text-align: left; align-items: flex-start; cursor: pointer; border-width: 2px;" onclick="setGuidedModule('${key}')">
                         <div style="display: flex; justify-content: space-between; width: 100%; align-items: center; margin-bottom: 4px;">
                           <span style="font-size: 1.2rem;">${mod.icon}</span>
-                          <span style="background: ${mod.url ? '#ffedd5' : '#fff9eb'}; color: ${mod.url ? '#c2410c' : '#b45309'}; font-size: 0.62rem; font-weight: 800; padding: 2px 5px; border-radius: 4px; border: 1px solid #fed7aa;">
-                            ${mod.url ? 'ARCADE' : 'OVERVIEW'}
-                          </span>
                         </div>
                         <div style="font-weight: 800; font-size: 0.875rem; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;">${mod.name}</div>
                         <div style="font-size: 0.68rem; color: #78716c; margin-top: 2px; line-height: 1.3; height: 32px; overflow: hidden;">${mod.desc}</div>
@@ -2934,10 +2924,10 @@
                     <!-- Post-Tour Action bar -->
                     <div style="padding: 14px 20px; background: #fffaf5; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
                       <div style="font-size: 0.825rem; color: #44403c;">
-                        <strong style="color: #ea580c;">Finished exploring ${activeMod.name}?</strong> Continue forward to claim your 30-day sandbox instance.
+                        <strong style="color: #ea580c;">Finished exploring ${activeMod.name}?</strong> Continue forward to set up your institution profile.
                       </div>
-                      <button class="btn btn-primary btn-sm" onclick="goToStep('free_access')">
-                        Proceed to Free Account Access →
+                      <button class="btn btn-primary btn-sm" onclick="goToStep('inst_type')">
+                        Select Institution Type →
                       </button>
                     </div>
                   </div>
@@ -2970,7 +2960,7 @@
 
                     <div style="display: flex; justify-content: space-between; align-items: center; background: #fff7ed; border: 1px solid #fed7aa; padding: 12px 18px; border-radius: 8px; margin-top: 14px;">
                       <span style="font-size: 0.825rem; color: #9a3412;">Ready to test HRMS with staff records in your sandbox?</span>
-                      <button class="btn btn-primary btn-sm" onclick="goToStep('free_access')">Proceed to Free Account Access →</button>
+                      <button class="btn btn-primary btn-sm" onclick="goToStep('inst_type')">Select Institution Type →</button>
                     </div>
                   </div>
                 `}
@@ -2980,8 +2970,8 @@
 
           <div class="card-footer">
             <button class="btn btn-secondary" onclick="goToStep('landing')">← Back to Landing</button>
-            <button class="btn btn-primary" onclick="goToStep('free_access')">
-              Proceed to Free Account Access →
+            <button class="btn btn-primary" onclick="goToStep('inst_type')">
+              Select Institution Type →
             </button>
           </div>
         </div>
@@ -3290,8 +3280,8 @@
               <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                 <button type="button" class="btn btn-secondary btn-sm" onclick="resetDemoRequestForm()">Submit Another Demo Request</button>
               </div>
-              <button type="button" class="btn btn-primary btn-sm" onclick="goToStep('free_access')">
-                Proceed to Free Account Access →
+              <button type="button" class="btn btn-primary btn-sm" onclick="goToStep('inst_type')">
+                Select Institution Type →
               </button>
             </div>
           </div>
@@ -3474,45 +3464,7 @@
     }
 
     /* =====================================================================
-       STAGE 3: FREE ACCOUNT ACCESS (Gate before configuration)
-       ===================================================================== */
-    function renderFreeAccessScreen() {
-      return `
-        <div class="card">
-          <div class="card-header" style="background: #fffaf5;">
-            <div>
-              <span class="stage-pill pre-sales">Pre-sales Completion</span>
-              <h2 class="stage-title" style="margin-top: 6px;">Instant Free Account Access</h2>
-              <p class="lead-text">Your demo session has qualified you for automated sandbox access.</p>
-            </div>
-          </div>
-          <div class="card-body" style="text-align: center; padding: 40px 28px;">
-            <div style="width: 64px; height: 64px; background: #ffedd5; color: #ea580c; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px auto;">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h3 style="font-size: 1.35rem; font-weight: 700;">Account Credentials Provisioned</h3>
-            <p style="color: var(--text-muted); max-width: 480px; margin: 8px auto 24px auto; font-size: 0.9rem;">
-              You have unlocked full trial administrative capabilities. Now, let's configure your institution profile so the software adapts to your curriculum and campus layout.
-            </p>
-            <div style="display: inline-flex; align-items: center; gap: 12px; background: #fffaf5; border: 1px solid #fed7aa; padding: 12px 20px; border-radius: var(--radius-md); text-align: left;">
-              <div style="font-size: 0.8rem;">
-                <div style="color: var(--text-dim); text-transform: uppercase; font-size: 0.7rem; font-weight: 700;">Pre-Authorized Access Key</div>
-                <div style="font-family: monospace; font-weight: 700; color: #ea580c; font-size: 0.95rem;">EDU-TRIAL-992-AUTH-ACTIVE</div>
-              </div>
-            </div>
-          </div>
-          <div class="card-footer">
-            <button class="btn btn-secondary" onclick="goToStep('demo_choice')">← Back to Demo</button>
-            <button class="btn btn-primary" onclick="goToStep('inst_type')">
-              Select Institution Type →
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    /* =====================================================================
-       STAGE 4: SELECT INSTITUTION TYPE (School, Institute, College)
+       STAGE 3: SELECT INSTITUTION TYPE (School, Institute, College)
        ===================================================================== */
     function renderInstitutionTypeScreen() {
       const types = [
@@ -3562,7 +3514,7 @@
           </div>
 
           <div class="card-footer">
-            <button class="btn btn-secondary" onclick="goToStep(journeyState.entryPath === 'trial' ? 'landing' : 'free_access')">← Back</button>
+            <button class="btn btn-secondary" onclick="goToStep(journeyState.entryPath === 'trial' ? 'landing' : 'demo_choice')">← Back</button>
             <button class="btn btn-primary" onclick="goToStep('inst_details')">
               Continue to Details →
             </button>
@@ -5716,7 +5668,7 @@
                 </div>
               ` : ''}
 
-              <!-- Create Account Button / Post-Creation Actions -->
+              <!-- Create Account Button / Post-Creation Confirmation -->
               ${!journeyState.isAccountCreated ? `
                 <button 
                   class="btn btn-success" 
@@ -5727,34 +5679,14 @@
                   Create Superadmin Account ✓
                 </button>
               ` : `
-                <div id="accountCreatedActionsBox" style="background: #ecfdf5; border: 1.5px solid #a7f3d0; border-radius: 10px; padding: 14px 18px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                <div id="accountCreatedActionsBox" style="background: #ecfdf5; border: 1.5px solid #a7f3d0; border-radius: 10px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
                   <div>
                     <div style="font-size: 0.78rem; font-weight: 800; color: #047857; text-transform: uppercase;">✅ Account Created Successfully</div>
                     <div style="font-size: 0.85rem; color: #0f172a; margin-top: 2px;">
                       Superadmin <strong>${escapeHtml(emailVal || 'admin@' + tenantDomain)}</strong> is active on <span style="font-family:monospace;color:#ea580c;">https://${tenantDomain}</span>
                     </div>
                   </div>
-                </div>
-
-                <!-- Completion Banner: 2 Buttons appear after account creation -->
-                <div style="background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border: 2px solid #fdba74; border-radius: var(--radius-md); padding: 22px; box-shadow: var(--shadow-md);">
-                  <div style="display: inline-flex; align-items: center; gap: 6px; background: #ffffff; color: #c2410c; border: 1.5px solid #fdba74; padding: 3px 12px; border-radius: 20px; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px;">
-                    ✨ Account Ready — Next Steps
-                  </div>
-                  <h4 style="font-size: 1.15rem; font-weight: 800; color: #9a3412; margin-bottom: 6px;">
-                    Onboarding Pipeline Complete — Implementation Feedback Required
-                  </h4>
-                  <p style="font-size: 0.84rem; color: #57534e; line-height: 1.45; margin-bottom: 16px;">
-                    The entire customer journey is active. As per Managing Director instructions, please submit your suggestions on how to implement correctly and independently without requiring assistance.
-                  </p>
-                  <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                    <button class="btn btn-primary" onclick="openReportModal()" style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); font-weight: 800; font-size: 0.92rem; padding: 12px 22px; border-radius: 10px; box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35); border: none; cursor: pointer;">
-                      📋 Submit Implementation Report
-                    </button>
-                    <button class="btn btn-secondary" onclick="handleLaunchPortal()" style="background: #ffffff; border: 1.5px solid #fed7aa; color: #9a3412; font-weight: 700; padding: 12px 18px; border-radius: 10px; cursor: pointer;">
-                      Launch Live Portal 🚀
-                    </button>
-                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="openAccountCompleteModal()">✨ Open Next Steps</button>
                 </div>
               `}
             </div>
@@ -5812,8 +5744,64 @@
       journeyState.isAccountCreated = true;
       trackJourneyEvent('account_created', 'account_created', { accountEmail: journeyState.accountEmail });
       renderCurrentScreen();
-      const box = document.getElementById('accountCreatedActionsBox');
-      if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      openAccountCompleteModal();
+    }
+
+    function openAccountCompleteModal() {
+      const container = document.getElementById('academicModalContainer');
+      if (!container) return;
+      const slug = (journeyState.institutionName || '').toLowerCase().replace(/[^a-z0-9]/g, '') || 'campus';
+      const tenantDomain = slug + '.vaps.smartcampus.io';
+      const emailVal = journeyState.accountEmail || journeyState.contactEmail || ('admin@' + tenantDomain);
+
+      container.innerHTML = `
+        <div class="modal-overlay" style="display: flex; z-index: 9999;" onclick="if(event.target === this) closeAccountCompleteModal()">
+          <div class="modal-dialog" style="max-width: 620px; border-radius: 16px; overflow: hidden; border: 2px solid #fdba74; background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);" onclick="event.stopPropagation()">
+            <div style="padding: 24px 26px; position: relative;">
+              <button type="button" onclick="closeAccountCompleteModal()" title="Close" style="position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid #fed7aa; background: #ffffff; color: #9a3412; font-weight: 800; cursor: pointer;">✕</button>
+
+              <div style="display: inline-flex; align-items: center; gap: 6px; background: #ffffff; color: #c2410c; border: 1.5px solid #fdba74; padding: 4px 12px; border-radius: 20px; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; margin-bottom: 10px;">
+                ✨ Process Completed (10 / 10 Steps)
+              </div>
+
+              <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.82rem; color: #047857;">
+                <strong>✅ Account Created Successfully:</strong> Superadmin <strong>${escapeHtml(emailVal)}</strong> is active on <span style="font-family:monospace;">https://${tenantDomain}</span>
+              </div>
+
+              <h3 style="font-size: 1.25rem; font-weight: 900; color: #9a3412; margin: 0 0 8px 0;">
+                Onboarding Pipeline Complete — Implementation Feedback Required
+              </h3>
+              <p style="font-size: 0.86rem; color: #57534e; line-height: 1.5; margin: 0 0 20px 0;">
+                The entire customer journey is active. As per Managing Director instructions, please submit your suggestions on how to implement correctly and independently without requiring assistance.
+              </p>
+
+              <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  onclick="closeAccountCompleteModal(); openReportModal();"
+                  style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); font-weight: 800; font-size: 0.94rem; padding: 12px 22px; border-radius: 10px; box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35); border: none; cursor: pointer;"
+                >
+                  📋 Submit Implementation Report
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  onclick="handleLaunchPortal()"
+                  style="background: #ffffff; border: 1.5px solid #fed7aa; color: #9a3412; font-weight: 800; font-size: 0.94rem; padding: 12px 20px; border-radius: 10px; cursor: pointer;"
+                >
+                  Launch Live Portal 🚀
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function closeAccountCompleteModal() {
+      const container = document.getElementById('academicModalContainer');
+      if (container) container.innerHTML = '';
     }
 
     function togglePasswordVisibility(inputId, btn) {
@@ -5860,29 +5848,18 @@
       demo_choice: {
         code: '02',
         category: 'pre-sales',
-        stageLabel: 'Pre-Sales • 02/15',
+        stageLabel: 'Pre-Sales • 02/10',
         title: 'Demos & Live Booking',
-        greeting: () => `Need help booking a 15-min call or unlocking your sandbox after previewing? Ask below.`,
+        greeting: () => `Need help booking a live demo call or continuing to campus setup? Ask below.`,
         suggestions: [
           'Book 15-min call?',
-          'Unlock Free Trial?'
-        ]
-      },
-      free_access: {
-        code: '03',
-        category: 'pre-sales',
-        stageLabel: 'Pre-Sales • 03/15',
-        title: 'Sandbox Access',
-        greeting: () => `Ask about sandbox duration, card requirements, or what changes by campus type next.`,
-        suggestions: [
-          'Credit card needed?',
           'School vs College?'
         ]
       },
       inst_type: {
-        code: '04',
+        code: '03',
         category: 'setup',
-        stageLabel: 'Setup • 04/15',
+        stageLabel: 'Setup • 03/10',
         title: 'Institution Type',
         greeting: () => `Unsure which classification fits your grading/term structure? Tap a topic above or ask here.`,
         suggestions: [
@@ -5891,9 +5868,9 @@
         ]
       },
       inst_details: {
-        code: '05',
+        code: '04',
         category: 'setup',
-        stageLabel: 'Setup • 05/15',
+        stageLabel: 'Setup • 04/10',
         title: 'Campus Profile',
         greeting: () => `Click any input field on the left to see its required format and how it affects billing.`,
         suggestions: [
@@ -5902,9 +5879,9 @@
         ]
       },
       addons: {
-        code: '06',
+        code: '05',
         category: 'setup',
-        stageLabel: 'Setup • 06/13',
+        stageLabel: 'Setup • 05/10',
         title: 'Modules & Add-ons',
         greeting: () => `Ask how any optional add-on works or whether add-ons change your plan tier pricing.`,
         suggestions: [
@@ -5913,9 +5890,9 @@
         ]
       },
       plan_select: {
-        code: '07',
+        code: '06',
         category: 'setup',
-        stageLabel: 'Setup • 07/13',
+        stageLabel: 'Setup • 06/10',
         title: 'Plans, Cycle & Currency',
         greeting: () => `Ask how beyond-limit student overages, 20% Annual savings, or currency conversions work.`,
         suggestions: [
@@ -5925,9 +5902,9 @@
         ]
       },
       proposal: {
-        code: '08',
+        code: '07',
         category: 'commercial',
-        stageLabel: 'Commercial • 08/13',
+        stageLabel: 'Commercial • 07/10',
         title: 'Commercial Proposal',
         greeting: () => `Ask about overage seat math, zero-cost add-on lines, or updating your currency/cycle.`,
         suggestions: [
@@ -5936,9 +5913,9 @@
         ]
       },
       mou_sign: {
-        code: '09',
+        code: '08',
         category: 'commercial',
-        stageLabel: 'Commercial • 09/13',
+        stageLabel: 'Commercial • 08/10',
         title: 'Digital MOU',
         greeting: () => `Questions about SLA terms, FERPA/GDPR ownership, or resetting the signature pad? Ask below.`,
         suggestions: [
@@ -5947,9 +5924,9 @@
         ]
       },
       invoice: {
-        code: '10',
+        code: '09',
         category: 'commercial',
-        stageLabel: 'Commercial • 10/13',
+        stageLabel: 'Commercial • 09/10',
         title: 'Tax Invoice',
         greeting: () => `Ask about the 5% EdTech tax calculation or provisioning your cloud subdomain next.`,
         suggestions: [
@@ -5958,9 +5935,9 @@
         ]
       },
       account_created: {
-        code: '11',
+        code: '10',
         category: 'setup',
-        stageLabel: 'Final Step • 11/11',
+        stageLabel: 'Final Step • 10/10',
         title: 'Superadmin Account',
         greeting: () => `Click any credential field for password rules, or ask about 2FA OTP security and subdomain naming.`,
         suggestions: [
@@ -6219,7 +6196,7 @@
       // 1. Live Demo & Consultation Scheduling (Zero third-party brand mentions)
       if (/\b(demo|arcade|book|schedule|consultation|15\s*min|meeting|video|walkthrough|unlock)\b/.test(q)) {
         return `
-          <div><strong>Demos & Trial Unlock:</strong> Pick a date/time on the embedded scheduler to receive a Google Meet invite, or switch tabs to run interactive Arcade walkthroughs. Click <strong>Free Account Access</strong> anytime to enter setup with key <code>EDU-TRIAL-992-AUTH-ACTIVE</code> (no credit card needed).</div>
+          <div><strong>Demos & Consultation:</strong> Pick a date/time on the embedded scheduler or submit the 12-field Demo Request form for an instant <code>ER-xxxxx</code> reference, or switch to guided walkthroughs. Click <strong>Select Institution Type</strong> anytime to begin campus setup (no credit card needed).</div>
           ${currentScreen !== 'demo_choice' ? `<div class="help-inline-actions"><button type="button" class="help-inline-btn" onclick="goToStep('demo_choice')">Open Demo Options →</button></div>` : ''}
         `;
       }

@@ -7,7 +7,6 @@
 const STEP_LABELS = {
   landing:         'Landing Website',
   demo_choice:     'Demo / Trial Choice',
-  free_access:     'Free Account Access',
   inst_type:       'Institution Type',
   inst_details:    'Institution Details',
   addons:          'Add-ons Selection',
@@ -43,7 +42,7 @@ const ADDON_NAMES = {
 function stepRank(stepId) {
   const normalized = (stepId === 'add_class' || stepId === 'add_subject' || stepId === 'import_data')
     ? 'account_created'
-    : (stepId === 'config' ? 'addons' : stepId);
+    : (stepId === 'config' ? 'addons' : (stepId === 'free_access' ? 'demo_choice' : stepId));
   const idx = STEP_ORDER.indexOf(normalized);
   return idx === -1 ? -1 : idx;
 }
@@ -211,7 +210,7 @@ function applyTelemetryEvent(existing, payload, ip, nowIso) {
     pushUnique(sess.demoModulesViewed, eventMeta.moduleId);
     pushUnique(sess.modulesExplored, eventMeta.moduleId);
   }
-  if (resolvedEvent === 'demo_completed' || (stepId === 'free_access' && sess.steps.includes('demo_choice'))) {
+  if (resolvedEvent === 'demo_completed' || ((stepId === 'free_access' || stepId === 'inst_type') && sess.steps.includes('demo_choice'))) {
     if (!m.demoCompletedAt) m.demoCompletedAt = nowIso;
   }
   if (
@@ -684,7 +683,7 @@ function computeCrmAnalytics(rawLogs, range = 'all') {
     const visitedSet = new Set(l.steps || []);
     const fRank = stepRank(l.furthestStep);
     STEP_ORDER.forEach((stepId, idx) => {
-      if (visitedSet.has(stepId) || (fRank >= idx && idx >= 3 && stepId !== 'demo_choice' && stepId !== 'free_access')) {
+      if (visitedSet.has(stepId) || (fRank >= idx && idx >= 2 && stepId !== 'demo_choice')) {
         funnelCounts[stepId] += 1;
       }
     });

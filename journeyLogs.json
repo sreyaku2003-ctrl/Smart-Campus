@@ -2920,5 +2920,100 @@
     "isAccountCreated": true,
     "paymentCompleted": false,
     "signedSignatureData": null
+  },
+  {
+    "sessionId": "sess_1798607656733_j0mbzt",
+    "visitorId": "vis_1796455339079_dthold",
+    "visitNumber": 4,
+    "isReturning": true,
+    "viewCount": 1,
+    "startedAt": "2026-12-30T05:14:16.761Z",
+    "lastSeen": "2026-12-30T05:14:18.563Z",
+    "ip": "127.0.0.1",
+    "source": {
+      "channel": "Direct",
+      "utmSource": "",
+      "utmMedium": "",
+      "utmCampaign": "",
+      "referrer": ""
+    },
+    "steps": [
+      "landing",
+      "account_created"
+    ],
+    "currentStep": "account_created",
+    "furthestStep": "account_created",
+    "events": [
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-30T05:14:16.761Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "account_created",
+        "meta": {},
+        "ts": "2026-12-30T05:14:18.563Z"
+      }
+    ],
+    "demoModulesViewed": [],
+    "modulesExplored": [],
+    "modulesConfigured": [],
+    "addonsExplored": [],
+    "plansCompared": [],
+    "cyclesCompared": [],
+    "currenciesCompared": [],
+    "competitorSignals": {
+      "count": 0,
+      "triggers": []
+    },
+    "milestones": {
+      "firstViewedAt": "2026-12-30T05:14:16.761Z",
+      "trialStartedAt": "2026-12-30T05:14:18.563Z",
+      "mouSignedAt": "2026-12-30T05:14:18.563Z",
+      "convertedAt": "2026-12-30T05:14:18.563Z"
+    },
+    "crm": {
+      "status": "New",
+      "owner": "",
+      "followUpDate": null,
+      "notes": [],
+      "updatedAt": null
+    },
+    "institutionName": null,
+    "institutionType": "School",
+    "studentStrength": null,
+    "contactEmail": null,
+    "contactPerson": null,
+    "contactPhone": null,
+    "academicYear": "2026 - 2027",
+    "demoType": "guided_video",
+    "guidedModule": "pre_admission",
+    "selectedPlan": null,
+    "billingCycle": "annual",
+    "currency": "INR",
+    "entryPath": "trial",
+    "addons": [],
+    "moduleConfigs": {},
+    "proposalNumber": "PROP-2026-6732",
+    "invoiceNumber": "INV-2026-6732",
+    "billingEstimate": null,
+    "signedAt": null,
+    "accountEmail": null,
+    "accountSubdomain": null,
+    "configuredModulesCount": 0,
+    "isSigned": false,
+    "isAccountCreated": false,
+    "paymentCompleted": false,
+    "signedSignatureData": null
   }
 ]
