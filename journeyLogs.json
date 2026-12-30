@@ -2926,9 +2926,9 @@
     "visitorId": "vis_1796455339079_dthold",
     "visitNumber": 4,
     "isReturning": true,
-    "viewCount": 1,
+    "viewCount": 2,
     "startedAt": "2026-12-30T05:14:16.761Z",
-    "lastSeen": "2026-12-30T05:14:18.563Z",
+    "lastSeen": "2026-12-30T06:19:09.035Z",
     "ip": "127.0.0.1",
     "source": {
       "channel": "Direct",
@@ -2939,9 +2939,13 @@
     },
     "steps": [
       "landing",
-      "account_created"
+      "account_created",
+      "demo_choice",
+      "inst_type",
+      "inst_details",
+      "plan_select"
     ],
-    "currentStep": "account_created",
+    "currentStep": "plan_select",
     "furthestStep": "account_created",
     "events": [
       {
@@ -2963,6 +2967,52 @@
         "stepId": "account_created",
         "meta": {},
         "ts": "2026-12-30T05:14:18.563Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-30T06:19:05.267Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "demo_choice",
+        "meta": {},
+        "ts": "2026-12-30T06:19:07.525Z"
+      },
+      {
+        "type": "demo_completed",
+        "stepId": "inst_type",
+        "meta": {
+          "fromStep": "demo_choice"
+        },
+        "ts": "2026-12-30T06:19:08.107Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-30T06:19:08.110Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-30T06:19:08.604Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "plan_select",
+        "meta": {},
+        "ts": "2026-12-30T06:19:09.035Z"
       }
     ],
     "demoModulesViewed": [],
@@ -2980,7 +3030,10 @@
       "firstViewedAt": "2026-12-30T05:14:16.761Z",
       "trialStartedAt": "2026-12-30T05:14:18.563Z",
       "mouSignedAt": "2026-12-30T05:14:18.563Z",
-      "convertedAt": "2026-12-30T05:14:18.563Z"
+      "convertedAt": "2026-12-30T05:14:18.563Z",
+      "demoStartedAt": "2026-12-30T06:19:07.525Z",
+      "demoCompletedAt": "2026-12-30T06:19:08.107Z",
+      "planViewedAt": "2026-12-30T06:19:09.035Z"
     },
     "crm": {
       "status": "New",
@@ -3004,8 +3057,8 @@
     "entryPath": "trial",
     "addons": [],
     "moduleConfigs": {},
-    "proposalNumber": "PROP-2026-6732",
-    "invoiceNumber": "INV-2026-6732",
+    "proposalNumber": "PROP-2026-5253",
+    "invoiceNumber": "INV-2026-5253",
     "billingEstimate": null,
     "signedAt": null,
     "accountEmail": null,
