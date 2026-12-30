@@ -11,14 +11,11 @@ const STEP_LABELS = {
   inst_type:       'Institution Type',
   inst_details:    'Institution Details',
   addons:          'Add-ons Selection',
-  config:          'Module Config',
   plan_select:     'Plan Selection',
   proposal:        'Proposal Generated',
   mou_sign:        'MOU Signing',
   invoice:         'Invoice Generated',
-  account_created: 'Account Created',
-  add_class:       'Class Setup',
-  import_data:     'Data Import'
+  account_created: 'Account Created'
 };
 
 const STEP_ORDER = Object.keys(STEP_LABELS);
@@ -44,7 +41,9 @@ const ADDON_NAMES = {
 };
 
 function stepRank(stepId) {
-  const normalized = stepId === 'add_subject' ? 'add_class' : stepId;
+  const normalized = (stepId === 'add_class' || stepId === 'add_subject' || stepId === 'import_data')
+    ? 'account_created'
+    : (stepId === 'config' ? 'addons' : stepId);
   const idx = STEP_ORDER.indexOf(normalized);
   return idx === -1 ? -1 : idx;
 }
@@ -284,13 +283,13 @@ function applyTelemetryEvent(existing, payload, ip, nowIso) {
     if (!m.convertedAt) m.convertedAt = nowIso;
   }
 
-  if (resolvedEvent === 'account_created' || sess.isAccountCreated || stepRank(stepId) >= stepRank('add_class')) {
+  if (resolvedEvent === 'account_created' || sess.isAccountCreated) {
     sess.isAccountCreated = true;
     if (!m.accountCreatedAt) m.accountCreatedAt = nowIso;
     if (!m.convertedAt) m.convertedAt = nowIso;
   }
 
-  if (resolvedEvent === 'classes_configured' || (Number(sess.classesCount) > 0) || stepRank(stepId) >= stepRank('import_data')) {
+  if (resolvedEvent === 'classes_configured' || (Number(sess.classesCount) > 0)) {
     if (!m.classesConfiguredAt) m.classesConfiguredAt = nowIso;
   }
 
@@ -354,8 +353,8 @@ function enrichLead(raw) {
   const mouSigned = Boolean(m.mouSignedAt || s.isSigned || steps.includes('invoice') || furthestRank >= stepRank('invoice'));
   const invoiceGenerated = Boolean(m.invoiceAt || steps.includes('invoice') || furthestRank >= stepRank('invoice'));
   const paymentCompleted = Boolean(m.paymentCompletedAt || s.paymentCompleted);
-  const accountCreated = Boolean(m.accountCreatedAt || s.isAccountCreated || steps.includes('add_class') || furthestRank >= stepRank('add_class'));
-  const classSetupCompleted = Boolean(m.classesConfiguredAt || (Number(s.classesCount) > 0) || steps.includes('import_data') || furthestRank >= stepRank('import_data'));
+  const accountCreated = Boolean(m.accountCreatedAt || s.isAccountCreated || steps.includes('add_class') || steps.includes('add_subject') || steps.includes('import_data'));
+  const classSetupCompleted = Boolean(m.classesConfiguredAt || (Number(s.classesCount) > 0));
   const dataImportCompleted = Boolean(m.dataImportCompletedAt || (Number(s.importedStudentsCount) > 0));
   const trialCompleted = Boolean(freeTrialStarted && (accountCreated || dataImportCompleted));
   const pricingViewed = Boolean(planViewed || proposalGenerated || invoiceGenerated);
@@ -410,7 +409,7 @@ function enrichLead(raw) {
   const isClosed = statusVal === 'Won' || statusVal === 'Lost';
   const followUpRequired = !isClosed && (
     statusVal === 'Follow-up Required' ||
-    ((hasContactInfo || hasInstName || intentLevel !== 'Low') && !dataImportCompleted)
+    ((hasContactInfo || hasInstName || intentLevel !== 'Low') && !accountCreated && !dataImportCompleted)
   );
 
   // Competitor comparison signals
@@ -438,7 +437,7 @@ function enrichLead(raw) {
     intentLevel,
     salesReadinessScore,
     followUpRequired,
-    dropOffStage: dataImportCompleted ? null : furthest,
+    dropOffStage: (accountCreated || dataImportCompleted) ? null : furthest,
     crm: {
       status: statusVal,
       owner: crm.owner || '',
@@ -500,8 +499,9 @@ function computeCrmAnalytics(rawLogs, range = 'all') {
   const countFlag = (key) => leads.filter(l => l.flags[key]).length;
 
   const dataImportCompleted = countFlag('dataImportCompleted');
+  const accountCreatedCount = countFlag('accountCreated');
   const setupCompletionRate = totalSessions > 0
-    ? Number(((dataImportCompleted / totalSessions) * 100).toFixed(1))
+    ? Number(((accountCreatedCount / totalSessions) * 100).toFixed(1))
     : 0;
 
   const productMetrics = {

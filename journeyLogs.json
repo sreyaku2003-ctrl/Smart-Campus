@@ -2081,9 +2081,9 @@
     "visitorId": "vis_1796454615240_tx3im7",
     "visitNumber": 2,
     "isReturning": true,
-    "viewCount": 1,
+    "viewCount": 8,
     "startedAt": "2026-12-29T09:17:14.137Z",
-    "lastSeen": "2026-12-29T09:17:14.137Z",
+    "lastSeen": "2026-12-29T11:02:33.225Z",
     "ip": "172.16.10.26",
     "source": {
       "channel": "Direct",
@@ -2093,10 +2093,19 @@
       "referrer": ""
     },
     "steps": [
-      "landing"
+      "landing",
+      "import_data",
+      "add_class",
+      "account_created",
+      "demo_choice",
+      "free_access",
+      "inst_type",
+      "inst_details",
+      "addons",
+      "plan_select"
     ],
-    "currentStep": "landing",
-    "furthestStep": "landing",
+    "currentStep": "free_access",
+    "furthestStep": "account_created",
     "events": [
       {
         "type": "page_view",
@@ -2111,6 +2120,318 @@
           }
         },
         "ts": "2026-12-29T09:17:14.137Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-29T09:40:37.902Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "import_data",
+        "meta": {},
+        "ts": "2026-12-29T09:40:39.919Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-29T09:43:26.711Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "add_class",
+        "meta": {},
+        "ts": "2026-12-29T09:43:28.727Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "account_created",
+        "meta": {},
+        "ts": "2026-12-29T09:43:31.153Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "add_class",
+        "meta": {},
+        "ts": "2026-12-29T09:43:32.817Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "account_created",
+        "meta": {},
+        "ts": "2026-12-29T09:43:43.269Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-29T10:15:21.623Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-29T10:15:22.869Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-29T10:15:23.818Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "demo_choice",
+        "meta": {},
+        "ts": "2026-12-29T10:15:24.553Z"
+      },
+      {
+        "type": "demo_completed",
+        "stepId": "free_access",
+        "meta": {
+          "fromStep": "demo_choice"
+        },
+        "ts": "2026-12-29T10:15:26.647Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "free_access",
+        "meta": {},
+        "ts": "2026-12-29T10:15:26.650Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-29T10:15:28.103Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-29T10:15:29.664Z"
+      },
+      {
+        "type": "inst_details_completed",
+        "stepId": "inst_details",
+        "meta": {
+          "externalSyncOk": false,
+          "externalStatus": 401,
+          "institutionId": null
+        },
+        "ts": "2026-12-29T10:15:38.425Z"
+      },
+      {
+        "type": "inst_details_completed",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-29T10:15:42.687Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-29T10:15:42.689Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-29T10:15:47.403Z"
+      },
+      {
+        "type": "trial_started",
+        "stepId": "inst_type",
+        "meta": {
+          "entryPath": "trial"
+        },
+        "ts": "2026-12-29T10:15:48.744Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-29T10:15:48.746Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-29T10:15:50.538Z"
+      },
+      {
+        "type": "inst_details_completed",
+        "stepId": "inst_details",
+        "meta": {
+          "externalSyncOk": false,
+          "externalStatus": 401,
+          "institutionId": null
+        },
+        "ts": "2026-12-29T10:15:54.438Z"
+      },
+      {
+        "type": "inst_details_completed",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-29T10:16:24.633Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-29T10:16:24.635Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "plan_select",
+        "meta": {},
+        "ts": "2026-12-29T10:16:26.209Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "account_created",
+        "meta": {},
+        "ts": "2026-12-29T10:16:28.784Z"
+      },
+      {
+        "type": "account_created",
+        "stepId": "account_created",
+        "meta": {
+          "accountEmail": "lokesh@gmail.com"
+        },
+        "ts": "2026-12-29T10:16:35.857Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-29T11:01:17.968Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "demo_choice",
+        "meta": {},
+        "ts": "2026-12-29T11:01:42.842Z"
+      },
+      {
+        "type": "demo_completed",
+        "stepId": "free_access",
+        "meta": {
+          "fromStep": "demo_choice"
+        },
+        "ts": "2026-12-29T11:01:45.672Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "free_access",
+        "meta": {},
+        "ts": "2026-12-29T11:01:45.676Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-29T11:02:02.090Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-29T11:02:04.602Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-29T11:02:07.569Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "landing",
+        "meta": {},
+        "ts": "2026-12-29T11:02:14.538Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "demo_choice",
+        "meta": {},
+        "ts": "2026-12-29T11:02:15.401Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "landing",
+        "meta": {},
+        "ts": "2026-12-29T11:02:16.360Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "account_created",
+        "meta": {},
+        "ts": "2026-12-29T11:02:24.642Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "free_access",
+        "meta": {},
+        "ts": "2026-12-29T11:02:33.225Z"
       }
     ],
     "demoModulesViewed": [],
@@ -2125,7 +2446,17 @@
       "triggers": []
     },
     "milestones": {
-      "firstViewedAt": "2026-12-29T09:17:14.137Z"
+      "firstViewedAt": "2026-12-29T09:17:14.137Z",
+      "trialStartedAt": "2026-12-29T09:40:39.919Z",
+      "mouSignedAt": "2026-12-29T09:40:39.919Z",
+      "convertedAt": "2026-12-29T09:40:39.919Z",
+      "accountCreatedAt": "2026-12-29T09:40:39.919Z",
+      "classesConfiguredAt": "2026-12-29T09:40:39.919Z",
+      "subjectsConfiguredAt": "2026-12-29T09:40:39.919Z",
+      "demoStartedAt": "2026-12-29T10:15:24.553Z",
+      "demoCompletedAt": "2026-12-29T10:15:26.647Z",
+      "detailsCompletedAt": "2026-12-29T10:15:38.425Z",
+      "planViewedAt": "2026-12-29T10:16:26.209Z"
     },
     "crm": {
       "status": "New",
@@ -2149,8 +2480,8 @@
     "entryPath": "trial",
     "addons": [],
     "moduleConfigs": {},
-    "proposalNumber": "PROP-2026-4088",
-    "invoiceNumber": "INV-2026-4088",
+    "proposalNumber": "PROP-2026-7955",
+    "invoiceNumber": "INV-2026-7955",
     "billingEstimate": null,
     "signedAt": null,
     "accountEmail": null,
@@ -2171,9 +2502,9 @@
     "visitorId": "vis_1796455339079_dthold",
     "visitNumber": 3,
     "isReturning": true,
-    "viewCount": 1,
+    "viewCount": 6,
     "startedAt": "2026-12-29T09:17:21.442Z",
-    "lastSeen": "2026-12-29T09:25:39.718Z",
+    "lastSeen": "2026-12-29T10:02:25.848Z",
     "ip": "127.0.0.1",
     "source": {
       "channel": "Direct",
@@ -2191,7 +2522,12 @@
       "add_class",
       "add_subject",
       "import_data",
-      "inst_details"
+      "inst_details",
+      "config",
+      "inst_type",
+      "demo_choice",
+      "free_access",
+      "addons"
     ],
     "currentStep": "account_created",
     "furthestStep": "import_data",
@@ -2287,6 +2623,229 @@
         "stepId": "account_created",
         "meta": {},
         "ts": "2026-12-29T09:25:39.718Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "config",
+        "meta": {},
+        "ts": "2026-12-29T09:28:57.534Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-29T09:45:10.256Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "add_class",
+        "meta": {},
+        "ts": "2026-12-29T09:45:12.671Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "account_created",
+        "meta": {},
+        "ts": "2026-12-29T09:45:14.110Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "add_class",
+        "meta": {},
+        "ts": "2026-12-29T09:45:16.726Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-29T09:46:44.847Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-29T09:46:46.366Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-29T09:54:06.171Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "account_created",
+        "meta": {},
+        "ts": "2026-12-29T09:54:07.174Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "landing",
+        "meta": {},
+        "ts": "2026-12-29T09:58:00.999Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "demo_choice",
+        "meta": {},
+        "ts": "2026-12-29T09:58:01.494Z"
+      },
+      {
+        "type": "demo_completed",
+        "stepId": "free_access",
+        "meta": {
+          "fromStep": "demo_choice"
+        },
+        "ts": "2026-12-29T09:58:02.703Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "free_access",
+        "meta": {},
+        "ts": "2026-12-29T09:58:02.712Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-29T09:58:03.102Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-29T09:58:03.758Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-29T09:58:04.735Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "account_created",
+        "meta": {},
+        "ts": "2026-12-29T09:58:07.030Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-29T10:00:21.617Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-29T10:00:22.408Z"
+      },
+      {
+        "type": "page_view",
+        "stepId": "landing",
+        "meta": {
+          "source": {
+            "channel": "Direct",
+            "utmSource": "",
+            "utmMedium": "",
+            "utmCampaign": "",
+            "referrer": ""
+          }
+        },
+        "ts": "2026-12-29T10:00:23.121Z"
+      },
+      {
+        "type": "trial_started",
+        "stepId": "inst_type",
+        "meta": {
+          "entryPath": "trial"
+        },
+        "ts": "2026-12-29T10:00:26.344Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_type",
+        "meta": {},
+        "ts": "2026-12-29T10:00:26.346Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "inst_details",
+        "meta": {},
+        "ts": "2026-12-29T10:00:27.692Z"
+      },
+      {
+        "type": "inst_details_completed",
+        "stepId": "inst_details",
+        "meta": {
+          "externalSyncOk": false,
+          "externalStatus": null
+        },
+        "ts": "2026-12-29T10:01:10.869Z"
+      },
+      {
+        "type": "inst_details_completed",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-29T10:01:10.874Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "addons",
+        "meta": {},
+        "ts": "2026-12-29T10:01:10.876Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "plan_select",
+        "meta": {},
+        "ts": "2026-12-29T10:01:13.230Z"
+      },
+      {
+        "type": "step_view",
+        "stepId": "account_created",
+        "meta": {},
+        "ts": "2026-12-29T10:01:17.246Z"
+      },
+      {
+        "type": "account_created",
+        "stepId": "account_created",
+        "meta": {
+          "accountEmail": "lokeshh@gmail.com"
+        },
+        "ts": "2026-12-29T10:02:25.848Z"
       }
     ],
     "demoModulesViewed": [],
@@ -2311,7 +2870,11 @@
       "invoiceAt": "2026-12-29T09:17:28.462Z",
       "accountCreatedAt": "2026-12-29T09:17:29.605Z",
       "classesConfiguredAt": "2026-12-29T09:19:04.325Z",
-      "subjectsConfiguredAt": "2026-12-29T09:19:06.406Z"
+      "subjectsConfiguredAt": "2026-12-29T09:19:06.406Z",
+      "configCompletedAt": "2026-12-29T09:45:12.671Z",
+      "demoStartedAt": "2026-12-29T09:58:01.494Z",
+      "demoCompletedAt": "2026-12-29T09:58:02.703Z",
+      "detailsCompletedAt": "2026-12-29T10:01:10.869Z"
     },
     "crm": {
       "status": "New",
@@ -2320,12 +2883,12 @@
       "notes": [],
       "updatedAt": null
     },
-    "institutionName": null,
+    "institutionName": "lokesh",
     "institutionType": "School",
-    "studentStrength": null,
-    "contactEmail": null,
-    "contactPerson": null,
-    "contactPhone": null,
+    "studentStrength": 250,
+    "contactEmail": "lokeshh@gmail.com",
+    "contactPerson": "lokesh",
+    "contactPhone": "7878954565",
     "academicYear": "2026 - 2027",
     "demoType": "guided_video",
     "guidedModule": "pre_admission",
@@ -2335,8 +2898,8 @@
     "entryPath": "trial",
     "addons": [],
     "moduleConfigs": {},
-    "proposalNumber": "PROP-2026-1437",
-    "invoiceNumber": "INV-2026-1437",
+    "proposalNumber": "PROP-2026-3118",
+    "invoiceNumber": "INV-2026-3118",
     "billingEstimate": {
       "periodSubtotal": 0,
       "tax": 0,
@@ -2345,8 +2908,8 @@
       "billingCycle": "annual"
     },
     "signedAt": null,
-    "accountEmail": null,
-    "accountSubdomain": null,
+    "accountEmail": "lokeshh@gmail.com",
+    "accountSubdomain": "https://lokesh.vaps.smartcampus.io",
     "classesList": [],
     "classesCount": 0,
     "subjectsList": [],
@@ -2354,7 +2917,7 @@
     "importedStudentsCount": 0,
     "configuredModulesCount": 0,
     "isSigned": false,
-    "isAccountCreated": false,
+    "isAccountCreated": true,
     "paymentCompleted": false,
     "signedSignatureData": null
   }

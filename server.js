@@ -737,6 +737,64 @@ app.post('/api/demo-request', async (req, res) => {
   }
 });
 
+// ── POST /api/institutions/sync — Forward Institution Details to Seamless API
+app.post('/api/institutions/sync', async (req, res) => {
+  const b = req.body || {};
+  const strOrNull = (val) => {
+    if (val === undefined || val === null) return 'Null';
+    const trimmed = String(val).trim();
+    return trimmed.length > 0 ? trimmed : 'Null';
+  };
+
+  const payload = {
+    institutionCode: strOrNull(b.institutionCode),
+    institutionName: strOrNull(b.institutionName),
+    boardCode: strOrNull(b.boardCode),
+    address: strOrNull(b.address),
+    phone: strOrNull(b.phone),
+    email: strOrNull(b.email),
+    logoText: strOrNull(b.logoText),
+    isActive: typeof b.isActive === 'boolean' ? b.isActive : true
+  };
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30000);
+    const extRes = await fetch('https://vaps-seamless-api.onrender.com/api/v1/dynamic-templates/institutions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+
+    const text = await extRes.text();
+    let data = null;
+    try { data = JSON.parse(text); } catch (_) { data = { raw: text }; }
+
+    if (!extRes.ok) {
+      console.warn(`[Institutions Sync] HTTP ${extRes.status} for "${payload.institutionName}":`, text.slice(0, 300));
+    } else {
+      console.log(`[Institutions Sync] HTTP ${extRes.status} for "${payload.institutionName}"`);
+    }
+    return res.status(extRes.status).json({
+      success: extRes.ok,
+      status: extRes.status,
+      sentPayload: payload,
+      response: data
+    });
+  } catch (err) {
+    console.error('[Institutions Sync] Error:', err && err.message);
+    return res.status(502).json({
+      success: false,
+      error: (err && err.name === 'AbortError')
+        ? 'Seamless Institutions API timed out after 30s.'
+        : ((err && err.message) || 'Failed to reach Seamless Institutions API'),
+      sentPayload: payload
+    });
+  }
+});
+
 // ── POST /api/vms/leads — Direct VMS Lead Creation API Endpoint ──────────────
 app.post('/api/vms/leads', async (req, res) => {
   const cfg = loadConfig();

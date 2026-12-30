@@ -1889,10 +1889,6 @@
             style="background: var(--color-setup-bg); border: 1px solid var(--color-setup-border); color: var(--color-setup-text); padding: 6px 20px; border-radius: 6px; font-weight: 600;">
             Add-ons needed? (Transport, Hostel)</div>
           <div>↓</div>
-          <div
-            style="background: var(--color-setup-bg); border: 1px solid var(--color-setup-border); color: var(--color-setup-text); padding: 6px 20px; border-radius: 6px; font-weight: 600;">
-            Configuration (Module Calibration)</div>
-          <div>↓</div>
 
           <!-- Subscription Plans (4 Tiers) -->
           <div style="border: 2px dashed #fdba74; border-radius: 10px; padding: 12px; background: #fff7ed; width: 92%;">
@@ -1933,18 +1929,10 @@
             Invoice generation</div>
           <div>↓</div>
 
-          <!-- Go Live & Academic Hierarchy Setup -->
+          <!-- Go Live & Account Setup -->
           <div
             style="background: var(--color-setup-bg); border: 1px solid var(--color-setup-border); color: var(--color-setup-text); padding: 6px 20px; border-radius: 6px; font-weight: 600;">
             Account created (Email & Password)</div>
-          <div>↓</div>
-          <div
-            style="background: var(--color-setup-bg); border: 1px solid var(--color-setup-border); color: var(--color-setup-text); padding: 6px 20px; border-radius: 6px; font-weight: 600;">
-            Add Class (Excel & Type)</div>
-          <div>↓</div>
-          <div
-            style="background: var(--color-setup-bg); border: 1px solid var(--color-setup-border); color: var(--color-setup-text); padding: 6px 20px; border-radius: 6px; font-weight: 600;">
-            Import student data (Actual records)</div>
         </div>
       </div>
     </div>
@@ -2021,14 +2009,11 @@
       { id: 'inst_type', label: 'Select institution type', subtitle: 'School, Institute, College', category: 'setup', code: '04' },
       { id: 'inst_details', label: 'Institution details', subtitle: 'Name, strength, contact, year', category: 'setup', code: '05' },
       { id: 'addons', label: 'Add-ons needed?', subtitle: 'Transport, Hostel selection', category: 'setup', code: '06' },
-      { id: 'config', label: 'Configuration', subtitle: 'Module & academic preferences', category: 'setup', code: '07' },
-      { id: 'plan_select', label: 'Plan & Trial Selection', subtitle: 'Basic, Pro, Royal & Free Trial', category: 'setup', code: '08' },
-      { id: 'proposal', label: 'Proposal generated', subtitle: 'Commercial quotation & terms', category: 'commercial', code: '09' },
-      { id: 'mou_sign', label: 'MOU signing', subtitle: 'Digital signature & agreement', category: 'commercial', code: '10' },
-      { id: 'invoice', label: 'Invoice generation', subtitle: 'Itemized billing & tax invoice', category: 'commercial', code: '11' },
-      { id: 'account_created', label: 'Account created', subtitle: 'Email, password & superadmin setup', category: 'setup', code: '12' },
-      { id: 'add_class', label: 'Add Class', subtitle: 'Excel import & manual class entry', category: 'setup', code: '13' },
-      { id: 'import_data', label: 'Import student data', subtitle: 'Actual student records CSV', category: 'setup', code: '14' }
+      { id: 'plan_select', label: 'Plan & Trial Selection', subtitle: 'Basic, Pro, Royal & Free Trial', category: 'setup', code: '07' },
+      { id: 'proposal', label: 'Proposal generated', subtitle: 'Commercial quotation & terms', category: 'commercial', code: '08' },
+      { id: 'mou_sign', label: 'MOU signing', subtitle: 'Digital signature & agreement', category: 'commercial', code: '09' },
+      { id: 'invoice', label: 'Invoice generation', subtitle: 'Itemized billing & tax invoice', category: 'commercial', code: '10' },
+      { id: 'account_created', label: 'Account created', subtitle: 'Email, password & superadmin setup', category: 'setup', code: '11' }
     ];
 
     // Global Journey State
@@ -2192,10 +2177,7 @@
         accountEmail:           journeyState.accountEmail     || null,
         accountSubdomain,
         isAccountCreated:       !!journeyState.isAccountCreated,
-        paymentCompleted:       !!journeyState.paymentCompleted,
-        classesList:            Array.isArray(journeyState.classesList) ? journeyState.classesList : [],
-        classesCount:           Array.isArray(journeyState.classesList) ? journeyState.classesList.length : 0,
-        importedStudentsCount:  Number(journeyState.importedStudentsCount) || 0
+        paymentCompleted:       !!journeyState.paymentCompleted
       };
     }
 
@@ -2237,8 +2219,9 @@
       academicYear: '2026 - 2027',
       accountEmail: '',
       accountPassword: '',
+      accountConfirmPassword: '',
+      accountError: '',
       isAccountCreated: false,
-      classesList: [],
       addons: {
         transport: false,
         hostel: false,
@@ -2586,9 +2569,6 @@
         case 'addons':
           stage.innerHTML = renderAddonsScreen();
           break;
-        case 'config':
-          stage.innerHTML = renderConfigScreen();
-          break;
         case 'free_trial':
           journeyState.plan = 'trial';
           stage.innerHTML = renderPlanSelectScreen();
@@ -2608,12 +2588,6 @@
           break;
         case 'account_created':
           stage.innerHTML = renderAccountCreatedScreen();
-          break;
-        case 'add_class':
-          stage.innerHTML = renderAddClassScreen();
-          break;
-        case 'import_data':
-          stage.innerHTML = renderImportDataScreen();
           break;
         default:
           stage.innerHTML = renderLandingScreen();
@@ -3652,16 +3626,101 @@
                 <input type="tel" id="inputContactPhone" value="${journeyState.contactPhone}" oninput="journeyState.contactPhone = this.value" placeholder="e.g. +91 98765 43210">
               </div>
             </div>
+
+            ${journeyState.instSyncError ? `
+              <div id="instSyncErrorBox" style="margin-top: 18px; background: #fef2f2; border: 1.5px solid #fca5a5; color: #b91c1c; border-radius: 10px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.82rem;">
+                <div>
+                  <strong>⚠️ Institutions API Sync Failed:</strong> ${escapeHtml(journeyState.instSyncError)}
+                </div>
+                <div style="display: flex; gap: 8px;">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="journeyState.instSyncError = ''; goToStep('addons');">Continue Anyway →</button>
+                </div>
+              </div>
+            ` : ''}
           </div>
 
           <div class="card-footer">
-            <button class="btn btn-secondary" onclick="goToStep('inst_type')">← Back to Type</button>
-            <button class="btn btn-success" onclick="goToStep('addons')">
-              Next: Select Add-ons →
+            <button class="btn btn-secondary" onclick="journeyState.instSyncError = ''; goToStep('inst_type')">← Back to Type</button>
+            <button class="btn btn-success" id="instDetailsNextBtn" onclick="submitInstitutionDetailsAndNext()">
+              ${journeyState.instSyncError ? '🔄 Retry & Continue →' : 'Next: Select Add-ons →'}
             </button>
           </div>
         </div>
       `;
+    }
+
+    async function submitInstitutionDetailsAndNext() {
+      const instNameEl = document.getElementById('inputInstName');
+      const strengthEl = document.getElementById('inputStrength');
+      const yearEl = document.getElementById('selectYear');
+      const personEl = document.getElementById('inputContactPerson');
+      const emailEl = document.getElementById('inputContactEmail');
+      const phoneEl = document.getElementById('inputContactPhone');
+      const nextBtn = document.getElementById('instDetailsNextBtn');
+
+      if (instNameEl) journeyState.institutionName = instNameEl.value.trim();
+      if (strengthEl) journeyState.studentStrength = parseInt(strengthEl.value, 10) || 0;
+      if (yearEl) journeyState.academicYear = yearEl.value;
+      if (personEl) journeyState.contactPerson = personEl.value.trim();
+      if (emailEl) journeyState.contactEmail = emailEl.value.trim();
+      if (phoneEl) journeyState.contactPhone = phoneEl.value.trim();
+
+      const valOrNull = (v) => (v !== undefined && v !== null && String(v).trim() !== '') ? String(v).trim() : 'Null';
+      const payload = {
+        institutionCode: valOrNull(journeyState.institutionCode),
+        institutionName: valOrNull(journeyState.institutionName),
+        boardCode: valOrNull(journeyState.boardCode),
+        address: valOrNull(journeyState.demoRequest && journeyState.demoRequest.location),
+        phone: valOrNull(journeyState.contactPhone),
+        email: valOrNull(journeyState.contactEmail),
+        logoText: valOrNull(journeyState.logoText),
+        isActive: true
+      };
+
+      journeyState.instSyncError = '';
+      if (nextBtn) {
+        nextBtn.disabled = true;
+        nextBtn.textContent = '⏳ Saving Institution...';
+      }
+
+      try {
+        const resp = await fetch('/api/institutions/sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await resp.json().catch(() => null);
+        journeyState.externalInstitutionSync = result;
+
+        const isOk = Boolean(resp.ok && result && result.success);
+        trackJourneyEvent('inst_details', 'inst_details_completed', {
+          externalSyncOk: isOk,
+          externalStatus: (result && result.status) || resp.status,
+          institutionId: result && result.response && result.response.institutionId ? result.response.institutionId : null
+        });
+
+        if (isOk) {
+          goToStep('addons');
+          return;
+        }
+
+        const errDetail = (result && (result.error || (result.response && (result.response.message || result.response.title || result.response.raw))))
+          || `HTTP ${resp.status}`;
+        journeyState.instSyncError = String(errDetail).slice(0, 220);
+        renderCurrentScreen();
+      } catch (e) {
+        journeyState.instSyncError = (e && e.message) || 'Network error calling /api/institutions/sync';
+        trackJourneyEvent('inst_details', 'inst_details_completed', {
+          externalSyncOk: false,
+          externalStatus: null,
+          externalSyncError: journeyState.instSyncError
+        });
+        renderCurrentScreen();
+      } finally {
+        if (nextBtn) {
+          nextBtn.disabled = false;
+        }
+      }
     }
 
     /* =====================================================================
@@ -3859,8 +3918,8 @@
 
           <div class="card-footer">
             <button class="btn btn-secondary" onclick="goToStep('inst_details')">← Back to Details</button>
-            <button class="btn btn-success" onclick="goToStep('config')">
-              Proceed to Configuration (${activeCount} Add-on${activeCount === 1 ? '' : 's'}) →
+            <button class="btn btn-success" onclick="goToStep('plan_select')">
+              Proceed to Plan & Trial Selection (${activeCount} Add-on${activeCount === 1 ? '' : 's'}) →
             </button>
           </div>
         </div>
@@ -4717,7 +4776,7 @@
           </div>
 
           <div class="card-footer">
-            <button class="btn btn-secondary" onclick="goToStep('config')">← Back to Configuration</button>
+            <button class="btn btn-secondary" onclick="goToStep('addons')">← Back to Add-ons</button>
             <button class="btn btn-primary" onclick="goToStep('plan_select')">
               Select Production Plan (Basic / Pro / Royal) →
             </button>
@@ -5126,7 +5185,7 @@
           </div>
 
           <div class="card-footer" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-            <button class="btn btn-secondary" onclick="goToStep('config')">← Back to Configuration</button>
+            <button class="btn btn-secondary" onclick="goToStep('addons')">← Back to Add-ons</button>
 
             ${isTrialSelected ? `
               <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
@@ -5514,9 +5573,13 @@
        STAGE 13: ACCOUNT CREATED (Email, Password & Superadmin Setup)
        ===================================================================== */
     function renderAccountCreatedScreen() {
-      const tenantDomain = journeyState.institutionName.toLowerCase().replace(/[^a-z0-9]/g, '') + '.vaps.smartcampus.io';
+      const slug = (journeyState.institutionName || '').toLowerCase().replace(/[^a-z0-9]/g, '') || 'campus';
+      const tenantDomain = slug + '.vaps.smartcampus.io';
       const emailVal = journeyState.accountEmail || journeyState.contactEmail || '';
       const passwordVal = journeyState.accountPassword || '';
+      const confirmVal = journeyState.accountConfirmPassword !== undefined && journeyState.accountConfirmPassword !== ''
+        ? journeyState.accountConfirmPassword
+        : passwordVal;
 
       return `
         <div class="card" style="border-top: 4px solid var(--color-setup-accent);">
@@ -5617,7 +5680,8 @@
                     <input 
                       type="password" 
                       id="accountConfirmPasswordInput" 
-                      value="${passwordVal}" 
+                      value="${escapeHtml(confirmVal)}" 
+                      oninput="journeyState.accountConfirmPassword = this.value; journeyState.accountError = '';"
                       placeholder="e.g. VapsCampus@2026"
                       style="width: 100%; padding: 12px 42px 12px 14px; border: 1.5px solid #efe2d5; border-radius: 8px; font-size: 0.95rem; color: #0f172a; background: #fbf7f4;"
                     >
@@ -5646,23 +5710,70 @@
                 </div>
               </div>
 
-              <!-- Create Account Button -->
-              <button 
-                class="btn btn-success" 
-                style="width: 100%; padding: 14px; font-size: 1.05rem; font-weight: 800; border-radius: 8px; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 14px rgba(234, 88, 12, 0.25);"
-                onclick="handleCreateAccountAction()"
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
-                Create Account & Next: Add Class →
-              </button>
+              ${journeyState.accountError ? `
+                <div style="background: #fef2f2; border: 1.5px solid #fca5a5; color: #b91c1c; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-size: 0.82rem; font-weight: 700;">
+                  ⚠️ ${escapeHtml(journeyState.accountError)}
+                </div>
+              ` : ''}
+
+              <!-- Create Account Button / Post-Creation Actions -->
+              ${!journeyState.isAccountCreated ? `
+                <button 
+                  class="btn btn-success" 
+                  style="width: 100%; padding: 14px; font-size: 1.05rem; font-weight: 800; border-radius: 8px; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 14px rgba(234, 88, 12, 0.25);"
+                  onclick="handleCreateAccountAction()"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+                  Create Superadmin Account ✓
+                </button>
+              ` : `
+                <div id="accountCreatedActionsBox" style="background: #ecfdf5; border: 1.5px solid #a7f3d0; border-radius: 10px; padding: 14px 18px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                  <div>
+                    <div style="font-size: 0.78rem; font-weight: 800; color: #047857; text-transform: uppercase;">✅ Account Created Successfully</div>
+                    <div style="font-size: 0.85rem; color: #0f172a; margin-top: 2px;">
+                      Superadmin <strong>${escapeHtml(emailVal || 'admin@' + tenantDomain)}</strong> is active on <span style="font-family:monospace;color:#ea580c;">https://${tenantDomain}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Completion Banner: 2 Buttons appear after account creation -->
+                <div style="background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border: 2px solid #fdba74; border-radius: var(--radius-md); padding: 22px; box-shadow: var(--shadow-md);">
+                  <div style="display: inline-flex; align-items: center; gap: 6px; background: #ffffff; color: #c2410c; border: 1.5px solid #fdba74; padding: 3px 12px; border-radius: 20px; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px;">
+                    ✨ Account Ready — Next Steps
+                  </div>
+                  <h4 style="font-size: 1.15rem; font-weight: 800; color: #9a3412; margin-bottom: 6px;">
+                    Onboarding Pipeline Complete — Implementation Feedback Required
+                  </h4>
+                  <p style="font-size: 0.84rem; color: #57534e; line-height: 1.45; margin-bottom: 16px;">
+                    The entire customer journey is active. As per Managing Director instructions, please submit your suggestions on how to implement correctly and independently without requiring assistance.
+                  </p>
+                  <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <button class="btn btn-primary" onclick="openReportModal()" style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); font-weight: 800; font-size: 0.92rem; padding: 12px 22px; border-radius: 10px; box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35); border: none; cursor: pointer;">
+                      📋 Submit Implementation Report
+                    </button>
+                    <button class="btn btn-secondary" onclick="handleLaunchPortal()" style="background: #ffffff; border: 1.5px solid #fed7aa; color: #9a3412; font-weight: 700; padding: 12px 18px; border-radius: 10px; cursor: pointer;">
+                      Launch Live Portal 🚀
+                    </button>
+                  </div>
+                </div>
+              `}
             </div>
           </div>
 
           <div class="card-footer">
             <button class="btn btn-secondary" onclick="goToStep('invoice')">← Back to Invoice</button>
-            <button class="btn btn-success" onclick="handleCreateAccountAction()">
-              Create Account & Next: Add Class →
-            </button>
+            ${journeyState.isAccountCreated ? `
+              <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <button class="btn btn-secondary" onclick="openReportModal()">📋 Submit Implementation Report</button>
+                <button class="btn btn-primary" onclick="handleLaunchPortal()">
+                  Launch Live Portal 🚀
+                </button>
+              </div>
+            ` : `
+              <button class="btn btn-success" onclick="handleCreateAccountAction()">
+                Create Account →
+              </button>
+            `}
           </div>
         </div>
       `;
@@ -5671,16 +5782,38 @@
     function handleCreateAccountAction() {
       const emailInput = document.getElementById('accountEmailInput');
       const passInput = document.getElementById('accountPasswordInput');
+      const confirmInput = document.getElementById('accountConfirmPasswordInput');
 
-      if (emailInput && emailInput.value) {
-        journeyState.accountEmail = emailInput.value;
+      const email = emailInput ? emailInput.value.trim() : (journeyState.accountEmail || '').trim();
+      const pass = passInput ? passInput.value : (journeyState.accountPassword || '');
+      const confirmPass = confirmInput ? confirmInput.value : pass;
+
+      journeyState.accountEmail = email;
+      journeyState.accountPassword = pass;
+      journeyState.accountConfirmPassword = confirmPass;
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        journeyState.accountError = 'Please enter a valid Superadmin Email Address.';
+        renderCurrentScreen();
+        return;
       }
-      if (passInput && passInput.value) {
-        journeyState.accountPassword = passInput.value;
+      if (!pass) {
+        journeyState.accountError = 'Please create a password.';
+        renderCurrentScreen();
+        return;
       }
+      if (pass !== confirmPass) {
+        journeyState.accountError = 'Password and Confirm Password do not match.';
+        renderCurrentScreen();
+        return;
+      }
+
+      journeyState.accountError = '';
       journeyState.isAccountCreated = true;
       trackJourneyEvent('account_created', 'account_created', { accountEmail: journeyState.accountEmail });
-      goToStep('add_class');
+      renderCurrentScreen();
+      const box = document.getElementById('accountCreatedActionsBox');
+      if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     function togglePasswordVisibility(inputId, btn) {
@@ -5694,400 +5827,8 @@
         : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="3" r="3"></circle></svg>`;
     }
 
-    /* =====================================================================
-       STAGE 14: ADD CLASS (Excel Import + Sample Excel + Manual Type Option)
-       ===================================================================== */
-    function renderAddClassScreen() {
-      return `
-        <div class="card" style="border-top: 4px solid var(--color-setup-accent);">
-          <div class="card-header" style="background: var(--color-setup-bg);">
-            <div>
-              <span class="stage-pill setup">Academic Setup</span>
-              <h2 class="stage-title" style="margin-top: 6px;">Add Classes & Sections</h2>
-              <p class="lead-text">Define the grade levels, batches, and sections for ${journeyState.institutionName}.</p>
-            </div>
-            <div style="background: #ffedd5; color: #c2410c; font-size: 0.8rem; font-weight: 800; padding: 6px 14px; border-radius: 20px; border: 1px solid #fdba74; display: flex; align-items: center; gap: 6px;">
-              <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #f97316;"></span>
-              ${journeyState.classesList.length} Classes Configured
-            </div>
-          </div>
-
-          <div class="card-body">
-            <!-- 2 Primary Add Class Options (Cards) -->
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-              <!-- Option 1: Excel Import Card -->
-              <div style="border: 2px solid #fed7aa; border-radius: 12px; padding: 22px; background: #fff7ed; display: flex; flex-direction: column; justify-content: space-between;">
-                <div>
-                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
-                    <span style="background: #ffedd5; color: #c2410c; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; border: 1px solid #fdba74;">
-                      📊 Bulk Excel Import
-                    </span>
-                    <button class="btn btn-secondary btn-sm" onclick="downloadClassesSampleCSV()" style="font-size: 0.75rem; background: #ffffff; border-color: #fdba74; color: #c2410c;">
-                      📥 Download Sample Excel
-                    </button>
-                  </div>
-                  <h3 style="font-size: 1.15rem; font-weight: 800; color: #9a3412; margin: 0 0 6px 0;">Import Classes via Excel / CSV</h3>
-                  <p style="font-size: 0.8rem; color: #7c2d12; margin: 0 0 16px 0; line-height: 1.4;">
-                    Upload a class master sheet with Class Name, Section, Academic Stream, and Max Student Capacity.
-                  </p>
-
-                  <!-- Upload Dropzone Simulation -->
-                  <div 
-                    onclick="loadSampleClasses()"
-                    style="border: 2px dashed #fdba74; border-radius: 8px; background: #ffffff; padding: 18px; text-align: center; cursor: pointer; transition: all 0.2s;"
-                    onmouseover="this.style.borderColor = '#ea580c'"
-                    onmouseout="this.style.borderColor = '#fdba74'"
-                  >
-                    <div style="font-size: 1.8rem; margin-bottom: 4px;">📁</div>
-                    <div style="font-weight: 700; font-size: 0.88rem; color: #0f172a;">Click to Upload Classes Excel File</div>
-                    <div style="font-size: 0.75rem; color: #78716c; margin-top: 2px;">Supports .xlsx, .xls, and .csv formats</div>
-                  </div>
-                </div>
-
-                <div style="margin-top: 16px; display: flex; gap: 8px;">
-                  <button class="btn btn-success btn-sm" onclick="loadSampleClasses()" style="width: 100%;">
-                    ⚡ Quick-Load K-12 Sample Classes (10 Batches)
-                  </button>
-                </div>
-              </div>
-
-              <!-- Option 2: Manual Type Card / Modal Trigger -->
-              <div style="border: 2px solid #f3e2d2; border-radius: 12px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;">
-                <div>
-                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
-                    <span style="background: #fffaf5; color: #7c2d12; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; border: 1px solid #fed7aa;">
-                      ✍️ Type Manually
-                    </span>
-                    <button class="btn btn-secondary btn-sm" onclick="openAddClassModal()" style="font-size: 0.75rem;">
-                      Open in Popup ↗
-                    </button>
-                  </div>
-                  <h3 style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0 0 6px 0;">Type / Add Class Manually</h3>
-                  <p style="font-size: 0.8rem; color: #78716c; margin: 0 0 14px 0; line-height: 1.4;">
-                    Enter an individual class name, section, stream, and student seat capacity.
-                  </p>
-
-                  <!-- Inline Manual Entry Form -->
-                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
-                    <div>
-                      <label style="font-size: 0.75rem; font-weight: 700; color: #57534e;">Class Name</label>
-                      <input type="text" id="manualClassName" placeholder="e.g. Grade 10" style="width: 100%; padding: 8px 10px; border: 1.5px solid #efe2d5; background: #fbf7f4; border-radius: 6px; font-size: 0.85rem;">
-                    </div>
-                    <div>
-                      <label style="font-size: 0.75rem; font-weight: 700; color: #57534e;">Section</label>
-                      <input type="text" id="manualClassSection" placeholder="e.g. Section A" style="width: 100%; padding: 8px 10px; border: 1.5px solid #efe2d5; background: #fbf7f4; border-radius: 6px; font-size: 0.85rem;">
-                    </div>
-                  </div>
-
-                  <div style="display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 10px; margin-bottom: 14px;">
-                    <div>
-                      <label style="font-size: 0.75rem; font-weight: 700; color: #57534e;">Academic Stream</label>
-                      <select id="manualClassStream" style="width: 100%; padding: 8px 10px; border: 1.5px solid #efe2d5; background: #fbf7f4; border-radius: 6px; font-size: 0.85rem;">
-                        <option value="General">General / All-Subjects</option>
-                        <option value="Science (PCM/B)">Science (PCM/B)</option>
-                        <option value="Commerce & Accounts">Commerce & Accounts</option>
-                        <option value="Arts & Humanities">Arts & Humanities</option>
-                        <option value="Vocational / Tech">Vocational / Tech</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label style="font-size: 0.75rem; font-weight: 700; color: #57534e;">Capacity</label>
-                      <input type="number" id="manualClassCapacity" value="45" min="10" max="150" style="width: 100%; padding: 8px 10px; border: 1.5px solid #efe2d5; background: #fbf7f4; border-radius: 6px; font-size: 0.85rem;">
-                    </div>
-                  </div>
-                </div>
-
-                <button class="btn btn-primary btn-sm" onclick="addNewClassManual()" style="width: 100%;">
-                  + Add Class to Campus
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="card-footer">
-            <button class="btn btn-secondary" onclick="goToStep('account_created')">← Back to Account</button>
-            <button class="btn btn-success" onclick="goToStep('import_data')">
-              Proceed to Import Student Data (${journeyState.classesList.length} Classes Added) →
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    function addNewClassManual() {
-      const nameInput = document.getElementById('manualClassName');
-      const sectionInput = document.getElementById('manualClassSection');
-      const streamInput = document.getElementById('manualClassStream');
-      const capInput = document.getElementById('manualClassCapacity');
-
-      if (!nameInput || !nameInput.value.trim()) {
-        alert('Please enter a Class / Grade Name (e.g. Grade 10).');
-        return;
-      }
-
-      const newCls = {
-        id: 'CLS-' + Date.now(),
-        name: nameInput.value.trim(),
-        section: (sectionInput && sectionInput.value.trim()) ? sectionInput.value.trim() : 'Section A',
-        stream: streamInput ? streamInput.value : 'General',
-        capacity: (capInput && parseInt(capInput.value)) ? parseInt(capInput.value) : 45
-      };
-
-      journeyState.classesList.push(newCls);
-      trackJourneyEvent('add_class', 'classes_configured', { count: journeyState.classesList.length });
-      renderCurrentScreen();
-    }
-
-    function deleteClass(classId) {
-      journeyState.classesList = journeyState.classesList.filter(c => c.id !== classId);
-      trackJourneyEvent('add_class', 'classes_configured', { count: journeyState.classesList.length });
-      renderCurrentScreen();
-    }
-
-    function loadSampleClasses() {
-      journeyState.classesList = [
-        { id: 'CLS-1', name: 'Grade 1', section: 'Section A', stream: 'General', capacity: 40 },
-        { id: 'CLS-2', name: 'Grade 2', section: 'Section A', stream: 'General', capacity: 40 },
-        { id: 'CLS-3', name: 'Grade 5', section: 'Section A', stream: 'General', capacity: 40 },
-        { id: 'CLS-4', name: 'Grade 8', section: 'Section A', stream: 'General', capacity: 45 },
-        { id: 'CLS-5', name: 'Grade 9', section: 'Section A', stream: 'General', capacity: 45 },
-        { id: 'CLS-6', name: 'Grade 10', section: 'Section A', stream: 'General', capacity: 45 },
-        { id: 'CLS-7', name: 'Grade 10', section: 'Section B', stream: 'General', capacity: 45 },
-        { id: 'CLS-8', name: 'Grade 11', section: 'Section Science', stream: 'Science (PCM/B)', capacity: 40 },
-        { id: 'CLS-9', name: 'Grade 11', section: 'Section Commerce', stream: 'Commerce & Accounts', capacity: 40 },
-        { id: 'CLS-10', name: 'Grade 12', section: 'Section Science', stream: 'Science (PCM/B)', capacity: 40 }
-      ];
-      trackJourneyEvent('add_class', 'classes_configured', { count: journeyState.classesList.length });
-      renderCurrentScreen();
-    }
-
-    function downloadClassesSampleCSV() {
-      const csv = `Class Name,Section Name,Academic Stream,Max Student Capacity\nGrade 1,Section A,General,40\nGrade 2,Section A,General,40\nGrade 3,Section A,General,40\nGrade 4,Section A,General,40\nGrade 5,Section A,General,40\nGrade 6,Section A,General,45\nGrade 7,Section A,General,45\nGrade 8,Section A,General,45\nGrade 9,Section A,General,45\nGrade 10,Section A,General,45\nGrade 10,Section B,General,45\nGrade 11,Section Science,Science (PCM/B),40\nGrade 11,Section Commerce,Commerce & Accounts,40\nGrade 12,Section Science,Science (PCM/B),40\nGrade 12,Section Commerce,Commerce & Accounts,40`;
-      downloadSampleFile('VAPS_Sample_Classes_Template.csv', csv);
-    }
-
-    function openAddClassModal() {
-      const container = document.getElementById('academicModalContainer');
-      if (!container) return;
-
-      container.innerHTML = `
-        <div class="modal-overlay" style="display: flex; z-index: 9999;" onclick="closeAddClassModal()">
-          <div class="modal-dialog" style="max-width: 520px; border-radius: 12px; overflow: hidden;" onclick="event.stopPropagation()">
-            <div style="background: #fff7ed; padding: 18px 24px; border-bottom: 1px solid #fed7aa; display: flex; justify-content: space-between; align-items: center;">
-              <div>
-                <h3 style="font-size: 1.15rem; font-weight: 800; color: #9a3412; margin: 0;">Add New Class</h3>
-                <span style="font-size: 0.75rem; color: #c2410c;">Specify grade, section, and classroom details</span>
-              </div>
-              <button class="btn btn-secondary btn-sm" onclick="closeAddClassModal()" style="border-radius: 50%; width: 32px; height: 32px; padding: 0;">✕</button>
-            </div>
-
-            <div style="padding: 24px;">
-              <div class="form-group" style="margin-bottom: 14px;">
-                <label style="font-weight: 700; font-size: 0.85rem;">Class / Grade Name *</label>
-                <input type="text" id="modalClassName" placeholder="e.g. Grade 10 or Class X" style="width: 100%; padding: 10px; border: 1.5px solid #efe2d5; background: #fbf7f4; border-radius: 6px; font-size: 0.9rem;">
-              </div>
-              <div class="form-group" style="margin-bottom: 14px;">
-                <label style="font-weight: 700; font-size: 0.85rem;">Section Name</label>
-                <input type="text" id="modalClassSection" placeholder="e.g. Section A" style="width: 100%; padding: 10px; border: 1.5px solid #efe2d5; background: #fbf7f4; border-radius: 6px; font-size: 0.9rem;">
-              </div>
-              <div class="form-group" style="margin-bottom: 14px;">
-                <label style="font-weight: 700; font-size: 0.85rem;">Academic Stream</label>
-                <select id="modalClassStream" style="width: 100%; padding: 10px; border: 1.5px solid #efe2d5; background: #fbf7f4; border-radius: 6px; font-size: 0.9rem;">
-                  <option value="General">General / Primary</option>
-                  <option value="Science (PCM/B)">Science (PCM/B)</option>
-                  <option value="Commerce & Accounts">Commerce & Accounts</option>
-                  <option value="Arts & Humanities">Arts & Humanities</option>
-                </select>
-              </div>
-              <div class="form-group" style="margin-bottom: 20px;">
-                <label style="font-weight: 700; font-size: 0.85rem;">Max Student Capacity</label>
-                <input type="number" id="modalClassCapacity" value="45" style="width: 100%; padding: 10px; border: 1.5px solid #efe2d5; background: #fbf7f4; border-radius: 6px; font-size: 0.9rem;">
-              </div>
-
-              <button class="btn btn-success" onclick="saveClassFromModal()" style="width: 100%; padding: 12px; font-weight: 800;">
-                + Save Class
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function saveClassFromModal() {
-      const nameInput = document.getElementById('modalClassName');
-      const sectionInput = document.getElementById('modalClassSection');
-      const streamInput = document.getElementById('modalClassStream');
-      const capInput = document.getElementById('modalClassCapacity');
-
-      if (!nameInput || !nameInput.value.trim()) {
-        alert('Please enter a Class / Grade Name.');
-        return;
-      }
-
-      const newModalCls = {
-        id: 'CLS-' + Date.now(),
-        name: nameInput.value.trim(),
-        section: (sectionInput && sectionInput.value.trim()) ? sectionInput.value.trim() : 'Section A',
-        stream: streamInput ? streamInput.value : 'General',
-        capacity: (capInput && parseInt(capInput.value)) ? parseInt(capInput.value) : 45
-      };
-      journeyState.classesList.push(newModalCls);
-      trackJourneyEvent('add_class', 'classes_configured', { count: journeyState.classesList.length });
-
-      closeAddClassModal();
-      renderCurrentScreen();
-    }
-
-    function closeAddClassModal() {
-      const container = document.getElementById('academicModalContainer');
-      if (container) container.innerHTML = '';
-    }
-
-    function downloadSampleFile(filename, csvContent) {
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    /* =====================================================================
-       STAGE 14: IMPORT STUDENT DATA (Final Flow Step: Actual Student Records)
-       ===================================================================== */
-    function renderImportDataScreen() {
-      const sampleStudents = [
-        { id: 'STU-001', name: 'Liam Alexander Vance', grade: 'Grade 10-A', contact: '+1 (555) 432-1100', status: 'Verified' },
-        { id: 'STU-002', name: 'Sophia Grace Miller', grade: 'Grade 10-A', contact: '+1 (555) 432-1101', status: 'Verified' },
-        { id: 'STU-003', name: 'Ethan James Walker', grade: 'Grade 10-B', contact: '+1 (555) 432-1102', status: 'Verified' },
-        { id: 'STU-004', name: 'Olivia Rose Bennett', grade: 'Grade 11-Science', contact: '+1 (555) 432-1103', status: 'Verified' },
-        { id: 'STU-005', name: 'Noah Daniel Jenkins', grade: 'Grade 11-Commerce', contact: '+1 (555) 432-1104', status: 'Verified' }
-      ];
-
-      return `
-        <div class="card" style="border-top: 4px solid var(--color-setup-accent);">
-          <div class="card-header" style="background: var(--color-setup-bg);">
-            <div>
-              <span class="stage-pill setup">Setup Phase (Final Step)</span>
-              <h2 class="stage-title" style="margin-top: 6px;">Import Student Data</h2>
-              <p class="lead-text">Populate your live database with actual student records mapped to your classes.</p>
-            </div>
-            <div style="background: #ffedd5; color: #c2410c; font-size: 0.8rem; font-weight: 800; padding: 6px 14px; border-radius: 20px; border: 1px solid #fdba74; display: flex; align-items: center; gap: 6px;">
-              <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #f97316;"></span>
-              ${journeyState.importedStudentsCount > 0 ? '50 Records Verified' : 'Awaiting File Upload'}
-            </div>
-          </div>
-
-          <div class="card-body">
-            <!-- Summary of Preceding Academic Setup -->
-            <div style="background: #fffaf5; border: 1px solid #fed7aa; border-radius: 8px; padding: 14px 18px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-              <div style="display: flex; gap: 20px; font-size: 0.825rem;">
-                <span>Classes Available: <strong>${journeyState.classesList.length} Classes</strong></span>
-                <span>Superadmin: <strong>${journeyState.accountEmail || journeyState.contactEmail}</strong></span>
-              </div>
-              <div style="display: flex; gap: 8px;">
-                <button class="btn btn-secondary btn-sm" onclick="goToStep('add_class')" style="font-size: 0.75rem;">Edit Classes</button>
-              </div>
-            </div>
-
-            <!-- Dropzone Area -->
-            <div class="dropzone" id="dropArea" onclick="populateSampleData()">
-              <div style="width: 48px; height: 48px; background: #ffedd5; color: #ea580c; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px auto;">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-              </div>
-              <h4 style="font-size: 1.05rem; font-weight: 700; color: #9a3412;">Click to Upload or Drag & Drop Student Master CSV / Excel</h4>
-              <p style="font-size: 0.8rem; color: #78716c; margin-top: 4px;">Supports .csv, .xlsx, or TSV formats (Max 25,000 records)</p>
-              <div style="margin-top: 14px;">
-                <span class="btn btn-secondary btn-sm" style="background: white;">Click to Quick-Load 50 Sample Records</span>
-              </div>
-            </div>
-
-            <!-- Upload Progress Bar (if simulated) -->
-            <div id="importProgressBar" style="display: ${journeyState.importedStudentsCount > 0 ? 'block' : 'none'}; margin-top: 24px;">
-              <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px;">
-                <span>Import Status: Batch Complete</span>
-                <span style="color: #ea580c;">50 Records Imported</span>
-              </div>
-              <div style="height: 8px; width: 100%; background: #ffedd5; border-radius: 4px; overflow: hidden;">
-                <div style="width: 100%; height: 100%; background: #f97316;"></div>
-              </div>
-            </div>
-
-            <!-- Records Preview Table -->
-            <div style="margin-top: 24px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                <h4 style="font-size: 0.95rem; font-weight: 700;">Sample Record Verification Preview</h4>
-                <span style="font-size: 0.75rem; color: var(--text-dim);">Schema: Roll No, Name, Class/Grade, Guardian Phone</span>
-              </div>
-
-              <table class="doc-table">
-                <thead>
-                  <tr>
-                    <th>Student ID</th>
-                    <th>Full Name</th>
-                    <th>Class / Section</th>
-                    <th>Parent / Guardian Contact</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${sampleStudents.map(s => `
-                    <tr>
-                      <td style="font-family: monospace; font-weight: 600;">${s.id}</td>
-                      <td><strong>${s.name}</strong></td>
-                      <td>${s.grade}</td>
-                      <td>${s.contact}</td>
-                      <td><span style="background: #ffedd5; color: #c2410c; font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; font-weight: 600;">${s.status}</span></td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            </div>
-
-            <!-- Completion Banner: Ask for Report after Process Complete -->
-            <div style="background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border: 2px solid #fdba74; border-radius: var(--radius-md); padding: 24px; margin-top: 24px; box-shadow: var(--shadow-md);">
-              <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
-                <div style="max-width: 620px;">
-                  <div style="display: inline-flex; align-items: center; gap: 6px; background: #ffffff; color: #c2410c; border: 1.5px solid #fdba74; padding: 3px 12px; border-radius: 20px; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px;">
-                    ✨ Process Completed (14 / 14 Steps)
-                  </div>
-                  <h4 style="font-size: 1.2rem; font-weight: 800; color: #9a3412; margin-bottom: 6px;">
-                    Onboarding Pipeline Complete — Implementation Feedback Required
-                  </h4>
-                  <p style="font-size: 0.85rem; color: #57534e; line-height: 1.45;">
-                    The entire customer journey is active. As per Managing Director instructions, please submit your suggestions on how to implement correctly and independently without requiring assistance.
-                  </p>
-                </div>
-                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                  <button class="btn btn-primary" onclick="openReportModal()" style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); font-weight: 800; font-size: 0.92rem; padding: 12px 22px; border-radius: 10px; box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35); border: none; cursor: pointer;">
-                    📋 Submit Implementation Report
-                  </button>
-                  <button class="btn btn-secondary" onclick="handleLaunchPortal()" style="background: #ffffff; border: 1.5px solid #fed7aa; color: #9a3412; font-weight: 700; padding: 12px 18px; border-radius: 10px; cursor: pointer;">
-                    Launch Live Portal 🚀
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
     function handleLaunchPortal() {
       window.location.href = 'https://nameless-brook-8c6e.vapsappdev.workers.dev/';
-    }
-
-    function populateSampleData() {
-      journeyState.importedStudentsCount = 50;
-      trackJourneyEvent('import_data', 'data_import_completed', { count: 50 });
-      renderCurrentScreen();
-      // Automatically prompt to submit report once the final process step is populated
-      setTimeout(() => {
-        openReportModal();
-      }, 700);
     }
 
     /* =====================================================================
@@ -6163,7 +5904,7 @@
       addons: {
         code: '06',
         category: 'setup',
-        stageLabel: 'Setup • 06/15',
+        stageLabel: 'Setup • 06/13',
         title: 'Modules & Add-ons',
         greeting: () => `Ask how any optional add-on works or whether add-ons change your plan tier pricing.`,
         suggestions: [
@@ -6171,21 +5912,10 @@
           'WhatsApp alerts?'
         ]
       },
-      config: {
+      plan_select: {
         code: '07',
         category: 'setup',
-        stageLabel: 'Setup • 07/15',
-        title: 'Module Configuration',
-        greeting: () => `Stuck at the calibration gate? All 5 core modules must be answered—or use <strong>Auto-Configure</strong>.`,
-        suggestions: [
-          'Why is button locked?',
-          'Edit answers later?'
-        ]
-      },
-      plan_select: {
-        code: '08',
-        category: 'setup',
-        stageLabel: 'Setup • 08/15',
+        stageLabel: 'Setup • 07/13',
         title: 'Plans, Cycle & Currency',
         greeting: () => `Ask how beyond-limit student overages, 20% Annual savings, or currency conversions work.`,
         suggestions: [
@@ -6195,9 +5925,9 @@
         ]
       },
       proposal: {
-        code: '09',
+        code: '08',
         category: 'commercial',
-        stageLabel: 'Commercial • 09/15',
+        stageLabel: 'Commercial • 08/13',
         title: 'Commercial Proposal',
         greeting: () => `Ask about overage seat math, zero-cost add-on lines, or updating your currency/cycle.`,
         suggestions: [
@@ -6206,9 +5936,9 @@
         ]
       },
       mou_sign: {
-        code: '10',
+        code: '09',
         category: 'commercial',
-        stageLabel: 'Commercial • 10/15',
+        stageLabel: 'Commercial • 09/13',
         title: 'Digital MOU',
         greeting: () => `Questions about SLA terms, FERPA/GDPR ownership, or resetting the signature pad? Ask below.`,
         suggestions: [
@@ -6217,9 +5947,9 @@
         ]
       },
       invoice: {
-        code: '11',
+        code: '10',
         category: 'commercial',
-        stageLabel: 'Commercial • 11/15',
+        stageLabel: 'Commercial • 10/13',
         title: 'Tax Invoice',
         greeting: () => `Ask about the 5% EdTech tax calculation or provisioning your cloud subdomain next.`,
         suggestions: [
@@ -6228,36 +5958,14 @@
         ]
       },
       account_created: {
-        code: '12',
+        code: '11',
         category: 'setup',
-        stageLabel: 'Go-Live • 12/15',
+        stageLabel: 'Final Step • 11/11',
         title: 'Superadmin Account',
         greeting: () => `Click any credential field for password rules, or ask about 2FA OTP security and subdomain naming.`,
         suggestions: [
           'Password rules?',
           '2FA OTP security?'
-        ]
-      },
-      add_class: {
-        code: '13',
-        category: 'setup',
-        stageLabel: 'Academic • 13/14',
-        title: 'Add Classes',
-        greeting: () => `Need exact CSV column headers or help adding classes? Ask below or click any form input.`,
-        suggestions: [
-          'Classes CSV columns?',
-          'Download CSV template?'
-        ]
-      },
-      import_data: {
-        code: '14',
-        category: 'setup',
-        stageLabel: 'Final Step • 14/14',
-        title: 'Import Students',
-        greeting: () => `Ask about accepted spreadsheet formats (CSV/XLSX/TSV) or editing classes before launch.`,
-        suggestions: [
-          'Supported file formats?',
-          'Edit classes?'
         ]
       }
     };
@@ -6318,46 +6026,6 @@
         label: 'Confirm Password',
         use: 'Confirms both passwords match before provisioning your cloud database.',
         whatToEnter: 'Exact same password typed above.'
-      },
-      manualClassName: {
-        label: 'Class / Grade Name',
-        use: 'Sets the grade, year, or batch label used across admissions, fees, and exams.',
-        whatToEnter: 'Standard label like "Grade 10", "Class VIII", or "B.Sc. Year 1".'
-      },
-      manualClassSection: {
-        label: 'Section Name',
-        use: 'Divides a class into homerooms or timetable sections.',
-        whatToEnter: 'Tag like "Section A" or "Batch Morning" (defaults to Section A).'
-      },
-      manualClassStream: {
-        label: 'Academic Stream',
-        use: 'Groups senior grades for stream-specific electives.',
-        whatToEnter: 'Choose General, Science, Commerce, Arts, or Vocational.'
-      },
-      manualClassCapacity: {
-        label: 'Class Seat Capacity',
-        use: 'Maximum seats enforced during admission merit allocation.',
-        whatToEnter: 'Integer from 10 to 150 seats (default: 45).'
-      },
-      modalClassName: {
-        label: 'Popup • Class Name',
-        use: 'Creates a new grade row in your Configured Campus Classes table.',
-        whatToEnter: 'Required grade label (e.g., "Grade 10").'
-      },
-      modalClassSection: {
-        label: 'Popup • Section Name',
-        use: 'Identifies classroom division.',
-        whatToEnter: 'e.g., "Section A" (optional; defaults to Section A).'
-      },
-      modalClassStream: {
-        label: 'Popup • Academic Stream',
-        use: 'Assigns specialization track.',
-        whatToEnter: 'Pick General, Science, Commerce, or Arts.'
-      },
-      modalClassCapacity: {
-        label: 'Popup • Max Student Capacity',
-        use: 'Sets classroom seat limit.',
-        whatToEnter: 'Number of seats (default: 45).'
       }
     };
 
@@ -6590,17 +6258,10 @@
         `;
       }
 
-      // 5. Excel / CSV Templates, Classes & Student Import
-      if (/\b(excel|csv|template|sample|class|section|import|upload|record|batch|format|column)\b/.test(q)) {
+      // 5. Implementation Report & Live Portal Launch
+      if (/\b(report|launch|portal|feedback|csv|excel)\b/.test(q)) {
         return `
-          <div><strong>CSV / Excel Formats & Columns:</strong> Supports <code>.csv</code>, <code>.xlsx</code>, and <code>.tsv</code>.</div>
-          <ul>
-            <li><strong>Classes CSV:</strong> <code>Class Name, Section Name, Academic Stream, Max Student Capacity</code></li>
-            <li><strong>Students:</strong> Roll No, Full Name, Class/Grade, Guardian Phone.</li>
-          </ul>
-          <div class="help-inline-actions">
-            <button type="button" class="help-inline-btn emerald" onclick="downloadClassesSampleCSV()">📥 Classes CSV</button>
-          </div>
+          <div><strong>Go-Live & Implementation Report:</strong> After creating your Superadmin account on Step 11, click <strong>Submit Implementation Report</strong> to share onboarding suggestions or <strong>Launch Live Portal</strong> to open the live application.</div>
         `;
       }
 
