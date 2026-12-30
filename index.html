@@ -2000,16 +2000,16 @@
        FLOW DEFINITIONS & PROTOTYPE STATE
        ===================================================================== */
     const FLOW_STEPS = [
-      { id: 'landing', label: 'Landing website', subtitle: 'Public entry point', category: 'setup', code: '01' },
-      { id: 'demo_choice', label: 'Demo or Trial Choice', subtitle: 'Guided video or Request demo', category: 'pre-sales', code: '02' },
+      { id: 'landing', label: 'Landing website', subtitle: 'Public entry', category: 'setup', code: '01' },
+      { id: 'demo_choice', label: 'Demo or Trial Choice', subtitle: 'Tour or live demo', category: 'pre-sales', code: '02' },
       { id: 'inst_type', label: 'Select institution type', subtitle: 'School, Institute, College', category: 'setup', code: '03' },
-      { id: 'inst_details', label: 'Institution details', subtitle: 'Name, strength, contact, year', category: 'setup', code: '04' },
-      { id: 'addons', label: 'Add-ons needed?', subtitle: 'Transport, Hostel selection', category: 'setup', code: '05' },
-      { id: 'plan_select', label: 'Plan & Trial Selection', subtitle: 'Basic, Pro, Royal & Free Trial', category: 'setup', code: '06' },
-      { id: 'proposal', label: 'Proposal generated', subtitle: 'Commercial quotation & terms', category: 'commercial', code: '07' },
-      { id: 'mou_sign', label: 'MOU signing', subtitle: 'Digital signature & agreement', category: 'commercial', code: '08' },
-      { id: 'invoice', label: 'Invoice generation', subtitle: 'Itemized billing & tax invoice', category: 'commercial', code: '09' },
-      { id: 'account_created', label: 'Account created', subtitle: 'Email, password & superadmin setup', category: 'setup', code: '10' }
+      { id: 'inst_details', label: 'Institution details', subtitle: 'Campus profile', category: 'setup', code: '04' },
+      { id: 'addons', label: 'Add-ons needed?', subtitle: 'Optional modules', category: 'setup', code: '05' },
+      { id: 'plan_select', label: 'Plan & Trial Selection', subtitle: 'Plans & free trial', category: 'setup', code: '06' },
+      { id: 'proposal', label: 'Proposal generated', subtitle: 'Quote & terms', category: 'commercial', code: '07' },
+      { id: 'mou_sign', label: 'MOU signing', subtitle: 'Digital agreement', category: 'commercial', code: '08' },
+      { id: 'invoice', label: 'Invoice generation', subtitle: 'Tax invoice', category: 'commercial', code: '09' },
+      { id: 'account_created', label: 'Account created', subtitle: 'Admin credentials', category: 'setup', code: '10' }
     ];
 
     // Global Journey State
@@ -2609,8 +2609,8 @@
             <div style="font-size: 1.15rem; font-weight: 800; color: #ea580c; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">
               BY VAPS KNOWLEDGE SERVICES
             </div>
-            <p class="lead-text" style="max-width: 680px; margin: 0 auto 32px auto; font-size: 1.05rem; color: #57534e;">
-              Next-Generation AI-driven Virtual Resource Management & Unified Campus ERP Platform. 25 years of domain leadership trusted by premier educational institutions.
+            <p class="lead-text" style="max-width: 620px; margin: 0 auto 28px auto; font-size: 1.02rem; color: #57534e;">
+              AI-driven Unified Campus ERP & Virtual Resource Platform. 25 years of education leadership.
             </p>
 
             <!-- Dual Branches matching the Workflow Diagram -->
@@ -2620,7 +2620,7 @@
                 <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #ea580c; letter-spacing: 0.5px;">Direct Setup Path</div>
                 <h3 style="font-size: 1.25rem; font-weight: 700; margin: 6px 0 10px 0; color: #0f172a;">Access Trial</h3>
                 <p style="font-size: 0.825rem; color: var(--text-muted); margin-bottom: 18px;">
-                  Jump straight into configuring your school or college. Instant 30-day sandbox with 50 students.
+                  Configure your campus and launch a 30-day sandbox (50 students).
                 </p>
                 <button class="btn btn-primary" style="width: 100%;" onclick="startFlow('trial')">
                   Start Trial Setup →
@@ -2632,7 +2632,7 @@
                 <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #d97706; letter-spacing: 0.5px;">Pre-Sales Exploration</div>
                 <h3 style="font-size: 1.25rem; font-weight: 700; margin: 6px 0 10px 0; color: #0f172a;">Request a Demo</h3>
                 <p style="font-size: 0.825rem; color: var(--text-muted); margin-bottom: 16px;">
-                  Request a tailored 1-on-1 live demo with our VMS Presales team or explore interactive guided walkthroughs.
+                  Explore interactive walkthroughs or book a live presales demo.
                 </p>
                 <div style="display: flex; flex-direction: column; gap: 8px;">
                   <button class="btn btn-primary" style="width: 100%;" onclick="startFlow('request_demo')">
@@ -2648,7 +2648,7 @@
 
           <div class="card-body">
             <h4 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-dim); text-align: center; margin-bottom: 20px;">
-              VAPS Technosoft Pvt. Ltd. • INSPIRE ★ INNOVATE ★ IMPLEMENT • 25 Years of Excellence
+              VAPS Technosoft Pvt. Ltd. • INSPIRE ★ INNOVATE ★ IMPLEMENT
             </h4>
             <div style="display: flex; justify-content: space-around; align-items: center; opacity: 0.78; flex-wrap: wrap; gap: 20px; font-weight: 700; color: #78716c; font-size: 0.85rem;">
               <span>ST. JUDE ACADEMY</span>
@@ -2791,7 +2791,7 @@
             <div>
               <div class="stage-pill pre-sales" style="margin-bottom: 6px;">Pre-Sales Exploration</div>
               <h2 class="stage-title">Discover AIVRM smart CAMPUS in Action</h2>
-              <p class="lead-text">Choose between interactive product walkthroughs or scheduling a live 15-minute 1-on-1 consultation.</p>
+              <p class="lead-text">Explore guided walkthroughs or book a live 15-min demo.</p>
             </div>
           </div>
 
@@ -2806,7 +2806,7 @@
                 </div>
                 <h3 style="font-size: 1.15rem; font-weight: 800; color: #9a3412; margin-bottom: 4px;">Take guided demo now</h3>
                 <p style="font-size: 0.825rem; color: var(--text-muted);">
-                  Interactive product tours for Pre-admission, Exam, Report Exam, and Fees.
+                  Interactive tours for Admissions, Exams, and Fees.
                 </p>
                 <div style="margin-top: 14px;">
                   <button class="btn btn-sm btn-primary" style="width: 100%;">
@@ -2823,7 +2823,7 @@
                 </div>
                 <h3 style="font-size: 1.15rem; font-weight: 800; color: #9a3412; margin-bottom: 4px;">Request a Demo</h3>
                 <p style="font-size: 0.825rem; color: var(--text-muted);">
-                  Submit your institution &amp; module preferences for a personalized live demo &amp; instant ER reference.
+                  Book a live demo &amp; submit your institution enquiry.
                 </p>
                 <div style="margin-top: 14px;">
                   <button class="btn btn-sm btn-secondary" style="width: 100%; border-color: #fdba74; color: #c2410c;">
@@ -2846,7 +2846,7 @@
                     In which one do you need a demo?
                   </h3>
                   <p style="font-size: 0.825rem; color: #9a3412;">
-                    Select an operational module to launch its live interactive walkthrough:
+                    Select a module to launch its interactive walkthrough:
                   </p>
                 </div>
 
@@ -2938,7 +2938,7 @@
                       <div>
                         <span style="background: #ffedd5; color: #c2410c; font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 4px;">STAFF & PAYROLL</span>
                         <h4 style="font-size: 1.2rem; font-weight: 800; color: #0f172a; margin-top: 4px;">HRMS, Biometric Attendance & Staff Salary Engine</h4>
-                        <p style="font-size: 0.825rem; color: var(--text-muted);">Faculty records, automated leave approval pipelines, biometric clock-in, and monthly payroll slips.</p>
+                        <p style="font-size: 0.825rem; color: var(--text-muted);">Staff records, leave approvals, biometrics, and monthly payroll.</p>
                       </div>
                       <button class="btn btn-secondary btn-sm" onclick="setGuidedModule('pre_admission')">← Watch Pre-Admission Tour</button>
                     </div>
@@ -2946,15 +2946,15 @@
                     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0;">
                       <div style="background: #fffaf5; border: 1px solid var(--border); border-radius: 8px; padding: 14px;">
                         <div style="font-weight: 700; font-size: 0.875rem; color: #c2410c;">1. Biometric Sync</div>
-                        <p style="font-size: 0.775rem; color: #78716c; margin-top: 4px;">Hardware facial & fingerprint scanner integration with daily staff check-in logs.</p>
+                        <p style="font-size: 0.775rem; color: #78716c; margin-top: 4px;">Facial & fingerprint check-in logs.</p>
                       </div>
                       <div style="background: #fffaf5; border: 1px solid var(--border); border-radius: 8px; padding: 14px;">
                         <div style="font-weight: 700; font-size: 0.875rem; color: #c2410c;">2. Leave Management</div>
-                        <p style="font-size: 0.775rem; color: #78716c; margin-top: 4px;">Casual/medical leave workflows with automatic teacher substitution assignment.</p>
+                        <p style="font-size: 0.775rem; color: #78716c; margin-top: 4px;">Leave approvals with auto teacher substitution.</p>
                       </div>
                       <div style="background: #fffaf5; border: 1px solid var(--border); border-radius: 8px; padding: 14px;">
                         <div style="font-weight: 700; font-size: 0.875rem; color: #c2410c;">3. Monthly Salary Slips</div>
-                        <p style="font-size: 0.775rem; color: #78716c; margin-top: 4px;">PF, tax deductions, allowances, and 1-click bank transfer export sheets.</p>
+                        <p style="font-size: 0.775rem; color: #78716c; margin-top: 4px;">PF, tax deductions & 1-click bank export.</p>
                       </div>
                     </div>
 
@@ -3221,8 +3221,8 @@
                 </h3>
                 <p style="font-size: 0.84rem; color: #475569; margin-top: 4px;">
                   ${isDup
-                    ? `We found an existing enquiry in our VMS Presales system for <strong>${escapeHtml(dr.email)}</strong>. Your new slot note has been linked to the existing record.`
-                    : `An acknowledgement email has been sent to <strong>${escapeHtml(dr.email)}</strong>. Our Solutions Architect will connect with you for the scheduled walkthrough.`}
+                    ? `Existing record found for <strong>${escapeHtml(dr.email)}</strong>. Your new note has been attached.`
+                    : `Confirmation sent to <strong>${escapeHtml(dr.email)}</strong>. Our team will connect shortly.`}
                 </p>
               </div>
               <div style="background: #ffffff; border: 2px solid #f97316; border-radius: 12px; padding: 10px 18px; text-align: center;">
@@ -3252,7 +3252,7 @@
                 <div style="font-size: 0.78rem; color: #475569; margin-top: 6px;">
                   ${trial.found
                     ? `Matched Account: <strong>${escapeHtml(trial.accountEmail || dr.email)}</strong>${trial.accountSubdomain ? `<br>Tenant: <span style="font-family:monospace">${escapeHtml(trial.accountSubdomain)}</span>` : ''}`
-                    : 'Your demo will include a guided walkthrough and fresh 30-day trial provisioning.'}
+                    : 'Fresh 30-day trial provisioning included with demo.'}
                 </div>
               </div>
 
@@ -3308,13 +3308,13 @@
           <div style="background: linear-gradient(135deg, #fffaf5 0%, #ffedd5 100%); padding: 18px 24px; border-bottom: 1px solid #fed7aa; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
             <div>
               <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 800; color: #c2410c; text-transform: uppercase; letter-spacing: 0.5px;">
-                📋 Demo Request Form (12 Fields + Privacy Consent)
+                📋 Demo Enquiry Form
               </div>
               <h3 style="font-size: 1.25rem; font-weight: 800; color: #9a3412; margin-top: 2px;">
                 Request a Personalized Live Demo
               </h3>
               <p style="font-size: 0.82rem; color: #7c2d12; margin-top: 2px;">
-                Complete your contact, institution, module interest &amp; preferred demo slot. Instantly generates an Enquiry Reference (ER-xxxxx) and syncs with our VMS Presales team.
+                Enter your institution details &amp; preferred slot for an instant ER reference.
               </p>
             </div>
           </div>
@@ -3435,8 +3435,8 @@
               <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 0.83rem; color: #334155;">
                 <input type="checkbox" ${dr.privacyConsent ? 'checked' : ''} onchange="updateDemoField('privacyConsent', this.checked)" style="width:18px;height:18px;margin-top:2px;accent-color:#ea580c;flex-shrink:0;">
                 <span>
-                  <strong>Privacy Policy Acknowledgement <span style="color:#dc2626">*</span>:</strong>
-                  I agree to the VAPS Knowledge Services Privacy Policy and consent to AIVRM storing my enquiry details and contacting me via email/phone to schedule the requested product demo.
+                  <strong>Privacy Policy Consent <span style="color:#dc2626">*</span>:</strong>
+                  I agree to the VAPS Privacy Policy and consent to being contacted regarding this demo.
                   <button type="button" onclick="event.preventDefault(); journeyState.demoRequest.showPrivacyNotice = !journeyState.demoRequest.showPrivacyNotice; renderCurrentScreen();" style="background:none;border:none;color:#ea580c;font-weight:700;text-decoration:underline;cursor:pointer;padding:0 4px;">
                     ${dr.showPrivacyNotice ? 'Hide Policy Summary' : 'Read Policy Summary'}
                   </button>
@@ -3470,17 +3470,17 @@
       const types = [
         {
           name: 'School',
-          desc: 'K-12, Elementary, Secondary, CBSE/ICSE/State boards. Gradebooks, attendance, report cards.',
+          desc: 'K-12, CBSE, ICSE & State boards.',
           icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'
         },
         {
           name: 'Institute',
-          desc: 'Coaching centers, skill academies, vocational institutes. Batch management, test series.',
+          desc: 'Coaching centers, skill academies & batch tests.',
           icon: '<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>'
         },
         {
           name: 'College',
-          desc: 'Higher education, Universities, Autonomous departments. Credit system, semesters, faculties.',
+          desc: 'Universities, autonomous colleges & semesters.',
           icon: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>'
         }
       ];
@@ -3491,7 +3491,7 @@
             <div>
               <span class="stage-pill setup">Setup Phase</span>
               <h2 class="stage-title" style="margin-top: 6px;">Select Institution Type</h2>
-              <p class="lead-text">Matches exact dashboard modules, grading schemas, and academic calendars.</p>
+              <p class="lead-text">Tailors modules, grading, and academic calendars.</p>
             </div>
           </div>
 
@@ -3508,8 +3508,8 @@
               `).join('')}
             </div>
 
-            <div style="background: #fffaf5; border: 1px solid #fed7aa; border-left: 3px solid #f97316; padding: 12px 16px; border-radius: 6px; font-size: 0.85rem; color: #44403c;">
-              <strong>Note:</strong> Selecting <strong>${journeyState.institutionType}</strong> configures student terminology, terms (e.g., Grades vs Semesters), and default compliance presets.
+            <div style="background: #fffaf5; border: 1px solid #fed7aa; border-left: 3px solid #f97316; padding: 10px 14px; border-radius: 6px; font-size: 0.85rem; color: #44403c;">
+              <strong>Applied:</strong> <strong>${journeyState.institutionType}</strong> terminology and compliance defaults.
             </div>
           </div>
 
@@ -3538,7 +3538,7 @@
             <div>
               <span class="stage-pill setup">Setup Phase</span>
               <h2 class="stage-title" style="margin-top: 6px;">Institution Details</h2>
-              <p class="lead-text">Provide core campus parameters to initialize your tenant database.</p>
+              <p class="lead-text">Enter your institution details to continue.</p>
             </div>
           </div>
 
@@ -3552,7 +3552,7 @@
               <div class="form-group">
                 <label>Estimated Student Strength</label>
                 <input type="number" id="inputStrength" value="${journeyState.studentStrength || ''}" oninput="journeyState.studentStrength = parseInt(this.value) || 0" min="1" max="25000" placeholder="e.g. 850">
-                <span style="font-size: 0.725rem; color: var(--text-dim);">Controls server sizing and module concurrent load.</span>
+                <span style="font-size: 0.725rem; color: var(--text-dim);">Used for plan capacity & sizing.</span>
               </div>
 
               <div class="form-group">
@@ -3784,7 +3784,7 @@
             <div>
               <span class="stage-pill setup">Setup Phase</span>
               <h2 class="stage-title" style="margin-top: 6px;">Modules & Campus Add-ons</h2>
-              <p class="lead-text" style="font-size: 0.875rem;">5 core modules are included by default. Pick optional add-ons below if needed.</p>
+              <p class="lead-text" style="font-size: 0.875rem;">5 core modules included. Select optional add-ons below.</p>
             </div>
             <div style="background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 20px; padding: 6px 14px; display: flex; align-items: center; gap: 8px; white-space: nowrap;">
               <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #f97316;"></span>
@@ -3826,7 +3826,7 @@
                     Optional Add-on Modules
                   </h3>
                   <p style="font-size: 0.78rem; color: var(--text-muted); margin: 2px 0 0 0;">
-                    Toggle any extras your campus needs. Each add-on is billed at its monthly rate.
+                    Toggle optional add-ons billed at monthly rates.
                   </p>
                 </div>
                 <div style="background: #fff7ed; border: 1px solid #fed7aa; color: #c2410c; font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 20px;">
@@ -4704,8 +4704,8 @@
             </div>
 
             <h3 style="font-size: 1.5rem; font-weight: 800; color: #0f172a;">Sandbox Activated for ${journeyState.institutionName}</h3>
-            <p style="color: var(--text-muted); max-width: 540px; margin: 10px auto 24px auto;">
-              Your dedicated trial instance is live. You can test workflows with 50 students for the next 30 days. To roll this out to your entire student body of <strong>${journeyState.studentStrength} students</strong>, choose a production subscription.
+            <p style="color: var(--text-muted); max-width: 520px; margin: 10px auto 24px auto;">
+              Your 30-day trial (50 students) is live. Upgrade anytime to support all <strong>${journeyState.studentStrength} students</strong>.
             </p>
 
             <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 600px; margin: 0 auto 30px auto; text-align: left;">
@@ -4766,7 +4766,7 @@
         badge: '30-Day Sandbox',
         badgeTop: 'ZERO RISK',
         strengthLabel: 'Strictly 50 Active Students',
-        afterStrength: 'Capped at 50 sandbox students — upgrade anytime for all ' + journeyState.studentStrength + ' students.',
+        afterStrength: 'Up to 50 sandbox students — upgrade anytime.',
         highlights: [
           'Strictly 50 Active Students',
           'All 5 Core Modules + Selected Add-ons',
@@ -4781,17 +4781,15 @@
           badge: 'Up to 500 Students',
           strengthLimit: 500,
           strengthLabel: 'Capped at 500 Students',
-          desc: 'Essential academic operations sized for smaller schools.',
+          desc: 'Core ERP for growing schools.',
           exceeded: journeyState.studentStrength > 500,
           fitsCampus: journeyState.studentStrength <= 500,
-          afterStrength: 'Beyond 500 students: Upgrade to Pro or ' + formatCurrencyAmount(0.40 * curr.rate * discount) + '/student/mo overage for extra seats.',
+          afterStrength: 'Over 500 students: Upgrade to Pro or ' + formatCurrencyAmount(0.40 * curr.rate * discount) + '/student/mo.',
           features: [
-            'Capacity: Up to 500 Enrolled Students',
-            'All 5 Core Modules + Chosen Add-ons',
-            'Standard Server Provisioning',
-            'Daily Automated Cloud Backups',
-            'Standard Email Support (24-48h SLA)',
-            'Standard Attendance & Fees Sync'
+            'Up to 500 Students',
+            '5 Core Modules + Add-ons',
+            'Daily Cloud Backups',
+            'Email Support (24–48h SLA)'
           ]
         },
         {
@@ -4801,18 +4799,16 @@
           badgeTop: 'MOST POPULAR',
           popular: true,
           strengthLimit: 1500,
-          strengthLabel: 'Band: Up to 1,500 Students',
-          desc: 'High-performance campus automation for growing institutions.',
+          strengthLabel: 'Up to 1,500 Students',
+          desc: 'Full automation for growing institutions.',
           exceeded: journeyState.studentStrength > 1500,
           fitsCampus: journeyState.studentStrength > 500 && journeyState.studentStrength <= 1500,
-          afterStrength: 'Beyond 1,500 students: ' + formatCurrencyAmount(0.60 * curr.rate * discount) + '/student/mo volume scaling or transition to Royal tier.',
+          afterStrength: 'Over 1,500 students: ' + formatCurrencyAmount(0.60 * curr.rate * discount) + '/student/mo or Royal tier.',
           features: [
-            'Capacity: Up to 1,500 Enrolled Students',
-            'All 5 Core Modules + Chosen Add-ons',
-            'High-Concurrency Database Cluster',
-            'Automated Background Job Processing',
-            'Priority 24/7 Phone, WhatsApp & Email',
-            'Instant Exam, Attendance & Fees Queue'
+            'Up to 1,500 Students',
+            '5 Core Modules + Add-ons',
+            'High-Concurrency Cluster',
+            '24/7 Priority Support'
           ]
         },
         {
@@ -4821,18 +4817,16 @@
           badge: 'Flexible Strength',
           badgeTop: 'ENTERPRISE',
           strengthLimit: Infinity,
-          strengthLabel: 'Flexible / Unlimited Students',
-          desc: 'Enterprise multi-branch institutions, universities, and trusts.',
+          strengthLabel: 'Unlimited Students',
+          desc: 'Multi-branch institutions & universities.',
           exceeded: false,
           fitsCampus: journeyState.studentStrength > 1500,
-          afterStrength: 'Zero student strength restrictions. Unlimited elastic scaling across all branches.',
+          afterStrength: 'Unlimited scaling across all branches.',
           features: [
-            'Unlimited Student Strength Capacity',
-            'All 5 Core Modules + Chosen Add-ons',
-            'Dedicated Solutions Account Architect',
-            'Multi-branch Centralized Headquarter Portal',
-            'Custom API & Biometric Hardware Sync',
-            'Guaranteed 99.99% Uptime Enterprise SLA'
+            'Unlimited Students',
+            '5 Core Modules + Add-ons',
+            'Dedicated Account Architect',
+            '99.99% Uptime SLA & Custom API'
           ]
         }
       ];
@@ -4847,7 +4841,7 @@
             <div>
               <span class="stage-pill setup">Setup Phase</span>
               <h2 class="stage-title" style="margin-top: 6px;">Select Subscription Plan</h2>
-              <p class="lead-text">Start with the 30-day Free Trial sandbox or choose a production plan calibrated for your student strength.</p>
+              <p class="lead-text">Start with the 30-day Free Trial or pick a production plan.</p>
             </div>
             <div style="background: #fff7ed; color: #c2410c; font-size: 0.8rem; font-weight: 800; padding: 6px 14px; border-radius: 20px; border: 1px solid #fed7aa; display: flex; align-items: center; gap: 6px;">
               <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #f97316;"></span>
@@ -4856,16 +4850,13 @@
           </div>
 
           <div class="card-body">
-            <!-- Clarification Notice Regarding Add-ons & Strength Restrictions -->
-            <div style="background: #fffaf5; border: 1.5px solid #fed7aa; border-radius: var(--radius-md); padding: 12px 18px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-              <div style="display: flex; align-items: center; gap: 10px; flex: 1; min-width: 240px;">
-                <span style="font-size: 1.2rem;">ℹ️</span>
-                <div style="font-size: 0.785rem; color: #9a3412; line-height: 1.4;">
-                  <strong>Module Scope & Strength Tiers:</strong> All 5 Core Modules are included in every plan. Your <strong>${activeAddonsCount} Selected Add-on${activeAddonsCount === 1 ? '' : 's'}</strong> (${formatCurrencyAmount(getAddonMonthlyRate())}/mo each) stay enabled across all production tiers; plans scale <strong>Student Strength Capacity Restrictions</strong>.
-                </div>
+            <!-- Module Scope Summary -->
+            <div style="background: #fffaf5; border: 1px solid #fed7aa; border-radius: var(--radius-md); padding: 10px 16px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+              <div style="font-size: 0.785rem; color: #9a3412;">
+                <strong>Included:</strong> 5 Core Modules${activeAddonsCount > 0 ? ` + ${activeAddonsCount} Add-on${activeAddonsCount === 1 ? '' : 's'} (${formatCurrencyAmount(getAddonMonthlyRate())}/mo each)` : ''}. Plans scale student capacity.
               </div>
-              <span style="background: #ffedd5; color: #c2410c; font-size: 0.725rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; border: 1px solid #fdba74; white-space: nowrap;">
-                Campus Roster: ${journeyState.studentStrength} Enrolled
+              <span style="background: #ffedd5; color: #c2410c; font-size: 0.725rem; font-weight: 800; padding: 3px 10px; border-radius: 6px; border: 1px solid #fdba74; white-space: nowrap;">
+                ${journeyState.studentStrength} Students
               </span>
             </div>
 
@@ -5120,10 +5111,10 @@
                 <span style="font-size: 1.25rem;">💡</span>
                 <span style="font-size: 0.8rem; color: #57534e;">
                   ${isTrialSelected
-          ? '<strong>Free Trial Mode Selected:</strong> 30 days sandbox capped strictly at 50 active students (' + curr.symbol + '0). Commercial proposal and billing are bypassed.'
+          ? '<strong>Free Trial:</strong> 30 days, up to 50 students (' + curr.symbol + '0). Billing skipped.'
           : summary.overageSeats > 0
-            ? `<strong>${(journeyState.plan || 'PRO').toUpperCase()} Plan + Capacity Extension:</strong> ${summary.baseSeats} base + <strong>${summary.overageSeats} extra students</strong>${summary.activeAddonsCount > 0 ? ` + ${summary.activeAddonsCount} Add-ons (${formatCurrencyAmount(summary.addonsPeriodTotal)})` : ''} (${isAnnual ? 'Annual' : 'Monthly'} Est: <strong>${formatCurrencyAmount(summary.periodSubtotal)}</strong>).`
-            : `<strong>Production Plan Selected (${(journeyState.plan || 'PRO').toUpperCase()}):</strong> Fits all <strong>${journeyState.studentStrength || summary.totalStrength} students</strong>${summary.activeAddonsCount > 0 ? ` + ${summary.activeAddonsCount} Add-ons (${formatCurrencyAmount(summary.addonsPeriodTotal)})` : ''} (${isAnnual ? 'Annual' : 'Monthly'} Est: <strong>${formatCurrencyAmount(summary.periodSubtotal)}</strong>).`}
+            ? `<strong>${(journeyState.plan || 'PRO').toUpperCase()} + Extension:</strong> ${summary.baseSeats} base + ${summary.overageSeats} extra seats (${isAnnual ? 'Annual' : 'Monthly'}: <strong>${formatCurrencyAmount(summary.periodSubtotal)}</strong>).`
+            : `<strong>${(journeyState.plan || 'PRO').toUpperCase()} Plan:</strong> Covers ${journeyState.studentStrength || summary.totalStrength} students (${isAnnual ? 'Annual' : 'Monthly'}: <strong>${formatCurrencyAmount(summary.periodSubtotal)}</strong>).`}
                 </span>
               </div>
               ${isTrialSelected ? `
@@ -5191,7 +5182,7 @@
             <div>
               <span class="stage-pill commercial">Commercial Phase</span>
               <h2 class="stage-title" style="margin-top: 6px; color: var(--color-comm-text);">Proposal Generated</h2>
-              <p class="lead-text">Official commercial proposal customized for ${journeyState.institutionName} (${termBadge} • ${s.curr.code}).</p>
+              <p class="lead-text">Quotation for ${journeyState.institutionName} (${termBadge} • ${s.curr.code}).</p>
             </div>
             <div class="doc-stamp">PROPOSAL READY</div>
           </div>
@@ -5264,8 +5255,8 @@
                 </tbody>
               </table>
 
-              <div style="font-size: 0.78rem; color: #64748b; background: #fff7ed; padding: 12px; border-radius: 6px; border: 1px solid #fed7aa;">
-                <strong>Terms of Proposal:</strong> Pricing valid for 30 days in <strong>${s.curr.code}</strong> under <strong>${termBadge}</strong>. Includes 99.9% uptime SLA, automated student records migration support, and staff onboarding workshops.
+              <div style="font-size: 0.78rem; color: #64748b; background: #fff7ed; padding: 10px 14px; border-radius: 6px; border: 1px solid #fed7aa;">
+                <strong>Terms:</strong> Valid 30 days (${s.curr.code} • ${termBadge}). Includes 99.9% uptime SLA, data migration & onboarding.
               </div>
             </div>
           </div>
@@ -5291,20 +5282,20 @@
             <div>
               <span class="stage-pill commercial">Commercial Phase</span>
               <h2 class="stage-title" style="margin-top: 6px; color: var(--color-comm-text);">MOU Signing</h2>
-              <p class="lead-text">Execution of Memorandum of Understanding between both parties.</p>
+              <p class="lead-text">Review and digitally sign the agreement.</p>
             </div>
           </div>
 
           <div class="card-body">
             <div class="document-paper" style="max-height: 240px; overflow-y: auto; font-size: 0.85rem; line-height: 1.6; color: #334155; margin-bottom: 20px;">
               <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 8px;">MEMORANDUM OF UNDERSTANDING (MOU)</h4>
-              <p><strong>BETWEEN:</strong> VAPS Knowledge Services (VAPS Technosoft Pvt. Ltd.) ("Provider") and <strong>${journeyState.institutionName}</strong> ("Institution").</p>
+              <p><strong>BETWEEN:</strong> VAPS Technosoft Pvt. Ltd. ("Provider") &amp; <strong>${journeyState.institutionName}</strong> ("Institution").</p>
               <br>
-              <p><strong>1. PURPOSE & SCOPE:</strong> This MOU sets forth the mutual understanding for the deployment, hosting, and institutional support of the AIVRM smart CAMPUS ERP platform (<strong>${(journeyState.plan || 'PRO').toUpperCase()} Tier</strong>, ${s.capLimitLabel}, <strong>${journeyState.billingCycle.toUpperCase()} Billing in ${s.curr.code}</strong>) for ${journeyState.studentStrength} students starting academic term ${journeyState.academicYear}.</p>
+              <p><strong>1. SCOPE:</strong> Deployment of AIVRM smart CAMPUS (<strong>${(journeyState.plan || 'PRO').toUpperCase()}</strong>, ${s.capLimitLabel}, <strong>${journeyState.billingCycle.toUpperCase()} / ${s.curr.code}</strong>) for ${journeyState.studentStrength} students (${journeyState.academicYear}).</p>
               <br>
-              <p><strong>2. DATA PRIVACY & FERPA / GDPR COMPLIANCE:</strong> Provider warrants all student records, personal identification markers, and academic scores remain the sole proprietary property of Institution.</p>
+              <p><strong>2. DATA PRIVACY:</strong> All student and institutional records remain the sole property of Institution (FERPA &amp; GDPR aligned).</p>
               <br>
-              <p><strong>3. TERMINATION & SERVICE LEVEL:</strong> Either party may review quarterly milestones. A 99.9% service availability guarantee is maintained with automated daily redundant backups.</p>
+              <p><strong>3. SLA &amp; REVIEW:</strong> 99.9% uptime guarantee with automated daily backups and quarterly milestone reviews.</p>
             </div>
 
             <div style="background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px;">
@@ -5426,7 +5417,7 @@
             <div>
               <span class="stage-pill commercial">Commercial Phase</span>
               <h2 class="stage-title" style="margin-top: 6px; color: var(--color-comm-text);">Invoice Generation</h2>
-              <p class="lead-text">Tax invoice issued in ${s.curr.code} (${s.curr.symbol.trim()}) pursuant to executed MOU.</p>
+              <p class="lead-text">Tax invoice in ${s.curr.code} (${s.curr.symbol.trim()}).</p>
             </div>
             <div class="doc-stamp" style="border-color: ${journeyState.paymentCompleted ? '#16a34a' : '#ea580c'}; color: ${journeyState.paymentCompleted ? '#15803d' : '#ea580c'}; background: ${journeyState.paymentCompleted ? '#f0fdf4' : 'transparent'};">
               ${journeyState.paymentCompleted ? 'PAYMENT COMPLETED ✓' : 'PAYMENT PENDING / ISSUED'}
@@ -5490,7 +5481,7 @@
 
               <div style="display: flex; justify-content: space-between; align-items: center; background: #fffaf5; border: 1px solid #fed7aa; padding: 12px 18px; border-radius: var(--radius-md); flex-wrap: wrap; gap: 10px;">
                 <div style="font-size: 0.8rem;">
-                  <strong>Status:</strong> ${journeyState.paymentCompleted ? '<span style="color:#15803d;font-weight:700;">Payment received & confirmed. Ready for tenant launch.</span>' : 'Commercial terms validated & MOU signed. Complete payment to activate production.'}
+                  <strong>Status:</strong> ${journeyState.paymentCompleted ? '<span style="color:#15803d;font-weight:700;">Payment confirmed. Ready to launch.</span>' : 'MOU signed. Confirm payment to activate.'}
                 </div>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                   <button class="btn btn-secondary btn-sm" onclick="alert('Downloading invoice PDF file...')">📥 Download PDF</button>
@@ -5539,7 +5530,7 @@
             <div>
               <span class="stage-pill setup">Setup Phase</span>
               <h2 class="stage-title" style="margin-top: 6px;">Account Creation & Instance Setup</h2>
-              <p class="lead-text">Initialize your master superadmin credentials to deploy your institutional cloud database.</p>
+              <p class="lead-text">Set up your master superadmin credentials.</p>
             </div>
             <div class="status-badge live">● TENANT READY</div>
           </div>
@@ -5587,7 +5578,7 @@
                   >
                 </div>
                 <span style="font-size: 0.75rem; color: #78716c; margin-top: 4px; display: block;">
-                  Used as the master login ID to manage faculty, exams, fees, and campus settings.
+                  Master login ID for campus administration.
                 </span>
               </div>
 
@@ -5654,11 +5645,11 @@
               <div style="background: #fffaf5; border: 1px solid #fed7aa; border-radius: 8px; padding: 12px 16px; margin-bottom: 24px; font-size: 0.785rem; color: #57534e;">
                 <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
                   <span style="color: #ea580c; font-weight: 900;">✓</span>
-                  <span>Two-Factor Authentication (OTP via verified WhatsApp & Email) enabled</span>
+                  <span>Two-Factor Authentication (WhatsApp & Email OTP)</span>
                 </div>
                 <div style="display: flex; align-items: center; gap: 8px;">
                   <span style="color: #ea580c; font-weight: 900;">✓</span>
-                  <span>Superadmin permissions granted across all 5 core modules + selected add-ons</span>
+                  <span>Full access to 5 core modules + selected add-ons</span>
                 </div>
               </div>
 
@@ -5769,10 +5760,10 @@
               </div>
 
               <h3 style="font-size: 1.25rem; font-weight: 900; color: #9a3412; margin: 0 0 8px 0;">
-                Onboarding Pipeline Complete — Implementation Feedback Required
+                Onboarding Complete
               </h3>
               <p style="font-size: 0.86rem; color: #57534e; line-height: 1.5; margin: 0 0 20px 0;">
-                The entire customer journey is active. As per Managing Director instructions, please submit your suggestions on how to implement correctly and independently without requiring assistance.
+                Your campus setup is active. Submit your implementation report or launch your live portal.
               </p>
 
               <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
@@ -6780,7 +6771,7 @@
                 <label for="rmSuggestions">Kindly give suggestions to implement correctly workflow for the Smart Campus
                   <span class="req">*</span></label>
                 <textarea id="rmSuggestions"
-                  placeholder="Enter detailed suggestions and feedback on how to implement correctly and independently without requiring assistance, as per Managing Director instructions…"
+                  placeholder="Share suggestions for self-guided implementation…"
                   required rows="5"></textarea>
               </div>
             </div>
